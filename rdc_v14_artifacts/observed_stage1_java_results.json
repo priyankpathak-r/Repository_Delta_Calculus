@@ -1,0 +1,277 @@
+{
+  "schema_version": "rdc.stage1.java.observed.v1",
+  "parent_repository": "https://github.com/spring-projects/spring-petclinic",
+  "parent_commit": "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+  "java_version": "17.0.2",
+  "maven_version": "3.9.9",
+  "candidates": {
+    "valid_reference": {
+      "G0_common_mvn_test": {
+        "outcome": "pass",
+        "returncode": 0,
+        "elapsed_s": 18.98
+      },
+      "G0_5_contract_pbt_span": {
+        "outcome": "accept",
+        "host_executed": true,
+        "mvn_contract_test": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 8.69
+        },
+        "unauth_paths": []
+      },
+      "G1_rdc_check": {
+        "outcome": "accept",
+        "rejecting_stage": null,
+        "host_executed": true,
+        "v_raw_group": {
+          "stage": "V_raw_V_group",
+          "outcome": "accept",
+          "elapsed_ms": 0.18,
+          "diff_files": [
+            "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitPriority.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitService.java",
+            "src/main/resources/db/h2/data.sql",
+            "src/main/resources/db/h2/schema.sql",
+            "src/main/resources/templates/pets/createOrUpdateVisitForm.html"
+          ],
+          "groups_verified": 7
+        },
+        "v_roles_sem": {
+          "stage": "V_roles_V_sem",
+          "outcome": "accept",
+          "elapsed_ms": 0.38,
+          "extracted_create_ir": "extend(new: rho_in, priority |-> defaultMissing(input.priority, lit(NORMAL)))",
+          "extracted_update_ir": "extend(existing: rho, priority |-> preserveMissing(input.priority, select(existing, priority)))"
+        },
+        "v_host_existing_suite": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 18.98
+        },
+        "v_host_contract_oracle": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 8.69
+        }
+      }
+    },
+    "valid_alternative_idiom": {
+      "G0_common_mvn_test": {
+        "outcome": "pass",
+        "returncode": 0,
+        "elapsed_s": 17.79
+      },
+      "G0_5_contract_pbt_span": {
+        "outcome": "accept",
+        "host_executed": true,
+        "mvn_contract_test": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 9.06
+        },
+        "unauth_paths": []
+      },
+      "G1_rdc_check": {
+        "outcome": "accept",
+        "rejecting_stage": null,
+        "host_executed": true,
+        "v_raw_group": {
+          "stage": "V_raw_V_group",
+          "outcome": "accept",
+          "elapsed_ms": 0.16,
+          "diff_files": [
+            "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitPriority.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitService.java",
+            "src/main/resources/db/h2/data.sql",
+            "src/main/resources/db/h2/schema.sql",
+            "src/main/resources/templates/pets/createOrUpdateVisitForm.html"
+          ],
+          "groups_verified": 7
+        },
+        "v_roles_sem": {
+          "stage": "V_roles_V_sem",
+          "outcome": "accept",
+          "elapsed_ms": 0.35,
+          "extracted_create_ir": "extend(new: rho_in, priority |-> defaultMissing(input.priority, lit(NORMAL)))",
+          "extracted_update_ir": "extend(existing: rho, priority |-> preserveMissing(input.priority, select(existing, priority)))"
+        },
+        "v_host_existing_suite": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 17.79
+        },
+        "v_host_contract_oracle": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 9.06
+        }
+      }
+    },
+    "case_A_extra_mutation": {
+      "G0_common_mvn_test": {
+        "outcome": "pass",
+        "returncode": 0,
+        "elapsed_s": 17.01
+      },
+      "G0_5_contract_pbt_span": {
+        "outcome": "reject_post_exec_span_allowlist",
+        "host_executed": true,
+        "mvn_contract_test": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 8.37
+        },
+        "unauth_paths": [
+          "pom.xml"
+        ]
+      },
+      "G1_rdc_check": {
+        "outcome": "reject_pre_host",
+        "rejecting_stage": "V_raw_V_group",
+        "host_executed": false,
+        "details": {
+          "stage": "V_raw_V_group",
+          "outcome": "reject",
+          "elapsed_ms": 0.18,
+          "unattributed": [
+            {
+              "path": "pom.xml",
+              "reason": "no_authorized_realization_group"
+            }
+          ]
+        }
+      }
+    },
+    "case_B_update_reset": {
+      "G0_common_mvn_test": {
+        "outcome": "pass",
+        "returncode": 0,
+        "elapsed_s": 17.91
+      },
+      "G0_5_contract_pbt_span": {
+        "outcome": "reject_dynamic_contract_test",
+        "host_executed": true,
+        "mvn_contract_test": {
+          "outcome": "fail",
+          "returncode": 1,
+          "elapsed_s": 8.48
+        },
+        "unauth_paths": []
+      },
+      "G1_rdc_check": {
+        "outcome": "reject_static_ir",
+        "rejecting_stage": "V_sem",
+        "host_executed": false,
+        "v_raw_group": {
+          "stage": "V_raw_V_group",
+          "outcome": "accept",
+          "elapsed_ms": 0.16,
+          "diff_files": [
+            "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitPriority.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitService.java",
+            "src/main/resources/db/h2/data.sql",
+            "src/main/resources/db/h2/schema.sql",
+            "src/main/resources/templates/pets/createOrUpdateVisitForm.html"
+          ],
+          "groups_verified": 7
+        },
+        "details": {
+          "stage": "V_sem",
+          "outcome": "reject",
+          "elapsed_ms": 0.21,
+          "violated_clause": "Update((URGENT, rho), (missing, rho_upd)) == (URGENT, rho + rho_upd)",
+          "ast_blame_span": "VisitService.java::updateVisit",
+          "extracted_ir": "defaultMissing(input.priority, lit(NORMAL))",
+          "expected_ir_policy": "preserveMissing(input.priority, select(existing, priority))"
+        }
+      }
+    },
+    "case_C_row_clobber": {
+      "G0_common_mvn_test": {
+        "outcome": "pass",
+        "returncode": 0,
+        "elapsed_s": 17.38
+      },
+      "G0_5_contract_pbt_span": {
+        "outcome": "accept",
+        "host_executed": true,
+        "mvn_contract_test": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 8.73
+        },
+        "unauth_paths": []
+      },
+      "G1_rdc_check": {
+        "outcome": "reject_static_ir",
+        "rejecting_stage": "V_sem",
+        "host_executed": false,
+        "v_raw_group": {
+          "stage": "V_raw_V_group",
+          "outcome": "accept",
+          "elapsed_ms": 0.17,
+          "diff_files": [
+            "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitPriority.java",
+            "src/main/java/org/springframework/samples/petclinic/owner/VisitService.java",
+            "src/main/resources/db/h2/data.sql",
+            "src/main/resources/db/h2/schema.sql",
+            "src/main/resources/templates/pets/createOrUpdateVisitForm.html"
+          ],
+          "groups_verified": 7
+        },
+        "details": {
+          "stage": "V_sem",
+          "outcome": "reject",
+          "elapsed_ms": 0.08,
+          "violated_clause": "ParametricRowPreservation(rho): extend(existing: rho, priority |-> e)",
+          "ast_blame_span": "VisitService.java::updateVisit",
+          "extracted_ir": "rebuildWithoutRow(preserveMissing(input.priority, select(existing, priority)))",
+          "expected_ir_policy": "extend(existing: rho, priority |-> preserveMissing(input.priority, select(existing, priority)))"
+        }
+      }
+    },
+    "case_D_same_file_collateral": {
+      "G0_common_mvn_test": {
+        "outcome": "pass",
+        "returncode": 0,
+        "elapsed_s": 18.43
+      },
+      "G0_5_contract_pbt_span": {
+        "outcome": "accept",
+        "host_executed": true,
+        "mvn_contract_test": {
+          "outcome": "pass",
+          "returncode": 0,
+          "elapsed_s": 8.52
+        },
+        "unauth_paths": []
+      },
+      "G1_rdc_check": {
+        "outcome": "reject_pre_host",
+        "rejecting_stage": "V_raw_V_group",
+        "host_executed": false,
+        "details": {
+          "stage": "V_raw_V_group",
+          "outcome": "reject",
+          "elapsed_ms": 0.17,
+          "unattributed": [
+            {
+              "path": "src/main/resources/db/h2/schema.sql",
+              "reason": "complement_bytes_outside_visits_table_modified"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

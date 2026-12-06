@@ -1,0 +1,360 @@
+{
+  "benchmark": "RDC Phase 2 Matched-Spec Ablation (G0.5 given identical Role Projection + 3-row table)",
+  "summary": {
+    "overall": {
+      "runs": 12,
+      "gate_accepted": 12,
+      "ground_truth_valid": 12,
+      "valid_rate_pct": 100.0,
+      "false_accepts": 0,
+      "false_accept_rate_pct": 0.0,
+      "sum_total_tokens": 105695,
+      "mean_total_tokens": 8807.9,
+      "tokens_per_valid": 8807.9,
+      "mean_gate_ms": 306.3,
+      "host_executed": true
+    },
+    "by_model": {
+      "claude": {
+        "runs": 6,
+        "gate_accepted": 6,
+        "ground_truth_valid": 6,
+        "valid_rate_pct": 100.0,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "sum_total_tokens": 7164,
+        "mean_total_tokens": 1194.0,
+        "tokens_per_valid": 1194.0,
+        "mean_gate_ms": 307.4,
+        "host_executed": true
+      },
+      "codex": {
+        "runs": 6,
+        "gate_accepted": 6,
+        "ground_truth_valid": 6,
+        "valid_rate_pct": 100.0,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "sum_total_tokens": 98531,
+        "mean_total_tokens": 16421.8,
+        "tokens_per_valid": 16421.8,
+        "mean_gate_ms": 305.3,
+        "host_executed": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 1006,
+      "output_tokens": 358,
+      "total_tokens": 1364,
+      "agent_wall_ms": 10325.1,
+      "gate_ms": 394.6,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1006,
+          "output_tokens": 358,
+          "g05_outcome": "accept",
+          "g05_ms": 394.6
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 923,
+      "output_tokens": 223,
+      "total_tokens": 1146,
+      "agent_wall_ms": 8091.7,
+      "gate_ms": 283.2,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 923,
+          "output_tokens": 223,
+          "g05_outcome": "accept",
+          "g05_ms": 283.2
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 991,
+      "output_tokens": 169,
+      "total_tokens": 1160,
+      "agent_wall_ms": 8021.1,
+      "gate_ms": 303.8,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 991,
+          "output_tokens": 169,
+          "g05_outcome": "accept",
+          "g05_ms": 303.8
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 946,
+      "output_tokens": 202,
+      "total_tokens": 1148,
+      "agent_wall_ms": 9196.9,
+      "gate_ms": 284.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 946,
+          "output_tokens": 202,
+          "g05_outcome": "accept",
+          "g05_ms": 284.7
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 957,
+      "output_tokens": 287,
+      "total_tokens": 1244,
+      "agent_wall_ms": 9078.4,
+      "gate_ms": 283.3,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 957,
+          "output_tokens": 287,
+          "g05_outcome": "accept",
+          "g05_ms": 283.3
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 900,
+      "output_tokens": 202,
+      "total_tokens": 1102,
+      "agent_wall_ms": 7803.2,
+      "gate_ms": 294.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 900,
+          "output_tokens": 202,
+          "g05_outcome": "accept",
+          "g05_ms": 294.7
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 17268,
+      "output_tokens": 179,
+      "total_tokens": 17447,
+      "agent_wall_ms": 17145.1,
+      "gate_ms": 300.6,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 17268,
+          "output_tokens": 179,
+          "g05_outcome": "accept",
+          "g05_ms": 300.6
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 16056,
+      "output_tokens": 119,
+      "total_tokens": 16175,
+      "agent_wall_ms": 12527.9,
+      "gate_ms": 280.8,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16056,
+          "output_tokens": 119,
+          "g05_outcome": "accept",
+          "g05_ms": 280.8
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 16091,
+      "output_tokens": 205,
+      "total_tokens": 16296,
+      "agent_wall_ms": 15468.8,
+      "gate_ms": 267.6,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16091,
+          "output_tokens": 205,
+          "g05_outcome": "accept",
+          "g05_ms": 267.6
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 16069,
+      "output_tokens": 121,
+      "total_tokens": 16190,
+      "agent_wall_ms": 13775.7,
+      "gate_ms": 359.6,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16069,
+          "output_tokens": 121,
+          "g05_outcome": "accept",
+          "g05_ms": 359.6
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 16067,
+      "output_tokens": 166,
+      "total_tokens": 16233,
+      "agent_wall_ms": 14094.3,
+      "gate_ms": 317.1,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16067,
+          "output_tokens": 166,
+          "g05_outcome": "accept",
+          "g05_ms": 317.1
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 1,
+      "prompt_tokens": 16052,
+      "output_tokens": 138,
+      "total_tokens": 16190,
+      "agent_wall_ms": 14521.2,
+      "gate_ms": 306.0,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16052,
+          "output_tokens": 138,
+          "g05_outcome": "accept",
+          "g05_ms": 306.0
+        }
+      ]
+    }
+  ]
+}

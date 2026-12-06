@@ -1,0 +1,314 @@
+{
+  "summary": {
+    "Option_5A_surface_delta": {
+      "overall": {
+        "runs": 12,
+        "ground_truth_valid": 12,
+        "valid_rate_pct": 100.0,
+        "sum_total_tokens": 106864,
+        "sum_output_tokens": 859,
+        "mean_output_tokens": 71.6,
+        "tokens_per_valid": 8905.3,
+        "mean_wall_ms": 10375.8
+      },
+      "by_model": {
+        "claude": {
+          "runs": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "sum_total_tokens": 7785,
+          "sum_output_tokens": 378,
+          "mean_output_tokens": 63.0,
+          "tokens_per_valid": 1297.5,
+          "mean_wall_ms": 7872.0
+        },
+        "codex": {
+          "runs": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "sum_total_tokens": 99079,
+          "sum_output_tokens": 481,
+          "mean_output_tokens": 80.2,
+          "tokens_per_valid": 16513.2,
+          "mean_wall_ms": 12879.7
+        }
+      }
+    },
+    "Option_5C_native_java_lifted": {
+      "overall": {
+        "runs": 12,
+        "gate_accepted": 12,
+        "ground_truth_valid": 12,
+        "valid_rate_pct": 100.0,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "sum_total_tokens": 107492,
+        "mean_total_tokens": 8957.7,
+        "tokens_per_valid": 8957.7,
+        "mean_gate_ms": 145.4
+      },
+      "by_model": {
+        "claude": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "sum_total_tokens": 8962,
+          "mean_total_tokens": 1493.7,
+          "tokens_per_valid": 1493.7,
+          "mean_gate_ms": 157.2
+        },
+        "codex": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "sum_total_tokens": 98530,
+          "mean_total_tokens": 16421.7,
+          "tokens_per_valid": 16421.7,
+          "mean_gate_ms": 133.6
+        }
+      },
+      "sum_output_tokens": 3114,
+      "mean_output_tokens": 259.5
+    }
+  },
+  "runs_option_5a": [
+    {
+      "model": "claude",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1285,
+      "output_tokens": 62,
+      "total_tokens": 1347,
+      "wall_ms": 7766.3,
+      "verifier_ms": 138.84,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VisitPriority",
+        "field": "priority",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1208,
+      "output_tokens": 53,
+      "total_tokens": 1261,
+      "wall_ms": 7590.1,
+      "verifier_ms": 129.22,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "discountPct",
+        "min": 0,
+        "max": 50,
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1272,
+      "output_tokens": 92,
+      "total_tokens": 1364,
+      "wall_ms": 7686.0,
+      "verifier_ms": 134.98,
+      "parsed_delta": {
+        "op": "bind_rbac_enum_update",
+        "enum": "PetStatus",
+        "field": "status",
+        "privileged_value": "QUARANTINED",
+        "required_role": "ADMIN",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude",
+      "task_id": "rest_T5_vet_tier_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1225,
+      "output_tokens": 60,
+      "total_tokens": 1285,
+      "wall_ms": 8884.3,
+      "verifier_ms": 126.92,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VetTier",
+        "field": "tier",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude",
+      "task_id": "realworld_T8_article_state_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1237,
+      "output_tokens": 60,
+      "total_tokens": 1297,
+      "wall_ms": 7834.8,
+      "verifier_ms": 129.51,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "ArticleState",
+        "field": "state",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1180,
+      "output_tokens": 51,
+      "total_tokens": 1231,
+      "wall_ms": 7470.5,
+      "verifier_ms": 128.31,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "rating",
+        "min": 1,
+        "max": 5,
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "codex",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 17433,
+      "output_tokens": 74,
+      "total_tokens": 17507,
+      "wall_ms": 13376.8,
+      "verifier_ms": 134.99,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VisitPriority",
+        "field": "priority",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "codex",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 16222,
+      "output_tokens": 72,
+      "total_tokens": 16294,
+      "wall_ms": 12949.8,
+      "verifier_ms": 131.21,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "discountPct",
+        "min": 0,
+        "max": 50,
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "codex",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 16257,
+      "output_tokens": 114,
+      "total_tokens": 16371,
+      "wall_ms": 14175.8,
+      "verifier_ms": 120.39,
+      "parsed_delta": {
+        "op": "bind_rbac_enum_update",
+        "enum": "PetStatus",
+        "field": "status",
+        "privileged_value": "QUARANTINED",
+        "required_role": "ADMIN",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "codex",
+      "task_id": "rest_T5_vet_tier_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 16235,
+      "output_tokens": 73,
+      "total_tokens": 16308,
+      "wall_ms": 11855.2,
+      "verifier_ms": 119.95,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VetTier",
+        "field": "tier",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "codex",
+      "task_id": "realworld_T8_article_state_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 16233,
+      "output_tokens": 79,
+      "total_tokens": 16312,
+      "wall_ms": 13121.9,
+      "verifier_ms": 119.67,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "ArticleState",
+        "field": "state",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "codex",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 16218,
+      "output_tokens": 69,
+      "total_tokens": 16287,
+      "wall_ms": 11798.5,
+      "verifier_ms": 119.79,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "rating",
+        "min": 1,
+        "max": 5,
+        "preserve_row": true
+      }
+    }
+  ]
+}

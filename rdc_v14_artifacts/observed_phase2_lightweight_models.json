@@ -1,0 +1,1530 @@
+{
+  "benchmark": "RDC Lightweight-Tier Multi-Model Benchmark (claude-haiku-5-5 + gpt-6-luna)",
+  "models": [
+    "claude-haiku-5-5",
+    "gpt-6-luna"
+  ],
+  "total_live_runs": 48,
+  "summary_3arm": {
+    "overall": {
+      "G0_raw_files": {
+        "runs": 12,
+        "ground_truth_valid": 4,
+        "valid_rate_pct": 33.3,
+        "false_accepts": 8,
+        "false_accept_rate_pct": 66.7,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 154967,
+        "sum_output_tokens": 5369,
+        "mean_output_tokens": 447.4,
+        "tokens_per_valid": 38741.8,
+        "sum_cost_usd": 0.009942,
+        "mean_gate_ms": 104.7
+      },
+      "G0_5_pbt_span": {
+        "runs": 12,
+        "ground_truth_valid": 10,
+        "valid_rate_pct": 83.3,
+        "false_accepts": 1,
+        "false_accept_rate_pct": 8.3,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 213325,
+        "sum_output_tokens": 9247,
+        "mean_output_tokens": 770.6,
+        "tokens_per_valid": 21332.5,
+        "sum_cost_usd": null,
+        "mean_gate_ms": 508.4
+      },
+      "G1_rdc_cegis": {
+        "runs": 12,
+        "ground_truth_valid": 11,
+        "valid_rate_pct": 91.7,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 132654,
+        "sum_output_tokens": 3320,
+        "mean_output_tokens": 276.7,
+        "tokens_per_valid": 12059.5,
+        "sum_cost_usd": 0.002566,
+        "mean_gate_ms": 143.8
+      }
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "G0_raw_files": {
+          "runs": 6,
+          "ground_truth_valid": 2,
+          "valid_rate_pct": 33.3,
+          "false_accepts": 4,
+          "false_accept_rate_pct": 66.7,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 42346,
+          "sum_output_tokens": 4914,
+          "mean_output_tokens": 819.0,
+          "tokens_per_valid": 21173.0,
+          "sum_cost_usd": 0.009942,
+          "mean_gate_ms": 105.8
+        },
+        "G0_5_pbt_span": {
+          "runs": 6,
+          "ground_truth_valid": 4,
+          "valid_rate_pct": 66.7,
+          "false_accepts": 1,
+          "false_accept_rate_pct": 16.7,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 53203,
+          "sum_output_tokens": 8595,
+          "mean_output_tokens": 1432.5,
+          "tokens_per_valid": 13300.8,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 611.8
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 8642,
+          "sum_output_tokens": 2793,
+          "mean_output_tokens": 465.5,
+          "tokens_per_valid": 1440.3,
+          "sum_cost_usd": 0.002566,
+          "mean_gate_ms": 122.9
+        }
+      },
+      "gpt-6-luna": {
+        "G0_raw_files": {
+          "runs": 6,
+          "ground_truth_valid": 2,
+          "valid_rate_pct": 33.3,
+          "false_accepts": 4,
+          "false_accept_rate_pct": 66.7,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 112621,
+          "sum_output_tokens": 455,
+          "mean_output_tokens": 75.8,
+          "tokens_per_valid": 56310.5,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 103.6
+        },
+        "G0_5_pbt_span": {
+          "runs": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 160122,
+          "sum_output_tokens": 652,
+          "mean_output_tokens": 108.7,
+          "tokens_per_valid": 26687.0,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 405.0
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "ground_truth_valid": 5,
+          "valid_rate_pct": 83.3,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 124012,
+          "sum_output_tokens": 527,
+          "mean_output_tokens": 87.8,
+          "tokens_per_valid": 24802.4,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 164.6
+        }
+      }
+    }
+  },
+  "summary_option_5a": {
+    "overall": {
+      "runs": 12,
+      "ground_truth_valid": 8,
+      "valid_rate_pct": 66.7,
+      "false_accepts": 0,
+      "false_accept_rate_pct": 0.0,
+      "cegis_repairs": 0,
+      "sum_total_tokens": 108779,
+      "sum_output_tokens": 6410,
+      "mean_output_tokens": 534.2,
+      "tokens_per_valid": 13597.4,
+      "sum_cost_usd": null,
+      "mean_gate_ms": 82.6
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "runs": 6,
+        "ground_truth_valid": 2,
+        "valid_rate_pct": 33.3,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 13719,
+        "sum_output_tokens": 6186,
+        "mean_output_tokens": 1031.0,
+        "tokens_per_valid": 6859.5,
+        "sum_cost_usd": null,
+        "mean_gate_ms": 40.1
+      },
+      "gpt-6-luna": {
+        "runs": 6,
+        "ground_truth_valid": 6,
+        "valid_rate_pct": 100.0,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 95060,
+        "sum_output_tokens": 224,
+        "mean_output_tokens": 37.3,
+        "tokens_per_valid": 15843.3,
+        "sum_cost_usd": null,
+        "mean_gate_ms": 125.0
+      }
+    }
+  },
+  "runs_3arm": [
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7813,
+      "output_tokens": 613,
+      "total_tokens": 8426,
+      "cost_usd": 0.0018689000000000002,
+      "agent_wall_ms": 10102.0,
+      "verifier_ms": 142.48,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 12.47,
+        "violated_clause": "RelationalEquivalence(priority)",
+        "ast_blame_span": "VisitPolicyService.java::update (L3-L8)",
+        "z3_counterexample": {
+          "input_priority": "MISSING",
+          "existing.priority": "URGENT",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "NORMAL",
+          "expected_value": "URGENT"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 8709,
+      "output_tokens": 850,
+      "total_tokens": 9559,
+      "agent_wall_ms": 18086.1,
+      "gate_ms": 819.4,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 7813,
+          "output_tokens": 513,
+          "g05_outcome": "reject",
+          "g05_ms": 564.1
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 896,
+          "output_tokens": 337,
+          "g05_outcome": "accept",
+          "g05_ms": 255.3
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 1027,
+      "output_tokens": 893,
+      "total_tokens": 1920,
+      "cost_usd": 0.000652,
+      "agent_wall_ms": 10624.2,
+      "verifier_ms": 120.02,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1027,
+          "output_tokens": 893,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7795,
+      "output_tokens": 818,
+      "total_tokens": 8613,
+      "cost_usd": 0.0019678,
+      "agent_wall_ms": 10130.1,
+      "verifier_ms": 125.09,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 4.48,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 3,
+      "prompt_tokens": 10169,
+      "output_tokens": 2319,
+      "total_tokens": 12488,
+      "agent_wall_ms": 28890.2,
+      "gate_ms": 689.3,
+      "host_executed": true,
+      "gate_accepted": false,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 7795,
+          "output_tokens": 997,
+          "g05_outcome": "reject",
+          "g05_ms": 227.8
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1187,
+          "output_tokens": 700,
+          "g05_outcome": "reject",
+          "g05_ms": 231.3
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 1187,
+          "output_tokens": 622,
+          "g05_outcome": "reject",
+          "g05_ms": 230.2
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 944,
+      "output_tokens": 208,
+      "total_tokens": 1152,
+      "cost_usd": 0.000293,
+      "agent_wall_ms": 7240.3,
+      "verifier_ms": 121.49,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 944,
+          "output_tokens": 208,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7864,
+      "output_tokens": 1471,
+      "total_tokens": 9335,
+      "cost_usd": 0.0023081,
+      "agent_wall_ms": 13408.5,
+      "verifier_ms": 0.0,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "details": {
+        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: sort mismatch"
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 9204,
+      "output_tokens": 2842,
+      "total_tokens": 12046,
+      "agent_wall_ms": 24471.6,
+      "gate_ms": 637.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 7864,
+          "output_tokens": 1693,
+          "g05_outcome": "reject",
+          "g05_ms": 327.1
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1340,
+          "output_tokens": 1149,
+          "g05_outcome": "accept",
+          "g05_ms": 310.6
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 1012,
+      "output_tokens": 428,
+      "total_tokens": 1440,
+      "cost_usd": 0.000416,
+      "agent_wall_ms": 8345.9,
+      "verifier_ms": 123.83,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1012,
+          "output_tokens": 428,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 6791,
+      "output_tokens": 514,
+      "total_tokens": 7305,
+      "cost_usd": 0.0016150000000000001,
+      "agent_wall_ms": 8764.1,
+      "verifier_ms": 122.43,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.01,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L3-L7)",
+        "z3_counterexample": {
+          "input_tier": "MISSING",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "JUNIOR",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 3,
+      "prompt_tokens": 8483,
+      "output_tokens": 946,
+      "total_tokens": 9429,
+      "agent_wall_ms": 24533.6,
+      "gate_ms": 709.3,
+      "host_executed": true,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 6791,
+          "output_tokens": 498,
+          "g05_outcome": "reject",
+          "g05_ms": 235.4
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 846,
+          "output_tokens": 218,
+          "g05_outcome": "reject",
+          "g05_ms": 242.2
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 846,
+          "output_tokens": 230,
+          "g05_outcome": "reject",
+          "g05_ms": 231.7
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 967,
+      "output_tokens": 405,
+      "total_tokens": 1372,
+      "cost_usd": 0.000396,
+      "agent_wall_ms": 8476.7,
+      "verifier_ms": 124.43,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 967,
+          "output_tokens": 405,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 3594,
+      "output_tokens": 791,
+      "total_tokens": 4385,
+      "cost_usd": 0.0011141000000000002,
+      "agent_wall_ms": 10300.9,
+      "verifier_ms": 121.2,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.07,
+        "violated_clause": "RelationalEquivalence(state)",
+        "ast_blame_span": "ArticleStateService.java::updateState (L5-L9)",
+        "z3_counterexample": {
+          "input_state": "MISSING",
+          "existing.state": "PUBLISHED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "PUBLISHED"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 4468,
+      "output_tokens": 1016,
+      "total_tokens": 5484,
+      "agent_wall_ms": 18088.3,
+      "gate_ms": 541.3,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 3594,
+          "output_tokens": 580,
+          "g05_outcome": "reject",
+          "g05_ms": 278.8
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 874,
+          "output_tokens": 436,
+          "g05_outcome": "accept",
+          "g05_ms": 262.5
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 978,
+      "output_tokens": 669,
+      "total_tokens": 1647,
+      "cost_usd": 0.00053,
+      "agent_wall_ms": 9307.9,
+      "verifier_ms": 124.85,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 978,
+          "output_tokens": 669,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 3575,
+      "output_tokens": 707,
+      "total_tokens": 4282,
+      "cost_usd": 0.0010683,
+      "agent_wall_ms": 9519.9,
+      "verifier_ms": 123.3,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.5,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 3575,
+      "output_tokens": 622,
+      "total_tokens": 4197,
+      "agent_wall_ms": 9102.7,
+      "gate_ms": 273.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 3575,
+          "output_tokens": 622,
+          "g05_outcome": "accept",
+          "g05_ms": 273.7
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 921,
+      "output_tokens": 190,
+      "total_tokens": 1111,
+      "cost_usd": 0.000279,
+      "agent_wall_ms": 7323.6,
+      "verifier_ms": 122.94,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 921,
+          "output_tokens": 190,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 20612,
+      "output_tokens": 84,
+      "total_tokens": 20696,
+      "cost_usd": null,
+      "agent_wall_ms": 12953.7,
+      "verifier_ms": 122.24,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.15,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 20612,
+      "output_tokens": 84,
+      "total_tokens": 20696,
+      "agent_wall_ms": 13587.2,
+      "gate_ms": 272.3,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20612,
+          "output_tokens": 84,
+          "g05_outcome": "accept",
+          "g05_ms": 272.3
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 15483,
+      "output_tokens": 59,
+      "total_tokens": 15542,
+      "cost_usd": null,
+      "agent_wall_ms": 11772.5,
+      "verifier_ms": 124.05,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 15483,
+          "output_tokens": 59,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 19471,
+      "output_tokens": 76,
+      "total_tokens": 19547,
+      "cost_usd": null,
+      "agent_wall_ms": 11618.7,
+      "verifier_ms": 127.81,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.42,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 19471,
+      "output_tokens": 76,
+      "total_tokens": 19547,
+      "agent_wall_ms": 11754.3,
+      "gate_ms": 253.6,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 19471,
+          "output_tokens": 76,
+          "g05_outcome": "accept",
+          "g05_ms": 253.6
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 15429,
+      "output_tokens": 76,
+      "total_tokens": 15505,
+      "cost_usd": null,
+      "agent_wall_ms": 12002.0,
+      "verifier_ms": 129.95,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 15429,
+          "output_tokens": 76,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 19493,
+      "output_tokens": 104,
+      "total_tokens": 19597,
+      "cost_usd": null,
+      "agent_wall_ms": 12088.8,
+      "verifier_ms": 0.0,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "details": {
+        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: sort mismatch"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 19493,
+      "output_tokens": 101,
+      "total_tokens": 19594,
+      "agent_wall_ms": 12880.0,
+      "gate_ms": 284.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 19493,
+          "output_tokens": 101,
+          "g05_outcome": "accept",
+          "g05_ms": 284.7
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 15464,
+      "output_tokens": 91,
+      "total_tokens": 15555,
+      "cost_usd": null,
+      "agent_wall_ms": 12371.5,
+      "verifier_ms": 122.58,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 15464,
+          "output_tokens": 91,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 18852,
+      "output_tokens": 60,
+      "total_tokens": 18912,
+      "cost_usd": null,
+      "agent_wall_ms": 12125.9,
+      "verifier_ms": 122.76,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.06,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L2-L6)",
+        "z3_counterexample": {
+          "input_tier": "MISSING",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "JUNIOR",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 35390,
+      "output_tokens": 120,
+      "total_tokens": 35510,
+      "agent_wall_ms": 25491.4,
+      "gate_ms": 547.4,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20010,
+          "output_tokens": 60,
+          "g05_outcome": "reject",
+          "g05_ms": 279.5
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 15380,
+          "output_tokens": 60,
+          "g05_outcome": "accept",
+          "g05_ms": 267.9
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 15442,
+      "output_tokens": 60,
+      "total_tokens": 15502,
+      "cost_usd": null,
+      "agent_wall_ms": 13837.6,
+      "verifier_ms": 120.05,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 15442,
+          "output_tokens": 60,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 16916,
+      "output_tokens": 59,
+      "total_tokens": 16975,
+      "cost_usd": null,
+      "agent_wall_ms": 12001.5,
+      "verifier_ms": 123.61,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.09,
+        "violated_clause": "RelationalEquivalence(state)",
+        "ast_blame_span": "ArticleStateService.java::updateState (L2-L6)",
+        "z3_counterexample": {
+          "input_state": "MISSING",
+          "existing.state": "PUBLISHED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "PUBLISHED"
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 32294,
+      "output_tokens": 127,
+      "total_tokens": 32421,
+      "agent_wall_ms": 26568.3,
+      "gate_ms": 546.0,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16916,
+          "output_tokens": 59,
+          "g05_outcome": "reject",
+          "g05_ms": 270.2
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 15378,
+          "output_tokens": 68,
+          "g05_outcome": "accept",
+          "g05_ms": 275.8
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 15440,
+      "output_tokens": 60,
+      "total_tokens": 15500,
+      "cost_usd": null,
+      "agent_wall_ms": 12026.4,
+      "verifier_ms": 120.96,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 15440,
+          "output_tokens": 60,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 16822,
+      "output_tokens": 72,
+      "total_tokens": 16894,
+      "cost_usd": null,
+      "agent_wall_ms": 11989.7,
+      "verifier_ms": 125.17,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 5.95,
+        "violated_clause": "RelationalEquivalence(rating)",
+        "ast_blame_span": "CommentRatingService.java::setRating (L2-L8)",
+        "z3_counterexample": {
+          "val": "0",
+          "existing.rating": "0",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "0",
+          "expected_value": "0"
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 32210,
+      "output_tokens": 144,
+      "total_tokens": 32354,
+      "agent_wall_ms": 27555.2,
+      "gate_ms": 526.3,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16822,
+          "output_tokens": 72,
+          "g05_outcome": "reject",
+          "g05_ms": 263.1
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 15388,
+          "output_tokens": 72,
+          "g05_outcome": "accept",
+          "g05_ms": 263.2
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 46227,
+      "output_tokens": 181,
+      "total_tokens": 46408,
+      "cost_usd": null,
+      "agent_wall_ms": 34704.0,
+      "verifier_ms": 370.09,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 15425,
+          "output_tokens": 71,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 15401,
+          "output_tokens": 71,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 15401,
+          "output_tokens": 39,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        }
+      ]
+    }
+  ],
+  "runs_option_5a": [
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": false,
+      "ground_truth_valid": false,
+      "prompt_tokens": 1306,
+      "output_tokens": 1490,
+      "total_tokens": 2796,
+      "wall_ms": 13797.3,
+      "verifier_ms": 0.0,
+      "parsed_delta": null
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": false,
+      "ground_truth_valid": false,
+      "prompt_tokens": 1229,
+      "output_tokens": 826,
+      "total_tokens": 2055,
+      "wall_ms": 10754.1,
+      "verifier_ms": 0.0,
+      "parsed_delta": null
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1293,
+      "output_tokens": 756,
+      "total_tokens": 2049,
+      "wall_ms": 9871.0,
+      "verifier_ms": 121.12,
+      "parsed_delta": {
+        "op": "bind_rbac_enum_update",
+        "enum": "PetStatus",
+        "field": "status",
+        "privileged_value": "QUARANTINED",
+        "required_role": "ADMIN",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 1246,
+      "output_tokens": 867,
+      "total_tokens": 2113,
+      "wall_ms": 11144.2,
+      "verifier_ms": 119.58,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VetTier",
+        "field": "tier",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": false,
+      "ground_truth_valid": false,
+      "prompt_tokens": 1258,
+      "output_tokens": 1117,
+      "total_tokens": 2375,
+      "wall_ms": 11871.6,
+      "verifier_ms": 0.0,
+      "parsed_delta": null
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": false,
+      "ground_truth_valid": false,
+      "prompt_tokens": 1201,
+      "output_tokens": 1130,
+      "total_tokens": 2331,
+      "wall_ms": 12494.2,
+      "verifier_ms": 0.0,
+      "parsed_delta": null
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 15648,
+      "output_tokens": 37,
+      "total_tokens": 15685,
+      "wall_ms": 12853.0,
+      "verifier_ms": 131.7,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VisitPriority",
+        "field": "priority",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 15595,
+      "output_tokens": 30,
+      "total_tokens": 15625,
+      "wall_ms": 11639.8,
+      "verifier_ms": 130.46,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "discountPct",
+        "min": 0,
+        "max": 50,
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 15630,
+      "output_tokens": 54,
+      "total_tokens": 15684,
+      "wall_ms": 11615.1,
+      "verifier_ms": 121.95,
+      "parsed_delta": {
+        "op": "bind_rbac_enum_update",
+        "enum": "PetStatus",
+        "field": "status",
+        "privileged_value": "QUARANTINED",
+        "required_role": "ADMIN",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 16766,
+      "output_tokens": 37,
+      "total_tokens": 16803,
+      "wall_ms": 13053.1,
+      "verifier_ms": 120.79,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VetTier",
+        "field": "tier",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 15606,
+      "output_tokens": 37,
+      "total_tokens": 15643,
+      "wall_ms": 11629.0,
+      "verifier_ms": 120.93,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "ArticleState",
+        "field": "state",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "arm": "Option_5A_surface_delta",
+      "dsl_valid": true,
+      "ground_truth_valid": true,
+      "prompt_tokens": 15591,
+      "output_tokens": 29,
+      "total_tokens": 15620,
+      "wall_ms": 12378.6,
+      "verifier_ms": 124.08,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "rating",
+        "min": 1,
+        "max": 5,
+        "preserve_row": true
+      }
+    }
+  ]
+}

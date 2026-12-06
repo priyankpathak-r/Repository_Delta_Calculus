@@ -1,0 +1,6 @@
+name = "rdc_realization"
+version = "0.1.0"
+defaultTargets = ["Realization"]
+
+[[lean_lib]]
+name = "Realization"

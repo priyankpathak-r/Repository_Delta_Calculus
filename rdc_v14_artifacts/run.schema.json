@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RDC experiment run record (specification; not a result)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "experiment",
+    "task_id",
+    "parent_digest",
+    "requirement_digest",
+    "interface",
+    "acceptance_regime",
+    "model_version",
+    "tool_budget",
+    "attempt_index",
+    "artifact_digest",
+    "checker",
+    "compiler_tests",
+    "adjudication",
+    "usage",
+    "time",
+    "human_minutes",
+    "status",
+    "repetition",
+    "study_config_digest",
+    "measurement_notes",
+    "analysis_review"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string"
+    },
+    "experiment": {
+      "enum": [
+        "A_fixed_plan",
+        "B_interface",
+        "C_economics"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "parent_digest": {
+      "type": "string"
+    },
+    "requirement_digest": {
+      "type": "string"
+    },
+    "interface": {
+      "enum": [
+        "patch",
+        "ast",
+        "delta"
+      ]
+    },
+    "acceptance_regime": {
+      "enum": [
+        "common",
+        "pbt_span",
+        "rdc"
+      ]
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "tool_budget": {
+      "type": "object",
+      "required": [
+        "max_calls",
+        "max_seconds",
+        "max_attempts"
+      ],
+      "properties": {
+        "max_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "attempt_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifact_digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checker": {
+      "type": "object",
+      "required": [
+        "version",
+        "outcome",
+        "reason_codes"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "accept",
+            "reject",
+            "not_run",
+            "error"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "compiler_tests": {
+      "type": "object",
+      "required": [
+        "compiler",
+        "common_tests",
+        "hidden_tests"
+      ],
+      "properties": {
+        "compiler": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_run",
+            "error"
+          ]
+        },
+        "common_tests": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_run",
+            "error"
+          ]
+        },
+        "hidden_tests": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_run",
+            "error"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "adjudication": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "blinded",
+        "record_digest"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "correct",
+            "incorrect",
+            "ineligible",
+            "unresolved"
+          ]
+        },
+        "blinded": {
+          "type": "boolean"
+        },
+        "record_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "other_billed_tokens",
+        "provider_record_digest"
+      ],
+      "properties": {
+        "input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "other_billed_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provider_record_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "time": {
+      "type": "object",
+      "required": [
+        "wall_seconds",
+        "machine_cpu_seconds",
+        "validator_seconds",
+        "frontend_seconds"
+      ],
+      "properties": {
+        "wall_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "machine_cpu_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "validator_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "frontend_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "human_minutes": {
+      "type": "object",
+      "required": [
+        "setup",
+        "operator_authoring",
+        "proof",
+        "review",
+        "maintenance"
+      ],
+      "properties": {
+        "setup": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "operator_authoring": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "proof": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "review": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maintenance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "refused",
+        "unsupported",
+        "timeout",
+        "failed"
+      ]
+    },
+    "repetition": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "study_config_digest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurement_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "analysis_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "static_analysis",
+        "human_detection",
+        "human_review_seconds"
+      ],
+      "properties": {
+        "static_analysis": {
+          "enum": [
+            "detected",
+            "missed",
+            "not_run",
+            "error",
+            "not_applicable"
+          ]
+        },
+        "human_detection": {
+          "enum": [
+            "detected",
+            "missed",
+            "not_run",
+            "unresolved",
+            "not_applicable"
+          ]
+        },
+        "human_review_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "description": "Per-attempt measured record. Null denotes unavailable data; measurement_notes must explain missing values. The controller additionally checks artifact identities, attempt budgets, denominators and null explanations."
+}

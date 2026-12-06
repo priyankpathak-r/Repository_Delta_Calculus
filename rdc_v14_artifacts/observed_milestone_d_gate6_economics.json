@@ -1,0 +1,84 @@
+{
+  "benchmark": "RDC Milestone D Gate 6 Total Economics & Break-Even Model (Section 7.5)",
+  "assumptions": {
+    "hourly_eng_usd": 120.0,
+    "blended_price_per_1m_tok": 5.0,
+    "fixed_plus_maint": {
+      "G0": {
+        "setup_hrs": 0.0,
+        "maint_hrs": 0.0,
+        "fixed_usd": 0.0
+      },
+      "G0.5": {
+        "setup_hrs": 8.0,
+        "maint_hrs": 4.0,
+        "fixed_usd": 1440.0
+      },
+      "G1": {
+        "setup_hrs": 40.0,
+        "maint_hrs": 10.0,
+        "fixed_usd": 6000.0
+      }
+    },
+    "observed_escape_rates": {
+      "G0": 0.5,
+      "G0.5": 0.16699999999999998,
+      "G1": 0.0
+    },
+    "observed_claude_token_cost_usd": {
+      "G0": 0.03268,
+      "G0.5": 0.03967,
+      "G1": 0.00747
+    }
+  },
+  "scenarios": {
+    "conservative": {
+      "fixed_plus_maint_usd": {
+        "G0": 0.0,
+        "G0.5": 1440.0,
+        "G1": 6000.0
+      },
+      "per_task_total_usd": {
+        "G0": 110.04,
+        "G0.5": 42.1,
+        "G1": 2.01
+      },
+      "savings_per_task_vs_G0_usd": 108.03,
+      "savings_per_task_vs_G0.5_usd": 40.09,
+      "n_break_even_vs_G0": 56,
+      "n_break_even_vs_G0.5": 114
+    },
+    "realistic": {
+      "fixed_plus_maint_usd": {
+        "G0": 0.0,
+        "G0.5": 1440.0,
+        "G1": 6000.0
+      },
+      "per_task_total_usd": {
+        "G0": 270.04,
+        "G0.5": 96.2,
+        "G1": 1.01
+      },
+      "savings_per_task_vs_G0_usd": 269.03,
+      "savings_per_task_vs_G0.5_usd": 95.19,
+      "n_break_even_vs_G0": 23,
+      "n_break_even_vs_G0.5": 48
+    },
+    "high_assurance": {
+      "fixed_plus_maint_usd": {
+        "G0": 0.0,
+        "G0.5": 1440.0,
+        "G1": 6000.0
+      },
+      "per_task_total_usd": {
+        "G0": 770.04,
+        "G0.5": 264.52,
+        "G1": 2.01
+      },
+      "savings_per_task_vs_G0_usd": 768.03,
+      "savings_per_task_vs_G0.5_usd": 262.51,
+      "n_break_even_vs_G0": 8,
+      "n_break_even_vs_G0.5": 18
+    }
+  }
+}

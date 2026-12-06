@@ -1,0 +1,855 @@
+{
+  "benchmark": "RDC Phase 2 Live Multi-Model Coding-Agent CEGIS & Token-Efficiency Benchmark",
+  "models": [
+    "claude",
+    "codex"
+  ],
+  "repos": [
+    "spring-petclinic",
+    "spring-petclinic-rest",
+    "spring-boot-realworld"
+  ],
+  "tasks_count": 6,
+  "total_live_runs": 24,
+  "summary": {
+    "overall": {
+      "G0_raw_files": {
+        "runs": 12,
+        "gate_accepted": 12,
+        "ground_truth_valid": 4,
+        "false_accepts": 8,
+        "false_accept_rate_pct": 66.7,
+        "cegis_repairs": 0,
+        "mean_prompt_tokens": 12866.0,
+        "mean_output_tokens": 317.8,
+        "mean_total_tokens": 13183.8,
+        "sum_total_tokens": 158206,
+        "mean_verifier_ms": 102.26
+      },
+      "G1_rdc_cegis": {
+        "runs": 12,
+        "gate_accepted": 9,
+        "ground_truth_valid": 9,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "cegis_repairs": 0,
+        "mean_prompt_tokens": 11615.6,
+        "mean_output_tokens": 539.8,
+        "mean_total_tokens": 12155.4,
+        "sum_total_tokens": 145865,
+        "mean_verifier_ms": 168.23
+      },
+      "token_reduction_pct": 7.8
+    },
+    "by_model": {
+      "claude": {
+        "G0_raw_files": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 3,
+          "false_accepts": 3,
+          "false_accept_rate_pct": 50.0,
+          "cegis_repairs": 0,
+          "mean_prompt_tokens": 6217.7,
+          "mean_output_tokens": 305.7,
+          "mean_total_tokens": 6523.3,
+          "sum_total_tokens": 39140,
+          "mean_verifier_ms": 102.84
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "gate_accepted": 4,
+          "ground_truth_valid": 4,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "cegis_repairs": 0,
+          "mean_prompt_tokens": 1611.7,
+          "mean_output_tokens": 713.2,
+          "mean_total_tokens": 2324.8,
+          "sum_total_tokens": 13949,
+          "mean_verifier_ms": 174.32
+        }
+      },
+      "codex": {
+        "G0_raw_files": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 1,
+          "false_accepts": 5,
+          "false_accept_rate_pct": 83.3,
+          "cegis_repairs": 0,
+          "mean_prompt_tokens": 19514.3,
+          "mean_output_tokens": 330.0,
+          "mean_total_tokens": 19844.3,
+          "sum_total_tokens": 119066,
+          "mean_verifier_ms": 101.69
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "gate_accepted": 5,
+          "ground_truth_valid": 5,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "cegis_repairs": 0,
+          "mean_prompt_tokens": 21619.5,
+          "mean_output_tokens": 366.5,
+          "mean_total_tokens": 21986.0,
+          "sum_total_tokens": 131916,
+          "mean_verifier_ms": 162.14
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7792,
+      "output_tokens": 258,
+      "total_tokens": 8050,
+      "cost_usd": 0.003363,
+      "agent_wall_ms": 8660.8,
+      "verifier_ms": 130.84,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.37,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 3049,
+      "output_tokens": 1585,
+      "total_tokens": 4634,
+      "cost_usd": 0.024118,
+      "agent_wall_ms": 31148.3,
+      "verifier_ms": 133.31,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1006,
+          "output_tokens": 475,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1048,
+          "output_tokens": 463,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 995,
+          "output_tokens": 647,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7774,
+      "output_tokens": 390,
+      "total_tokens": 8164,
+      "cost_usd": 0.0046812,
+      "agent_wall_ms": 8666.4,
+      "verifier_ms": 121.91,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.77,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 923,
+      "output_tokens": 222,
+      "total_tokens": 1145,
+      "cost_usd": 0.002316,
+      "agent_wall_ms": 8915.1,
+      "verifier_ms": 133.38,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 923,
+          "output_tokens": 222,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7843,
+      "output_tokens": 600,
+      "total_tokens": 8443,
+      "cost_usd": 0.006788099999999999,
+      "agent_wall_ms": 10952.5,
+      "verifier_ms": 0.0,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "details": {
+        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: sort mismatch"
+      }
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 2895,
+      "output_tokens": 1720,
+      "total_tokens": 4615,
+      "cost_usd": 0.024911,
+      "agent_wall_ms": 34204.5,
+      "verifier_ms": 415.66,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 991,
+          "output_tokens": 169,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 944,
+          "output_tokens": 696,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 960,
+          "output_tokens": 855,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 6770,
+      "output_tokens": 114,
+      "total_tokens": 6884,
+      "cost_usd": 0.0018208,
+      "agent_wall_ms": 8406.4,
+      "verifier_ms": 120.74,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.14,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L3-L7)",
+        "z3_counterexample": {
+          "input_tier": "MISSING",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "JUNIOR",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 946,
+      "output_tokens": 236,
+      "total_tokens": 1182,
+      "cost_usd": 0.002458,
+      "agent_wall_ms": 8572.8,
+      "verifier_ms": 119.95,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 946,
+          "output_tokens": 236,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 3573,
+      "output_tokens": 255,
+      "total_tokens": 3828,
+      "cost_usd": 0.0029111000000000002,
+      "agent_wall_ms": 8718.9,
+      "verifier_ms": 122.39,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.1,
+        "violated_clause": "RelationalEquivalence(state)",
+        "ast_blame_span": "ArticleStateService.java::updateState (L3-L7)",
+        "z3_counterexample": {
+          "input_state": "MISSING",
+          "existing.state": "PUBLISHED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "PUBLISHED"
+        }
+      }
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 957,
+      "output_tokens": 314,
+      "total_tokens": 1271,
+      "cost_usd": 0.00324,
+      "agent_wall_ms": 8591.7,
+      "verifier_ms": 124.2,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 957,
+          "output_tokens": 314,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 3554,
+      "output_tokens": 217,
+      "total_tokens": 3771,
+      "cost_usd": 0.0025292,
+      "agent_wall_ms": 8260.8,
+      "verifier_ms": 121.16,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.78,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 900,
+      "output_tokens": 202,
+      "total_tokens": 1102,
+      "cost_usd": 0.002114,
+      "agent_wall_ms": 8015.4,
+      "verifier_ms": 119.42,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 900,
+          "output_tokens": 202,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 21239,
+      "output_tokens": 498,
+      "total_tokens": 21737,
+      "cost_usd": null,
+      "agent_wall_ms": 24429.9,
+      "verifier_ms": 0.0,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "details": {
+        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: b'Sort mismatch at argument #1 for function (declare-fun and (Bool Bool) Bool) supplied sort is Int'"
+      }
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 16110,
+      "output_tokens": 181,
+      "total_tokens": 16291,
+      "cost_usd": null,
+      "agent_wall_ms": 14337.1,
+      "verifier_ms": 122.14,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16110,
+          "output_tokens": 181,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 20098,
+      "output_tokens": 330,
+      "total_tokens": 20428,
+      "cost_usd": null,
+      "agent_wall_ms": 19279.5,
+      "verifier_ms": 124.65,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.65,
+        "violated_clause": "RelationalEquivalence(discountPct)",
+        "ast_blame_span": "OwnerDiscountService.java::applyDiscount (L3-L9)",
+        "z3_counterexample": {
+          "val": "-1",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "-1",
+          "expected_value": "-1"
+        }
+      }
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 17214,
+      "output_tokens": 114,
+      "total_tokens": 17328,
+      "cost_usd": null,
+      "agent_wall_ms": 11968.7,
+      "verifier_ms": 122.67,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 17214,
+          "output_tokens": 114,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 20120,
+      "output_tokens": 568,
+      "total_tokens": 20688,
+      "cost_usd": null,
+      "agent_wall_ms": 26489.9,
+      "verifier_ms": 122.65,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.88,
+        "violated_clause": "RelationalEquivalence(status)",
+        "ast_blame_span": "PetStatusService.java::updateStatus (L3-L15)",
+        "z3_counterexample": {
+          "input_status": "QUARANTINED",
+          "existing.status": "QUARANTINED",
+          "actorRole": "USER",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "QUARANTINED",
+          "expected_value": "QUARANTINED"
+        }
+      }
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 48205,
+      "output_tokens": 1513,
+      "total_tokens": 49718,
+      "cost_usd": null,
+      "agent_wall_ms": 77264.2,
+      "verifier_ms": 366.85,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16091,
+          "output_tokens": 225,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 16057,
+          "output_tokens": 494,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 16057,
+          "output_tokens": 794,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 20637,
+      "output_tokens": 148,
+      "total_tokens": 20785,
+      "cost_usd": null,
+      "agent_wall_ms": 13361.9,
+      "verifier_ms": 119.35,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.13,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L2-L6)",
+        "z3_counterexample": {
+          "input_tier": "MISSING",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "JUNIOR",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 16069,
+      "output_tokens": 119,
+      "total_tokens": 16188,
+      "cost_usd": null,
+      "agent_wall_ms": 12460.6,
+      "verifier_ms": 121.48,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16069,
+          "output_tokens": 119,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 17543,
+      "output_tokens": 240,
+      "total_tokens": 17783,
+      "cost_usd": null,
+      "agent_wall_ms": 16616.1,
+      "verifier_ms": 121.43,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.0,
+        "violated_clause": "RelationalEquivalence(state)",
+        "ast_blame_span": "ArticleStateService.java::updateState (L2-L6)",
+        "z3_counterexample": {
+          "input_state": "MISSING",
+          "existing.state": "ARCHIVED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "ARCHIVED"
+        }
+      }
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 16067,
+      "output_tokens": 128,
+      "total_tokens": 16195,
+      "cost_usd": null,
+      "agent_wall_ms": 13206.3,
+      "verifier_ms": 119.1,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16067,
+          "output_tokens": 128,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 17449,
+      "output_tokens": 196,
+      "total_tokens": 17645,
+      "cost_usd": null,
+      "agent_wall_ms": 13759.9,
+      "verifier_ms": 122.04,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.78,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 16052,
+      "output_tokens": 144,
+      "total_tokens": 16196,
+      "cost_usd": null,
+      "agent_wall_ms": 13727.4,
+      "verifier_ms": 120.58,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 16052,
+          "output_tokens": 144,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    }
+  ]
+}

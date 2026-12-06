@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "rdc_realization",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

@@ -1,0 +1,131 @@
+{
+  "summary": {
+    "valid_accepted": 2,
+    "valid_total": 2,
+    "mutants_rejected": 6,
+    "mutants_total": 6,
+    "mean_ms": 127.64
+  },
+  "results": [
+    {
+      "case": "valid_multifile_ternary",
+      "expected_accept": true,
+      "matched": true,
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 128.92,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.0,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "case": "valid_multifile_optional_helper",
+      "expected_accept": true,
+      "matched": true,
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 129.85,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.59,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "case": "mutant_controller_drops_param",
+      "expected_accept": false,
+      "matched": true,
+      "outcome": "reject",
+      "rejecting_stage": "V_roles_crossfile",
+      "total_ms": 123.34,
+      "details": {
+        "layer": "controller",
+        "reason": "Controller VisitUpdateController.handleUpdate fails to forward incoming parameter to update(...)"
+      }
+    },
+    {
+      "case": "mutant_service_update_reset",
+      "expected_accept": false,
+      "matched": true,
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 130.11,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.08,
+        "violated_clause": "RelationalEquivalence(priority)",
+        "ast_blame_span": "VisitPolicyService.java::update (L2-L6)",
+        "z3_counterexample": {
+          "input_priority": "MISSING",
+          "existing.priority": "URGENT",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "NORMAL",
+          "expected_value": "URGENT"
+        }
+      }
+    },
+    {
+      "case": "mutant_service_row_clobber",
+      "expected_accept": false,
+      "matched": true,
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 124.23,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 0.99,
+        "violated_clause": "ParametricRowPreservation(rho) on priority",
+        "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    },
+    {
+      "case": "mutant_entity_missing_getter",
+      "expected_accept": false,
+      "matched": true,
+      "outcome": "reject",
+      "rejecting_stage": "V_roles_crossfile",
+      "total_ms": 128.23,
+      "details": {
+        "layer": "entity",
+        "reason": "Entity VisitEntity missing required field/accessor closure (priority:VisitPriority, getPriority, setPriority)"
+      }
+    },
+    {
+      "case": "mutant_sql_missing_column",
+      "expected_accept": false,
+      "matched": true,
+      "outcome": "reject",
+      "rejecting_stage": "V_roles_crossfile",
+      "total_ms": 126.94,
+      "details": {
+        "layer": "sql",
+        "reason": "Table visits missing column priority"
+      }
+    },
+    {
+      "case": "mutant_sql_same_file_collateral",
+      "expected_accept": false,
+      "matched": true,
+      "outcome": "reject",
+      "rejecting_stage": "V_raw_V_group_CST",
+      "total_ms": 129.48,
+      "details": {
+        "layer": "sql",
+        "reason": "Same-file collateral edit outside CREATE TABLE visits span in src/main/resources/db/h2/schema.sql"
+      }
+    }
+  ]
+}

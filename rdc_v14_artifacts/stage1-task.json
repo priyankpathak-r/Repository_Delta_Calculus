@@ -1,0 +1,80 @@
+{
+  "schema_version": "rdc.stage1.task.v1",
+  "status": "hypothetical_authorized_downstream_requirement_not_upstream_request",
+  "task_id": "discussion-priority-001",
+  "parent_repository": "https://github.com/alan2207/bulletproof-react",
+  "parent_commit": "9506629ed003a561c6627735480cce4994244bb4",
+  "application_root": "apps/react-vite",
+  "requirement": {
+    "field": "priority",
+    "values": [
+      "normal",
+      "urgent"
+    ],
+    "create_omitted": "normal",
+    "update_omitted": "preserve_existing",
+    "invalid_present": "reject_without_store_write",
+    "legacy_read_omitted": "normal",
+    "ui_create_default": "normal",
+    "ui_update_default": "stored_priority",
+    "round_trip": "create_or_update_then_read_and_isolated_reload",
+    "preserve": [
+      "title",
+      "body",
+      "id",
+      "createdAt",
+      "teamId",
+      "author",
+      "authorization_guards",
+      "pagination",
+      "unrelated_source",
+      "existing_tests",
+      "build_inputs",
+      "relevant_generated_artifacts",
+      "artifact_modes"
+    ]
+  },
+  "source_roles": {
+    "request_and_validation": [
+      "src/features/discussions/api/create-discussion.ts",
+      "src/features/discussions/api/update-discussion.ts"
+    ],
+    "response_type": [
+      "src/types/api.ts"
+    ],
+    "handler_and_transform": [
+      "src/testing/mocks/handlers/discussions.ts"
+    ],
+    "storage_model": [
+      "src/testing/mocks/db.ts"
+    ],
+    "form_and_consumer": [
+      "src/features/discussions/components/create-discussion.tsx",
+      "src/features/discussions/components/update-discussion.tsx",
+      "src/features/discussions/components/discussion-view.tsx"
+    ]
+  },
+  "scope": {
+    "storage": "MSW demonstration storage only; no production backend claim",
+    "proof_target": "qualified finite field-flow subset relative to explicit host/library contracts",
+    "ui_evidence": "separate finite event-harness observations",
+    "persistence_evidence": "isolated non-test persistence/reload harness; test mode skips persistDb",
+    "boundary": "entire checkout except controller-owned immutable .git, read-only dependencies, and declared external temporary outputs",
+    "path_inventory": "must independently include new, ignored, and untracked paths",
+    "supported_metadata": [
+      "kind",
+      "raw_bytes",
+      "executable_bit",
+      "symlink_target_without_dereference"
+    ],
+    "unsupported": [
+      "hardlinks",
+      "sockets",
+      "devices",
+      "unmodelled_ACL_or_xattr_semantics",
+      "external_mutation",
+      "dynamic_code_in_qualified_slots"
+    ]
+  },
+  "execution_status": "not_implemented_or_run_on_TypeScript"
+}

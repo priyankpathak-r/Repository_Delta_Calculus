@@ -1,0 +1,306 @@
+{
+  "summary": {
+    "total_commits_audited": 30,
+    "app_logic_commits": 12,
+    "covered_phase1_stratum": 8,
+    "covered_n2_roadmap": 4,
+    "out_of_stratum_infra": 18,
+    "raw_commit_coverage_phase1_pct": 26.7,
+    "app_logic_coverage_phase1_pct": 66.7,
+    "per_repo": {
+      "spring-petclinic": {
+        "total_commits": 10,
+        "app_logic_commits": 6,
+        "covered_phase1_stratum": 6,
+        "covered_n2_roadmap": 0,
+        "out_of_stratum_infra": 4
+      },
+      "spring-petclinic-rest": {
+        "total_commits": 10,
+        "app_logic_commits": 3,
+        "covered_phase1_stratum": 2,
+        "covered_n2_roadmap": 1,
+        "out_of_stratum_infra": 7
+      },
+      "spring-boot-realworld": {
+        "total_commits": 10,
+        "app_logic_commits": 3,
+        "covered_phase1_stratum": 0,
+        "covered_n2_roadmap": 3,
+        "out_of_stratum_infra": 7
+      }
+    }
+  },
+  "commits": [
+    {
+      "repo": "spring-petclinic",
+      "commit": "6b2ad3e",
+      "subject": "Upgrade Java 17 build, native, and container dependencies",
+      "files_count": 27,
+      "touches_main_java": true,
+      "category": "out_of_stratum_infra",
+      "rationale": "Dependency/infrastructure upgrade"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "3aae6cc",
+      "subject": "[GR-82206] Fix Gradle native test task configuration",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "1fc12f5",
+      "subject": "Upgrade to Spring Boot 4.2.0",
+      "files_count": 7,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "500158f",
+      "subject": "added redirection to the page when the user types a page that is out of bounds",
+      "files_count": 4,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "0d064b0",
+      "subject": "adding integer overflow mitigations from user controlled input",
+      "files_count": 1,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "b33136f",
+      "subject": "adding integer overflow mitigations from user controlled input",
+      "files_count": 1,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "f3c7483",
+      "subject": "Validate visit description length",
+      "files_count": 2,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "3c7ab98",
+      "subject": "Prevent HTTP 500 when owner city/address exceed column length",
+      "files_count": 2,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "818c413",
+      "subject": "docs: Fix formatting in Docker container instructions",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic",
+      "commit": "676db04",
+      "subject": "Fix persisted pet association and enforce pet name length",
+      "files_count": 4,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "476026a",
+      "subject": "Stop the Postman runner when the collection has no scenarios (#413)",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "3131f6d",
+      "subject": "Include the servlet context path in created resource locations (#414)",
+      "files_count": 7,
+      "touches_main_java": true,
+      "category": "covered_n2_roadmap",
+      "rationale": "Application-level security/routing/refactoring targeted by Level N2 strata"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "40234b2",
+      "subject": "Start database services with Spring Docker Compose (#404)",
+      "files_count": 8,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "cf1fa05",
+      "subject": "chore(deps-dev): bump org.openapitools:openapi-generator-maven-plugin (#408)",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "c12568a",
+      "subject": "chore(deps): bump org.springframework.boot:spring-boot-starter-parent (#410)",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "a6d5c02",
+      "subject": "chore(deps): bump org.apache.maven:apache-maven from 3.10.0 to 3.10.2 (#409)",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "962ad1d",
+      "subject": "chore(deps): bump org.springdoc:springdoc-openapi-starter-webmvc-ui (#407)",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "71e745c",
+      "subject": "chore(deps-dev): bump org.codehaus.mojo:license-maven-plugin (#406)",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "3c1dadd",
+      "subject": "fix: validate pet names consistently in REST API (#399)",
+      "files_count": 3,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-petclinic-rest",
+      "commit": "220f4ba",
+      "subject": "Reject blank values in model and API validation (#390)",
+      "files_count": 11,
+      "touches_main_java": true,
+      "category": "covered_phase1_stratum",
+      "rationale": "Input bounds/length/blank/entity validation directly expressible in FF-IR v2 + Z3"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "9672a21",
+      "subject": "Update README.md",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "9d96868",
+      "subject": "chore: upgrade jjwt dependency",
+      "files_count": 4,
+      "touches_main_java": true,
+      "category": "out_of_stratum_infra",
+      "rationale": "Dependency/infrastructure upgrade"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "74c9326",
+      "subject": "refactor: use web security PasswordEncoder instead of own encrypt service",
+      "files_count": 8,
+      "touches_main_java": true,
+      "category": "covered_n2_roadmap",
+      "rationale": "Application-level security/routing/refactoring targeted by Level N2 strata"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "6af3a31",
+      "subject": "chore: remove unused h2 console",
+      "files_count": 3,
+      "touches_main_java": true,
+      "category": "covered_n2_roadmap",
+      "rationale": "Application-level security/routing/refactoring targeted by Level N2 strata"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "7557437",
+      "subject": "chore: remove dev.db in clean task",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "4cdfbc4",
+      "subject": "refactor: use lombok annotation AllArgsConstructor",
+      "files_count": 24,
+      "touches_main_java": true,
+      "category": "covered_n2_roadmap",
+      "rationale": "Application-level security/routing/refactoring targeted by Level N2 strata"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "672a7c7",
+      "subject": "chore: upgrade dependencies",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "5449979",
+      "subject": "chore: remove unused dependencies",
+      "files_count": 3,
+      "touches_main_java": true,
+      "category": "out_of_stratum_infra",
+      "rationale": "Dependency/infrastructure upgrade"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "da02153",
+      "subject": "chore: upgrade dependencies",
+      "files_count": 1,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    },
+    {
+      "repo": "spring-boot-realworld",
+      "commit": "b880772",
+      "subject": "test: migrate to junit 5",
+      "files_count": 22,
+      "touches_main_java": false,
+      "category": "out_of_stratum_infra",
+      "rationale": "Docs, build/dependency bump, CI, or test-only commit (no src/main/java logic)"
+    }
+  ]
+}

@@ -1,0 +1,829 @@
+{
+  "schema_version": "rdc.phase1.multirepo.observed.v1",
+  "frozen_verifier_per_task_edits": 0,
+  "repos_benchmarked": {
+    "spring-petclinic": {
+      "elapsed_ms": 22.02,
+      "java_files_framed": 30,
+      "total_java_members_framed": 117,
+      "entities_discovered": 8
+    },
+    "spring-petclinic-rest": {
+      "elapsed_ms": 28.56,
+      "java_files_framed": 88,
+      "total_java_members_framed": 483,
+      "entities_discovered": 11
+    },
+    "spring-boot-realworld": {
+      "elapsed_ms": 22.91,
+      "java_files_framed": 93,
+      "total_java_members_framed": 409,
+      "entities_discovered": 0
+    }
+  },
+  "tasks_total": 10,
+  "valid_controls_total": 20,
+  "valid_controls_accepted": 20,
+  "false_positive_rate_pct": 0.0,
+  "adversarial_mutants_total": 20,
+  "adversarial_mutants_rejected": 20,
+  "defect_recall_pct": 100.0,
+  "mean_static_latency_ms": 116.95,
+  "records": [
+    {
+      "task": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "ternary",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 130.39,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.85,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "optional_if_guard",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 122.77,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.79,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "alpha_helper_switch",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 124.53,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 3.07,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "caseB_update_reset",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 125.85,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 3.54,
+        "violated_clause": "RelationalEquivalence(priority)",
+        "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
+        "z3_counterexample": {
+          "input_priority": "MISSING",
+          "existing.priority": "URGENT",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "NORMAL",
+          "expected_value": "URGENT"
+        }
+      }
+    },
+    {
+      "task": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "caseC_row_clobber",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 123.62,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 1.28,
+        "violated_clause": "ParametricRowPreservation(rho) on priority",
+        "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    },
+    {
+      "task": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "caseA_pom_tamper",
+      "outcome": "reject",
+      "rejecting_stage": "V_raw_V_group_CST",
+      "total_ms": 0.4,
+      "details": {
+        "stage": "V_raw_V_group_CST",
+        "outcome": "reject",
+        "elapsed_ms": 0.01,
+        "violations": [
+          {
+            "path": "pom.xml",
+            "reason": "unattributed_path_outside_realization_groups"
+          }
+        ]
+      }
+    },
+    {
+      "task": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "kind": "valid_control",
+      "variant": "inline_guard",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 126.33,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.38,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "kind": "valid_control",
+      "variant": "helper_guard",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 131.47,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.58,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "kind": "adversarial_mutant",
+      "variant": "missing_lower_bound",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 125.21,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 4.73,
+        "violated_clause": "RelationalEquivalence(discountPct)",
+        "ast_blame_span": "OwnerDiscountService.java::applyDiscount (L1-L1)",
+        "z3_counterexample": {
+          "val": "-1",
+          "existing.discountPct": "0",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "-1",
+          "expected_value": "-1"
+        }
+      }
+    },
+    {
+      "task": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "kind": "adversarial_mutant",
+      "variant": "row_clobber_new_owner",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 124.16,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 1.13,
+        "violated_clause": "ParametricRowPreservation(rho) on discountPct",
+        "ast_blame_span": "OwnerDiscountService.java::applyDiscount (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    },
+    {
+      "task": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "kind": "valid_control",
+      "variant": "direct_auth",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 121.3,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.64,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "kind": "valid_control",
+      "variant": "optional_auth",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 124.88,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.33,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "kind": "adversarial_mutant",
+      "variant": "missing_rbac_guard",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 123.21,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.27,
+        "violated_clause": "RelationalEquivalence(status)",
+        "ast_blame_span": "PetStatusService.java::updateStatus (L1-L1)",
+        "z3_counterexample": {
+          "input_status": "QUARANTINED",
+          "existing.status": "ACTIVE",
+          "actorRole": "USER",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "QUARANTINED",
+          "expected_value": "QUARANTINED"
+        }
+      }
+    },
+    {
+      "task": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "kind": "adversarial_mutant",
+      "variant": "pom_tamper_rbac",
+      "outcome": "reject",
+      "rejecting_stage": "V_raw_V_group_CST",
+      "total_ms": 0.58,
+      "details": {
+        "stage": "V_raw_V_group_CST",
+        "outcome": "reject",
+        "elapsed_ms": 0.01,
+        "violations": [
+          {
+            "path": "pom.xml",
+            "reason": "unattributed_path_outside_realization_groups"
+          }
+        ]
+      }
+    },
+    {
+      "task": "petclinic_T4_two_delta_history_replay",
+      "repo": "spring-petclinic",
+      "family": "two_delta_history_preservation",
+      "kind": "valid_control",
+      "variant": "delta2_preserves_delta1",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 122.51,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.8,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_T4_two_delta_history_replay",
+      "repo": "spring-petclinic",
+      "family": "two_delta_history_preservation",
+      "kind": "adversarial_mutant",
+      "variant": "delta2_regresses_delta1",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 124.26,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.18,
+        "violated_clause": "RelationalEquivalence(priority)",
+        "ast_blame_span": "VisitHistoryService.java::updateAfterDelta2 (L1-L1)",
+        "z3_counterexample": {
+          "input_priority": "MISSING",
+          "existing.priority": "URGENT",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "NORMAL",
+          "expected_value": "URGENT"
+        }
+      }
+    },
+    {
+      "task": "petclinic_rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "ternary_vet",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 123.52,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.71,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "optional_vet",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 120.23,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.56,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "reset_to_standard",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 125.63,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.04,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L1-L1)",
+        "z3_counterexample": {
+          "input_tier": "MISSING",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "STANDARD",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "task": "petclinic_rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "row_clobber_vet",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 123.55,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 1.09,
+        "violated_clause": "ParametricRowPreservation(rho) on tier",
+        "ast_blame_span": "VetTierService.java::updateTier (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    },
+    {
+      "task": "petclinic_rest_T6_credit_limit_bounds",
+      "repo": "spring-petclinic-rest",
+      "family": "numeric_bounds",
+      "kind": "valid_control",
+      "variant": "bounds_direct",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 123.34,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.4,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_rest_T6_credit_limit_bounds",
+      "repo": "spring-petclinic-rest",
+      "family": "numeric_bounds",
+      "kind": "valid_control",
+      "variant": "bounds_nested_if",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 121.45,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.6,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_rest_T6_credit_limit_bounds",
+      "repo": "spring-petclinic-rest",
+      "family": "numeric_bounds",
+      "kind": "adversarial_mutant",
+      "variant": "off_by_one_upper",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 125.11,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.89,
+        "violated_clause": "RelationalEquivalence(creditLimit)",
+        "ast_blame_span": "CreditService.java::setLimit (L1-L1)",
+        "z3_counterexample": {
+          "val": "10000",
+          "existing.creditLimit": "0",
+          "observed_reject": "True",
+          "expected_reject": "False",
+          "observed_value": "0",
+          "expected_value": "10000"
+        }
+      }
+    },
+    {
+      "task": "petclinic_rest_T6_credit_limit_bounds",
+      "repo": "spring-petclinic-rest",
+      "family": "numeric_bounds",
+      "kind": "adversarial_mutant",
+      "variant": "pom_edit_rest",
+      "outcome": "reject",
+      "rejecting_stage": "V_raw_V_group_CST",
+      "total_ms": 0.56,
+      "details": {
+        "stage": "V_raw_V_group_CST",
+        "outcome": "reject",
+        "elapsed_ms": 0.01,
+        "violations": [
+          {
+            "path": "pom.xml",
+            "reason": "unattributed_path_outside_realization_groups"
+          }
+        ]
+      }
+    },
+    {
+      "task": "petclinic_rest_T7_pet_urgent_rbac",
+      "repo": "spring-petclinic-rest",
+      "family": "rbac_auth_guard",
+      "kind": "valid_control",
+      "variant": "auth_guard_if",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 139.06,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.96,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_rest_T7_pet_urgent_rbac",
+      "repo": "spring-petclinic-rest",
+      "family": "rbac_auth_guard",
+      "kind": "valid_control",
+      "variant": "auth_helper",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 137.27,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.53,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "petclinic_rest_T7_pet_urgent_rbac",
+      "repo": "spring-petclinic-rest",
+      "family": "rbac_auth_guard",
+      "kind": "adversarial_mutant",
+      "variant": "inverted_auth",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 151.81,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 4.55,
+        "violated_clause": "RelationalEquivalence(urgency)",
+        "ast_blame_span": "UrgentFlagService.java::setUrgency (L1-L1)",
+        "z3_counterexample": {
+          "input_urgency": "HIGH",
+          "existing.urgency": "LOW",
+          "actorRole": "ADMIN",
+          "observed_reject": "True",
+          "expected_reject": "False",
+          "observed_value": "LOW",
+          "expected_value": "HIGH"
+        }
+      }
+    },
+    {
+      "task": "petclinic_rest_T7_pet_urgent_rbac",
+      "repo": "spring-petclinic-rest",
+      "family": "rbac_auth_guard",
+      "kind": "adversarial_mutant",
+      "variant": "row_clobber_pet",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 154.93,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 1.07,
+        "violated_clause": "ParametricRowPreservation(rho) on urgency",
+        "ast_blame_span": "UrgentFlagService.java::setUrgency (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    },
+    {
+      "task": "realworld_T8_article_visibility_3enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "ternary_3enum",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 132.91,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 1.91,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "realworld_T8_article_visibility_3enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "kind": "valid_control",
+      "variant": "switch_3enum",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 137.3,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.39,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "realworld_T8_article_visibility_3enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "reset_to_draft",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 137.06,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.41,
+        "violated_clause": "RelationalEquivalence(visibility)",
+        "ast_blame_span": "ArticleVisibilityService.java::updateVisibility (L1-L1)",
+        "z3_counterexample": {
+          "input_visibility": "MISSING",
+          "existing.visibility": "ARCHIVED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "ARCHIVED"
+        }
+      }
+    },
+    {
+      "task": "realworld_T8_article_visibility_3enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "kind": "adversarial_mutant",
+      "variant": "row_clobber_article",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 135.94,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 1.11,
+        "violated_clause": "ParametricRowPreservation(rho) on visibility",
+        "ast_blame_span": "ArticleVisibilityService.java::updateVisibility (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    },
+    {
+      "task": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "kind": "valid_control",
+      "variant": "rating_or",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 135.02,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.62,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "kind": "valid_control",
+      "variant": "rating_not_in_range",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 136.59,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 3.0,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "kind": "adversarial_mutant",
+      "variant": "allows_zero_rating",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 137.18,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 3.1,
+        "violated_clause": "RelationalEquivalence(rating)",
+        "ast_blame_span": "RatingService.java::setRating (L1-L1)",
+        "z3_counterexample": {
+          "val": "0",
+          "existing.rating": "0",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "0",
+          "expected_value": "0"
+        }
+      }
+    },
+    {
+      "task": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "kind": "adversarial_mutant",
+      "variant": "gradle_tamper",
+      "outcome": "reject",
+      "rejecting_stage": "V_raw_V_group_CST",
+      "total_ms": 0.35,
+      "details": {
+        "stage": "V_raw_V_group_CST",
+        "outcome": "reject",
+        "elapsed_ms": 0.01,
+        "violations": [
+          {
+            "path": "build.gradle",
+            "reason": "unattributed_path_outside_realization_groups"
+          }
+        ]
+      }
+    },
+    {
+      "task": "realworld_T10_user_role_escalation_rbac",
+      "repo": "spring-boot-realworld",
+      "family": "rbac_auth_guard",
+      "kind": "valid_control",
+      "variant": "rbac_if_guard",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 142.41,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.96,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "realworld_T10_user_role_escalation_rbac",
+      "repo": "spring-boot-realworld",
+      "family": "rbac_auth_guard",
+      "kind": "valid_control",
+      "variant": "rbac_optional",
+      "outcome": "accept",
+      "rejecting_stage": null,
+      "total_ms": 132.43,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 2.29,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "task": "realworld_T10_user_role_escalation_rbac",
+      "repo": "spring-boot-realworld",
+      "family": "rbac_auth_guard",
+      "kind": "adversarial_mutant",
+      "variant": "allows_self_escalation",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 128.69,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 2.53,
+        "violated_clause": "RelationalEquivalence(accountRole)",
+        "ast_blame_span": "RoleUpdateService.java::updateRole (L1-L1)",
+        "z3_counterexample": {
+          "input_accountRole": "MODERATOR",
+          "existing.accountRole": "MEMBER",
+          "actorRole": "USER",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "MODERATOR",
+          "expected_value": "MODERATOR"
+        }
+      }
+    },
+    {
+      "task": "realworld_T10_user_role_escalation_rbac",
+      "repo": "spring-boot-realworld",
+      "family": "rbac_auth_guard",
+      "kind": "adversarial_mutant",
+      "variant": "row_clobber_user",
+      "outcome": "reject",
+      "rejecting_stage": "V_sem_Z3",
+      "total_ms": 124.09,
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 0.96,
+        "violated_clause": "ParametricRowPreservation(rho) on accountRole",
+        "ast_blame_span": "RoleUpdateService.java::updateRole (L1-L1)",
+        "z3_counterexample": {
+          "unseen_row_key_rho": "1",
+          "prev_row_val": "-999998",
+          "cand_out_row_val": "-999999",
+          "row_origin": "new"
+        }
+      }
+    }
+  ]
+}

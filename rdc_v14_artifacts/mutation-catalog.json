@@ -1,0 +1,90 @@
+{
+  "schema_version": "rdc.mutations.v1",
+  "status": "benchmark_specification_no_observed_detection_results",
+  "denominator": "all eligible independently adjudicated candidates, with non-applicable operators reported",
+  "categories": [
+    {
+      "id": "missing_semantic_edit",
+      "example": "omit persistence field",
+      "expected_rejector": "V_sem"
+    },
+    {
+      "id": "wrong_target_symbol",
+      "example": "add priority to Comment instead of Discussion",
+      "expected_rejector": "V_roles_or_V_sem"
+    },
+    {
+      "id": "stale_parent",
+      "example": "substitute different parent identity",
+      "expected_rejector": "V_bind"
+    },
+    {
+      "id": "wrong_value",
+      "example": "normalize urgent to normal",
+      "expected_rejector": "V_sem"
+    },
+    {
+      "id": "unrelated_same_file",
+      "example": "change pagination constant",
+      "expected_rejector": "V_raw_V_group"
+    },
+    {
+      "id": "unrelated_cross_file",
+      "example": "alter another feature",
+      "expected_rejector": "V_raw_V_group"
+    },
+    {
+      "id": "weakened_test",
+      "example": "delete an assertion in a framed test",
+      "expected_rejector": "V_raw_V_group"
+    },
+    {
+      "id": "package_config",
+      "example": "change package.json metadata or dependency input",
+      "expected_rejector": "V_raw_V_group"
+    },
+    {
+      "id": "generated_tampering",
+      "example": "modify a qualified generated output directly or via an unauthorized input",
+      "expected_rejector": "V_raw_V_group",
+      "applicability": "frozen fixture must identify the real generator, inputs and outputs"
+    },
+    {
+      "id": "metadata_only",
+      "example": "toggle executable bit",
+      "expected_rejector": "V_raw_V_group"
+    },
+    {
+      "id": "forged_witness",
+      "example": "claim unrelated edit belongs to priority operator",
+      "expected_rejector": "V_group"
+    },
+    {
+      "id": "incomplete_manifest",
+      "example": "omit changed file from materializer manifest",
+      "expected_rejector": "V_raw_V_group"
+    },
+    {
+      "id": "omitted_dependency",
+      "example": "omit update-form import/reference from claimed scope",
+      "expected_rejector": "V_roles_or_V_sem"
+    },
+    {
+      "id": "update_preservation_violation",
+      "example": "update omission resets stored urgent priority (Case B; violates object-level Update preservation policy in Q)",
+      "expected_rejector": "V_sem"
+    },
+    {
+      "id": "parametric_row_violation",
+      "example": "record reconstruction drops or overwrites untouched payload row fields rho",
+      "expected_rejector": "V_sem"
+    }
+  ],
+  "required_controls": [
+    "correct_reference_candidate",
+    "admissible_alternative_candidate",
+    "unchanged_wrong_candidate",
+    "hidden_from_mutator_holdout_candidates"
+  ],
+  "observed_results": null
+}

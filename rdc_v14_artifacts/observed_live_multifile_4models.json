@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "G0_raw_files": {
+      "runs": 4,
+      "valid": 0,
+      "valid_pct": 0.0,
+      "false_accepts": 4,
+      "false_accept_pct": 100.0,
+      "sum_total_tokens": 68179,
+      "tokens_per_valid": null,
+      "mean_verifier_ms": 0.0
+    },
+    "G1_rdc_cegis": {
+      "runs": 4,
+      "valid": 4,
+      "valid_pct": 100.0,
+      "false_accepts": 0,
+      "false_accept_pct": 0.0,
+      "sum_total_tokens": 39364,
+      "tokens_per_valid": 9841.0,
+      "mean_verifier_ms": 125.0
+    }
+  },
+  "runs": [
+    {
+      "model": "claude-sonnet-5-5",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "total_tokens": 10784,
+      "prompt_tokens": 8448,
+      "output_tokens": 2336,
+      "cost_usd": 0.057148000000000004,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "verifier_ms": 0.0,
+      "rejecting_stage": "V_sem_unsupported"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "total_tokens": 2257,
+      "prompt_tokens": 1412,
+      "output_tokens": 845,
+      "cost_usd": 0.014094,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "verifier_ms": 123.16,
+      "rejecting_stage": null
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "total_tokens": 13263,
+      "prompt_tokens": 8469,
+      "output_tokens": 4794,
+      "cost_usd": 0.0040906,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "verifier_ms": 0.0,
+      "rejecting_stage": "V_sem_unsupported"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "total_tokens": 3190,
+      "prompt_tokens": 1433,
+      "output_tokens": 1757,
+      "cost_usd": 0.001165,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "verifier_ms": 121.86,
+      "rejecting_stage": null
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "total_tokens": 23024,
+      "prompt_tokens": 21459,
+      "output_tokens": 1565,
+      "cost_usd": null,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "verifier_ms": 0.0,
+      "rejecting_stage": "V_sem_unsupported"
+    },
+    {
+      "model": "gpt-6-astra",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "total_tokens": 17936,
+      "prompt_tokens": 17478,
+      "output_tokens": 458,
+      "cost_usd": null,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "verifier_ms": 128.37,
+      "rejecting_stage": null
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "total_tokens": 21108,
+      "prompt_tokens": 20832,
+      "output_tokens": 276,
+      "cost_usd": null,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "verifier_ms": 0.0,
+      "rejecting_stage": "V_sem_unsupported"
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "total_tokens": 15981,
+      "prompt_tokens": 15693,
+      "output_tokens": 288,
+      "cost_usd": null,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "verifier_ms": 126.75,
+      "rejecting_stage": null
+    }
+  ]
+}
