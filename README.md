@@ -1,9 +1,12 @@
 # Repository Delta Calculus (RDC) — Version 2.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24895314.svg)](https://doi.org/10.5281/zenodo.24895314)
+
 **Checking Semantic Change Realization and Repository Edit Accountability**
 
 - **Author:** Priyank Pathak (Independent Researcher)
 - **ORCID:** [0009-0000-5488-7514](https://orcid.org/0009-0000-5488-7514)
+- **DOI:** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
 - **Date:** 6 December 2026
 - **Main Paper:** [Repository_Delta_Calculus_White_Paper_v2_0.pdf](./Repository_Delta_Calculus_White_Paper_v2_0.pdf)
 - **Plain-English 1-to-1 Mirror:** [Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf)
@@ -21,4 +24,19 @@
 ```bash
 ./reproduce_all.sh          # Deterministic Lean 4 + Z3 + Multi-Repo + Economics checks
 ./reproduce_all.sh --live   # Also re-runs live LLM benchmarks (requires CLI auth)
+```
+
+## Citation
+
+```bibtex
+@techreport{pathak2026rdc,
+  author      = {Pathak, Priyank},
+  title       = {Repository Delta Calculus: Checking Semantic Change Realization and Repository Edit Accountability},
+  version     = {2.0.0},
+  year        = {2026},
+  month       = dec,
+  publisher   = {Zenodo},
+  doi         = {10.5281/zenodo.24895314},
+  url         = {https://doi.org/10.5281/zenodo.24895314}
+}
 ```
