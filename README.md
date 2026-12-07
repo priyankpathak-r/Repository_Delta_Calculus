@@ -1,13 +1,14 @@
 # Repository Delta Calculus (RDC) — Version 2.1
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24895314.svg)](https://doi.org/10.5281/zenodo.24895314)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24895312.svg)](https://doi.org/10.5281/zenodo.24895312)
 
 **Checking Semantic Change Realization and Repository Edit Accountability**
 
 - **Author:** Priyank Pathak (Independent Researcher)
 - **ORCID:** [0009-0000-5488-7514](https://orcid.org/0009-0000-5488-7514)
-- **Zenodo Concept / v2.0 DOI:** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
-- **Date:** 7 December 2026 *(preserves Version 2.0 baseline)*
+- **Zenodo Concept DOI (Always latest version):** [10.5281/zenodo.24895312](https://doi.org/10.5281/zenodo.24895312)
+- **Version 2.1 DOI (7 Dec 2026):** [10.5281/zenodo.24948151](https://doi.org/10.5281/zenodo.24948151)
+- **Version 2.0.0 DOI (6 Dec 2026, preserved baseline):** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
 - **Latest Main Paper (v2.1):** [Repository_Delta_Calculus_White_Paper_v2_1.pdf](./Repository_Delta_Calculus_White_Paper_v2_1.pdf)
 - **Latest Plain-English 1-to-1 Mirror (v2.1):** [Repository_Delta_Calculus_White_Paper_v2_1_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v2_1_ELI5.pdf)
 - **Preserved v2.0 Baseline:** [v2.0 PDF](./Repository_Delta_Calculus_White_Paper_v2_0.pdf) · [v2.0 ELI5 PDF](./Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf)
@@ -37,7 +38,7 @@
   year        = {2026},
   month       = dec,
   publisher   = {Zenodo},
-  doi         = {10.5281/zenodo.24895314},
-  url         = {https://doi.org/10.5281/zenodo.24895314}
+  doi         = {10.5281/zenodo.24948151},
+  url         = {https://doi.org/10.5281/zenodo.24895312}
 }
 ```

@@ -4,8 +4,8 @@ title: "Repository Delta Calculus: Checking Semantic Change Realization and Repo
 type: report
 version: "2.1.0"
 date-released: "2026-12-07"
-doi: "10.5281/zenodo.24895314"
-url: "https://doi.org/10.5281/zenodo.24895314"
+doi: "10.5281/zenodo.24948151"
+url: "https://doi.org/10.5281/zenodo.24895312"
 repository-code: "https://github.com/priyankpathak-r/Repository_Delta_Calculus"
 authors:
   - family-names: "Pathak"
