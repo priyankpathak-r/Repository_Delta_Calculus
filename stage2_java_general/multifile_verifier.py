@@ -197,6 +197,9 @@ def main() -> None:
         valid_ctrl = (
             'public class VisitUpdateController {\n'
             '  private final VisitPolicyService visitService;\n'
+            '  public VisitUpdateController(VisitPolicyService visitService) {\n'
+            '    this.visitService = visitService;\n'
+            '  }\n'
             '  public VisitEntity handleUpdate(VisitEntity visit, String rawPriority) {\n'
             '    return visitService.update(visit, rawPriority);\n'
             '  }\n'
@@ -212,6 +215,7 @@ def main() -> None:
             '}\n'
         )
         valid_svc_optional = (
+            'import java.util.Optional;\n'
             'public class VisitPolicyService {\n'
             '  private VisitPriority pick(VisitPriority p, VisitEntity e) {\n'
             '    return Optional.ofNullable(p).orElseGet(e::getPriority);\n'

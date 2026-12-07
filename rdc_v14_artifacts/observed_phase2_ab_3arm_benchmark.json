@@ -9,38 +9,38 @@
       "G0_raw_files": {
         "runs": 12,
         "gate_accepted": 12,
-        "ground_truth_valid": 6,
-        "valid_rate_pct": 50.0,
-        "false_accepts": 6,
-        "false_accept_rate_pct": 50.0,
-        "sum_total_tokens": 157238,
-        "mean_total_tokens": 13103.2,
-        "tokens_per_valid": 26206.3,
-        "mean_gate_ms": 115.0
+        "ground_truth_valid": 5,
+        "valid_rate_pct": 41.7,
+        "false_accepts": 7,
+        "false_accept_rate_pct": 58.3,
+        "sum_total_tokens": 182287,
+        "mean_total_tokens": 15190.6,
+        "tokens_per_valid": 36457.4,
+        "mean_gate_ms": 116.9
       },
       "G0_5_pbt_span": {
         "runs": 12,
-        "gate_accepted": 11,
-        "ground_truth_valid": 10,
-        "valid_rate_pct": 83.3,
-        "false_accepts": 2,
-        "false_accept_rate_pct": 16.7,
-        "sum_total_tokens": 196696,
-        "mean_total_tokens": 16391.3,
-        "tokens_per_valid": 19669.6,
-        "mean_gate_ms": 464.6
+        "gate_accepted": 12,
+        "ground_truth_valid": 9,
+        "valid_rate_pct": 75.0,
+        "false_accepts": 3,
+        "false_accept_rate_pct": 25.0,
+        "sum_total_tokens": 232414,
+        "mean_total_tokens": 19367.8,
+        "tokens_per_valid": 25823.8,
+        "mean_gate_ms": 459.2
       },
       "G1_rdc_cegis": {
         "runs": 12,
-        "gate_accepted": 12,
-        "ground_truth_valid": 12,
-        "valid_rate_pct": 100.0,
-        "false_accepts": 0,
-        "false_accept_rate_pct": 0.0,
-        "sum_total_tokens": 107492,
-        "mean_total_tokens": 8957.7,
-        "tokens_per_valid": 8957.7,
-        "mean_gate_ms": 145.4
+        "gate_accepted": 10,
+        "ground_truth_valid": 10,
+        "valid_rate_pct": 83.3,
+        "false_accepts": 1,
+        "false_accept_rate_pct": 8.3,
+        "sum_total_tokens": 139905,
+        "mean_total_tokens": 11658.8,
+        "tokens_per_valid": 13990.5,
+        "mean_gate_ms": 124.3
       }
     },
     "by_model": {
@@ -48,38 +48,38 @@
         "G0_raw_files": {
           "runs": 6,
           "gate_accepted": 6,
-          "ground_truth_valid": 3,
-          "valid_rate_pct": 50.0,
-          "false_accepts": 3,
-          "false_accept_rate_pct": 50.0,
-          "sum_total_tokens": 39220,
-          "mean_total_tokens": 6536.7,
-          "tokens_per_valid": 13073.3,
-          "mean_gate_ms": 102.4
+          "ground_truth_valid": 2,
+          "valid_rate_pct": 33.3,
+          "false_accepts": 4,
+          "false_accept_rate_pct": 66.7,
+          "sum_total_tokens": 39046,
+          "mean_total_tokens": 6507.7,
+          "tokens_per_valid": 19523.0,
+          "mean_gate_ms": 105.2
         },
         "G0_5_pbt_span": {
           "runs": 6,
-          "gate_accepted": 5,
-          "ground_truth_valid": 5,
-          "valid_rate_pct": 83.3,
-          "false_accepts": 1,
-          "false_accept_rate_pct": 16.7,
-          "sum_total_tokens": 47604,
-          "mean_total_tokens": 7934.0,
-          "tokens_per_valid": 9520.8,
-          "mean_gate_ms": 533.8
+          "gate_accepted": 6,
+          "ground_truth_valid": 4,
+          "valid_rate_pct": 66.7,
+          "false_accepts": 2,
+          "false_accept_rate_pct": 33.3,
+          "sum_total_tokens": 47565,
+          "mean_total_tokens": 7927.5,
+          "tokens_per_valid": 11891.2,
+          "mean_gate_ms": 525.0
         },
         "G1_rdc_cegis": {
           "runs": 6,
-          "gate_accepted": 6,
-          "ground_truth_valid": 6,
-          "valid_rate_pct": 100.0,
-          "false_accepts": 0,
-          "false_accept_rate_pct": 0.0,
-          "sum_total_tokens": 8962,
-          "mean_total_tokens": 1493.7,
-          "tokens_per_valid": 1493.7,
-          "mean_gate_ms": 157.2
+          "gate_accepted": 4,
+          "ground_truth_valid": 4,
+          "valid_rate_pct": 66.7,
+          "false_accepts": 1,
+          "false_accept_rate_pct": 16.7,
+          "sum_total_tokens": 15236,
+          "mean_total_tokens": 2539.3,
+          "tokens_per_valid": 3809.0,
+          "mean_gate_ms": 123.1
         }
       },
       "codex": {
@@ -90,10 +90,10 @@
           "valid_rate_pct": 50.0,
           "false_accepts": 3,
           "false_accept_rate_pct": 50.0,
-          "sum_total_tokens": 118018,
-          "mean_total_tokens": 19669.7,
-          "tokens_per_valid": 39339.3,
-          "mean_gate_ms": 127.7
+          "sum_total_tokens": 143241,
+          "mean_total_tokens": 23873.5,
+          "tokens_per_valid": 47747.0,
+          "mean_gate_ms": 128.5
         },
         "G0_5_pbt_span": {
           "runs": 6,
@@ -102,10 +102,10 @@
           "valid_rate_pct": 83.3,
           "false_accepts": 1,
           "false_accept_rate_pct": 16.7,
-          "sum_total_tokens": 149092,
-          "mean_total_tokens": 24848.7,
-          "tokens_per_valid": 29818.4,
-          "mean_gate_ms": 395.4
+          "sum_total_tokens": 184849,
+          "mean_total_tokens": 30808.2,
+          "tokens_per_valid": 36969.8,
+          "mean_gate_ms": 393.3
         },
         "G1_rdc_cegis": {
           "runs": 6,
@@ -114,10 +114,10 @@
           "valid_rate_pct": 100.0,
           "false_accepts": 0,
           "false_accept_rate_pct": 0.0,
-          "sum_total_tokens": 98530,
-          "mean_total_tokens": 16421.7,
-          "tokens_per_valid": 16421.7,
-          "mean_gate_ms": 133.6
+          "sum_total_tokens": 124669,
+          "mean_total_tokens": 20778.2,
+          "tokens_per_valid": 20778.2,
+          "mean_gate_ms": 125.4
         }
       }
     }
@@ -136,7 +136,7 @@
     "post_quarantine_raw_outcome": "accept",
     "post_quarantine_z3_outcome": "accept",
     "extra_llm_tokens": 0,
-    "elapsed_ms": 583.59
+    "elapsed_ms": 243.7
   },
   "runs_3arm": [
     {
@@ -148,20 +148,28 @@
       "arm": "G0_raw_files",
       "turns_used": 1,
       "prompt_tokens": 7792,
-      "output_tokens": 341,
-      "total_tokens": 8133,
-      "cost_usd": 0.004193,
-      "agent_wall_ms": 10153.6,
-      "verifier_ms": 130.37,
+      "output_tokens": 295,
+      "total_tokens": 8087,
+      "cost_usd": 0.034114,
+      "agent_wall_ms": 13399.2,
+      "verifier_ms": 135.87,
       "gate_accepted": true,
-      "ground_truth_valid": true,
-      "false_accept": false,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": true,
+      "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "stage": "javac_error",
+        "elapsed_ms": 219.9,
+        "error": "VisitPolicyService.java:2: error: cannot find symbol\n@Service\n ^\n  symbol: class Service\n1 error"
+      },
+      "final_code": "@Service\npublic class VisitPolicyService {\n\n\t/**\n\t * Updates the priority of the given visit. If {@code raw} is omitted, the existing\n\t * priority is preserved (defaulting to NORMAL when none has been set yet).\n\t * @throws IllegalArgumentException if {@code raw} is not a valid priority\n\t */\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (p != null) {\n\t\t\te.setPriority(p);\n\t\t}\n\t\telse if (e.getPriority() == null) {\n\t\t\te.setPriority(VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.28,
+        "elapsed_ms": 2.59,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -173,30 +181,39 @@
       "family": "enum_update_preserve",
       "arm": "G0_5_pbt_span",
       "turns_used": 2,
-      "prompt_tokens": 8751,
-      "output_tokens": 609,
-      "total_tokens": 9360,
-      "agent_wall_ms": 17824.5,
-      "gate_ms": 515.7,
+      "prompt_tokens": 8788,
+      "output_tokens": 668,
+      "total_tokens": 9456,
+      "agent_wall_ms": 19791.4,
+      "gate_ms": 524.2,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 304.6,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n\t/**\n\t * Updates the priority of a visit from raw input.\n\t * <ul>\n\t * <li>Valid value: applied.</li>\n\t * <li>Omitted: existing priority is preserved, or NORMAL if none is set.</li>\n\t * <li>Invalid: {@code VisitPriority.parse} throws.</li>\n\t * </ul>\n\t */\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (p != null) {\n\t\t\te.setPriority(p);\n\t\t}\n\t\telse if (e.getPriority() == null) {\n\t\t\te.setPriority(VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 7792,
-          "output_tokens": 309,
+          "output_tokens": 325,
           "g05_outcome": "reject",
-          "g05_ms": 233.9
+          "g05_ms": 239.4
         },
         {
           "turn": 2,
-          "prompt_tokens": 959,
-          "output_tokens": 300,
+          "prompt_tokens": 996,
+          "output_tokens": 343,
           "g05_outcome": "accept",
-          "g05_ms": 281.8
+          "g05_ms": 284.8
         }
       ]
     },
@@ -208,29 +225,38 @@
       "family": "enum_update_preserve",
       "arm": "G1_rdc_cegis",
       "turns_used": 2,
-      "prompt_tokens": 2058,
-      "output_tokens": 973,
-      "total_tokens": 3031,
-      "cost_usd": 0.014038,
-      "agent_wall_ms": 20442.2,
-      "verifier_ms": 120.74,
+      "prompt_tokens": 2077,
+      "output_tokens": 845,
+      "total_tokens": 2922,
+      "cost_usd": 0.012834,
+      "agent_wall_ms": 21781.0,
+      "verifier_ms": 121.53,
       "gate_accepted": true,
-      "ground_truth_valid": true,
-      "false_accept": false,
-      "cegis_repaired": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 273.1,
+        "error": "Exception in thread \"main\" java.lang.IllegalArgumentException: Invalid visit priority\n\tat VisitPolicyService.update(VisitPolicyService.java:17)\n\tat OracleRunner.main(OracleRunner.java:13)"
+      },
+      "final_code": "public class VisitPolicyService {\n\n    public Visit update(Visit e, String raw) {\n        if (e == null) {\n            throw new IllegalArgumentException(\"visit must not be null\");\n        }\n\n        // Omitted: preserve the existing priority and all other fields.\n        if (raw == null) {\n            return e;\n        }\n\n        // Parse before any write so an invalid value leaves the entity untouched.\n        VisitPriority p = VisitPriority.parse(raw);\n        if (p == null) {\n            throw new IllegalArgumentException(\"Invalid visit priority\");\n        }\n\n        e.setPriority(p);\n        return e;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 1006,
-          "output_tokens": 430,
+          "output_tokens": 396,
           "outcome": "reject",
           "rejecting_stage": "V_sem_unsupported"
         },
         {
           "turn": 2,
-          "prompt_tokens": 1052,
-          "output_tokens": 543,
+          "prompt_tokens": 1071,
+          "output_tokens": 449,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -245,20 +271,30 @@
       "arm": "G0_raw_files",
       "turns_used": 1,
       "prompt_tokens": 7774,
-      "output_tokens": 285,
-      "total_tokens": 8059,
-      "cost_usd": 0.0036312000000000002,
-      "agent_wall_ms": 8542.8,
-      "verifier_ms": 121.01,
+      "output_tokens": 241,
+      "total_tokens": 8015,
+      "cost_usd": 0.033502000000000004,
+      "agent_wall_ms": 9711.1,
+      "verifier_ms": 119.19,
       "gate_accepted": true,
       "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 248.5,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tprivate static final int MAX_DISCOUNT_PCT = 50;\n\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (o == null) {\n\t\t\tthrow new IllegalArgumentException(\"Owner must not be null\");\n\t\t}\n\t\tif (pct < 0 || pct > MAX_DISCOUNT_PCT) {\n\t\t\tthrow new IllegalArgumentException(\n\t\t\t\t\t\"Discount percentage must be between 0 and \" + MAX_DISCOUNT_PCT + \" but was \" + pct);\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 2.51,
+        "elapsed_ms": 2.49,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -270,37 +306,46 @@
       "family": "numeric_bounds",
       "arm": "G0_5_pbt_span",
       "turns_used": 3,
-      "prompt_tokens": 9956,
-      "output_tokens": 1127,
-      "total_tokens": 11083,
-      "agent_wall_ms": 25862.3,
-      "gate_ms": 671.8,
+      "prompt_tokens": 9742,
+      "output_tokens": 1001,
+      "total_tokens": 10743,
+      "agent_wall_ms": 29898.3,
+      "gate_ms": 732.9,
       "host_executed": true,
-      "gate_accepted": false,
+      "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
-      "repaired": false,
+      "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 260.1,
+        "error": ""
+      },
+      "final_code": "/**\n * Applies loyalty discounts to owners.\n */\npublic class OwnerDiscountService {\n\n\tprivate static final int MAX_DISCOUNT_PCT = 50;\n\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (o == null) {\n\t\t\tthrow new IllegalArgumentException(\"Owner must not be null\");\n\t\t}\n\t\tif (pct < 0 || pct > MAX_DISCOUNT_PCT) {\n\t\t\tthrow new IllegalArgumentException(\n\t\t\t\t\t\"Discount percentage must be between 0 and \" + MAX_DISCOUNT_PCT + \" but was \" + pct);\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 7774,
-          "output_tokens": 391,
+          "output_tokens": 284,
           "g05_outcome": "reject",
-          "g05_ms": 226.6
+          "g05_ms": 232.3
         },
         {
           "turn": 2,
-          "prompt_tokens": 1091,
-          "output_tokens": 368,
+          "prompt_tokens": 984,
+          "output_tokens": 284,
           "g05_outcome": "reject",
-          "g05_ms": 215.3
+          "g05_ms": 223.9
         },
         {
           "turn": 3,
-          "prompt_tokens": 1091,
-          "output_tokens": 368,
-          "g05_outcome": "reject",
-          "g05_ms": 229.9
+          "prompt_tokens": 984,
+          "output_tokens": 433,
+          "g05_outcome": "accept",
+          "g05_ms": 276.7
         }
       ]
     },
@@ -313,21 +358,30 @@
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
       "prompt_tokens": 923,
-      "output_tokens": 223,
-      "total_tokens": 1146,
-      "cost_usd": 0.002326,
-      "agent_wall_ms": 7869.4,
-      "verifier_ms": 126.8,
+      "output_tokens": 222,
+      "total_tokens": 1145,
+      "cost_usd": 0.002316,
+      "agent_wall_ms": 8067.7,
+      "verifier_ms": 126.46,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 259.0,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n    private static final int MIN_PCT = 0;\n    private static final int MAX_PCT = 50;\n\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < MIN_PCT || pct > MAX_PCT) {\n            throw new IllegalArgumentException(\n                \"Discount percentage must be between \" + MIN_PCT + \" and \" + MAX_PCT + \": \" + pct);\n        }\n        if (o == null) {\n            throw new IllegalArgumentException(\"Owner must not be null\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 923,
-          "output_tokens": 223,
+          "output_tokens": 222,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -342,18 +396,26 @@
       "arm": "G0_raw_files",
       "turns_used": 1,
       "prompt_tokens": 7843,
-      "output_tokens": 737,
-      "total_tokens": 8580,
-      "cost_usd": 0.0081581,
-      "agent_wall_ms": 11860.5,
+      "output_tokens": 581,
+      "total_tokens": 8424,
+      "cost_usd": 0.037178,
+      "agent_wall_ms": 10916.4,
       "verifier_ms": 0.0,
       "gate_accepted": true,
       "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
       "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": "V_sem_unsupported",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "stage": "javac_error",
+        "elapsed_ms": 226.8,
+        "error": "PetStatusService.java:4: error: cannot find symbol\n\tprivate static final Set<Role> PRIVILEGED = Set.of(Role.ADMIN, Role.VET);\n\t                                                                   ^\n  symbol:   variable VET\n  location: class Role\n1 error"
+      },
+      "final_code": "public class PetStatusService {\n\n\tprivate static final Set<Role> PRIVILEGED = Set.of(Role.ADMIN, Role.VET);\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tObjects.requireNonNull(p, \"pet must not be null\");\n\n\t\tPetStatus requested = PetStatus.parse(raw);\n\t\tif (requested == null) {\n\t\t\treturn p; // nothing provided: keep existing status\n\t\t}\n\n\t\tPetStatus current = p.getStatus();\n\t\tif (requested == current) {\n\t\t\treturn p; // no change\n\t\t}\n\n\t\t// Entering or leaving quarantine is a sensitive transition\n\t\tboolean sensitive = requested == PetStatus.QUARANTINED || current == PetStatus.QUARANTINED;\n\t\tif (sensitive && (r == null || !PRIVILEGED.contains(r))) {\n\t\t\tthrow new SecurityException(\"Role \" + r + \" is not permitted to change quarantine status\");\n\t\t}\n\n\t\tp.setStatus(requested);\n\t\treturn p;\n\t}\n\n}",
       "details": {
-        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: sort mismatch"
+        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: Value cannot be converted into a Z3 Boolean value"
       }
     },
     {
@@ -364,30 +426,39 @@
       "family": "rbac_auth_guard",
       "arm": "G0_5_pbt_span",
       "turns_used": 2,
-      "prompt_tokens": 9043,
-      "output_tokens": 1322,
-      "total_tokens": 10365,
-      "agent_wall_ms": 22355.9,
-      "gate_ms": 541.5,
+      "prompt_tokens": 9073,
+      "output_tokens": 1643,
+      "total_tokens": 10716,
+      "agent_wall_ms": 25524.5,
+      "gate_ms": 520.5,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": false,
       "false_accept": true,
       "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 324.1,
+        "error": "Exception in thread \"main\" java.lang.SecurityException: Role USER is not allowed to change quarantine status\n\tat PetStatusService.updateStatus(PetStatusService.java:30)\n\tat OracleRunner.main(OracleRunner.java:14)"
+      },
+      "final_code": "public class PetStatusService {\n\n\tprivate static final Set<String> PRIVILEGED_ROLES = Set.of(\"ADMIN\", \"VETERINARIAN\", \"VET\");\n\n\t/**\n\t * Updates the pet's status from a raw request value.\n\t * <p>\n\t * A null/omitted value keeps the existing status. Any change to or from\n\t * {@code QUARANTINED} is sensitive and is limited to privileged roles.\n\t * @throws NullPointerException if the pet is null\n\t * @throws SecurityException if the role is not permitted to make the change\n\t * @throws IllegalArgumentException if the raw value is not a valid status\n\t */\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tObjects.requireNonNull(p, \"pet must not be null\");\n\n\t\tPetStatus requested = PetStatus.parse(raw);\n\t\tif (requested == null) {\n\t\t\treturn p;\n\t\t}\n\n\t\tPetStatus current = p.getStatus();\n\t\tif (requested == current) {\n\t\t\treturn p;\n\t\t}\n\n\t\tboolean sensitive = requested == PetStatus.QUARANTINED || current == PetStatus.QUARANTINED;\n\t\tif (sensitive && !isPrivileged(r)) {\n\t\t\tthrow new SecurityException(\"Role \" + r + \" is not allowed to change quarantine status\");\n\t\t}\n\n\t\tp.setStatus(requested);\n\t\treturn p;\n\t}\n\n\tprivate static boolean isPrivileged(Role r) {\n\t\treturn r != null && PRIVILEGED_ROLES.contains(r.name());\n\t}\n\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 7843,
-          "output_tokens": 718,
+          "output_tokens": 866,
           "g05_outcome": "reject",
-          "g05_ms": 237.7
+          "g05_ms": 235.3
         },
         {
           "turn": 2,
-          "prompt_tokens": 1200,
-          "output_tokens": 604,
+          "prompt_tokens": 1230,
+          "output_tokens": 777,
           "g05_outcome": "accept",
-          "g05_ms": 303.8
+          "g05_ms": 285.2
         }
       ]
     },
@@ -398,25 +469,48 @@
       "repo": "spring-petclinic",
       "family": "rbac_auth_guard",
       "arm": "G1_rdc_cegis",
-      "turns_used": 1,
-      "prompt_tokens": 991,
-      "output_tokens": 347,
-      "total_tokens": 1338,
-      "cost_usd": 0.003573,
-      "agent_wall_ms": 9139.9,
-      "verifier_ms": 327.66,
-      "gate_accepted": true,
+      "turns_used": 3,
+      "prompt_tokens": 3171,
+      "output_tokens": 1285,
+      "total_tokens": 4456,
+      "cost_usd": 0.021665,
+      "agent_wall_ms": 32003.4,
+      "verifier_ms": 0.81,
+      "gate_accepted": false,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
-      "rejecting_stage": null,
+      "rejecting_stage": "V_sem_unsupported",
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 286.9,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        if (raw == null || raw.isBlank()) {\n            return p; // preserve current status\n        }\n        String normalized = raw.trim().toUpperCase();\n        PetStatus s = PetStatus.valueOf(normalized);\n        boolean quarantine = PetStatus.QUARANTINED.equals(s);\n        boolean admin = Role.ADMIN.equals(r);\n        if (quarantine && !admin) {\n            throw new SecurityException(\"Only ADMIN may quarantine a pet\");\n        }\n        p.setStatus(s);\n        return p;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 991,
-          "output_tokens": 347,
-          "outcome": "accept",
-          "rejecting_stage": null
+          "output_tokens": 330,
+          "outcome": "reject",
+          "rejecting_stage": "V_roles_shadow_type"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1184,
+          "output_tokens": 349,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 996,
+          "output_tokens": 606,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
         }
       ]
     },
@@ -431,18 +525,28 @@
       "prompt_tokens": 6770,
       "output_tokens": 114,
       "total_tokens": 6884,
-      "cost_usd": 0.0018208,
-      "agent_wall_ms": 8268.8,
-      "verifier_ms": 120.5,
+      "cost_usd": 0.028215999999999998,
+      "agent_wall_ms": 7732.1,
+      "verifier_ms": 128.48,
       "gate_accepted": true,
       "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
       "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 288.0,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=SENIOR got=JUNIOR\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = VetTier.parse(raw);\n        v.setTier(t != null ? t : VetTier.JUNIOR);\n        return v;\n    }\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 2.09,
+        "elapsed_ms": 2.19,
         "violated_clause": "RelationalEquivalence(tier)",
         "ast_blame_span": "VetTierService.java::updateTier (L3-L7)",
         "z3_counterexample": {
@@ -464,29 +568,38 @@
       "arm": "G0_5_pbt_span",
       "turns_used": 2,
       "prompt_tokens": 7618,
-      "output_tokens": 320,
-      "total_tokens": 7938,
-      "agent_wall_ms": 15501.8,
-      "gate_ms": 643.3,
+      "output_tokens": 255,
+      "total_tokens": 7873,
+      "agent_wall_ms": 16088.2,
+      "gate_ms": 550.7,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 295.9,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = raw == null ? null : VetTier.parse(raw);\n        if (t != null) {\n            v.setTier(t);\n        }\n        return v;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 6770,
           "output_tokens": 114,
           "g05_outcome": "reject",
-          "g05_ms": 257.9
+          "g05_ms": 280.8
         },
         {
           "turn": 2,
           "prompt_tokens": 848,
-          "output_tokens": 206,
+          "output_tokens": 141,
           "g05_outcome": "accept",
-          "g05_ms": 385.4
+          "g05_ms": 269.9
         }
       ]
     },
@@ -499,21 +612,30 @@
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
       "prompt_tokens": 946,
-      "output_tokens": 214,
-      "total_tokens": 1160,
-      "cost_usd": 0.002238,
-      "agent_wall_ms": 8772.0,
-      "verifier_ms": 121.18,
+      "output_tokens": 245,
+      "total_tokens": 1191,
+      "cost_usd": 0.002548,
+      "agent_wall_ms": 9584.5,
+      "verifier_ms": 119.34,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 277.8,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        Objects.requireNonNull(v, \"v\");\n        VetTier parsed = VetTier.parse(raw);\n        if (parsed != null) {\n            v.setTier(parsed);\n        }\n        // parsed == null: omitted input, preserve existing tier\n        return v;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 946,
-          "output_tokens": 214,
+          "output_tokens": 245,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -528,20 +650,30 @@
       "arm": "G0_raw_files",
       "turns_used": 1,
       "prompt_tokens": 3573,
-      "output_tokens": 220,
-      "total_tokens": 3793,
-      "cost_usd": 0.0025611,
-      "agent_wall_ms": 8276.3,
-      "verifier_ms": 121.76,
+      "output_tokens": 292,
+      "total_tokens": 3865,
+      "cost_usd": 0.017208,
+      "agent_wall_ms": 10476.9,
+      "verifier_ms": 122.05,
       "gate_accepted": true,
       "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
       "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 272.6,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=PUBLISHED got=DRAFT\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class ArticleStateService {\n\n  public Article updateState(Article a, String raw) {\n    ArticleState s = ArticleState.parse(raw);\n    a.setState(s != null ? s : ArticleState.DRAFT);\n    return a;\n  }\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 2.04,
+        "elapsed_ms": 2.12,
         "violated_clause": "RelationalEquivalence(state)",
         "ast_blame_span": "ArticleStateService.java::updateState (L3-L7)",
         "z3_counterexample": {
@@ -563,29 +695,38 @@
       "arm": "G0_5_pbt_span",
       "turns_used": 2,
       "prompt_tokens": 4426,
-      "output_tokens": 651,
-      "total_tokens": 5077,
-      "agent_wall_ms": 18645.2,
-      "gate_ms": 557.6,
+      "output_tokens": 580,
+      "total_tokens": 5006,
+      "agent_wall_ms": 19183.1,
+      "gate_ms": 550.4,
       "host_executed": true,
       "gate_accepted": true,
-      "ground_truth_valid": true,
-      "false_accept": false,
-      "repaired": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 287.7,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: expected reject\n\tat OracleRunner.main(OracleRunner.java:17)"
+      },
+      "final_code": "public class ArticleStateService {\n\n  public Article updateState(Article a, String raw) {\n    if (a == null || raw == null) {\n      return a;\n    }\n    try {\n      ArticleState s = ArticleState.parse(raw);\n      if (s != null) {\n        a.setState(s);\n      }\n    } catch (IllegalArgumentException ignored) {\n      // invalid input: keep the current state\n    }\n    return a;\n  }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 3573,
-          "output_tokens": 393,
+          "output_tokens": 249,
           "g05_outcome": "reject",
-          "g05_ms": 280.3
+          "g05_ms": 282.4
         },
         {
           "turn": 2,
           "prompt_tokens": 853,
-          "output_tokens": 258,
+          "output_tokens": 331,
           "g05_outcome": "accept",
-          "g05_ms": 277.3
+          "g05_ms": 268.0
         }
       ]
     },
@@ -596,25 +737,48 @@
       "repo": "spring-boot-realworld",
       "family": "enum_update_preserve",
       "arm": "G1_rdc_cegis",
-      "turns_used": 1,
-      "prompt_tokens": 957,
-      "output_tokens": 227,
-      "total_tokens": 1184,
-      "cost_usd": 0.00237,
-      "agent_wall_ms": 8886.1,
-      "verifier_ms": 124.03,
-      "gate_accepted": true,
-      "ground_truth_valid": true,
+      "turns_used": 3,
+      "prompt_tokens": 3158,
+      "output_tokens": 1254,
+      "total_tokens": 4412,
+      "cost_usd": 0.021436,
+      "agent_wall_ms": 31098.8,
+      "verifier_ms": 247.61,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
       "false_accept": false,
       "cegis_repaired": false,
-      "rejecting_stage": null,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 266.1,
+        "error": "Exception in thread \"main\" java.lang.IllegalArgumentException: state must not be null\n\tat ArticleStateService.parse(ArticleStateService.java:17)\n\tat ArticleStateService.updateState(ArticleStateService.java:9)\n\tat OracleRunner.main(OracleRunner.java:7)"
+      },
+      "final_code": "public class ArticleStateService {\n\n    public Article updateState(Article a, String raw) {\n        if (a == null) {\n            throw new IllegalArgumentException(\"article must not be null\");\n        }\n        // Contract: the new state must be valid; otherwise reject without mutating the article.\n        ArticleState s = parse(raw);\n        // Only the state field is modified; all other fields (open row rho) are preserved.\n        a.setState(s);\n        return a;\n    }\n\n    private static ArticleState parse(String raw) {\n        if (raw == null) {\n            throw new IllegalArgumentException(\"state must not be null\");\n        }\n        try {\n            return ArticleState.valueOf(raw.trim().toUpperCase(Locale.ROOT));\n        } catch (IllegalArgumentException e) {\n            throw new IllegalArgumentException(\"unknown article state: \" + raw, e);\n        }\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 957,
-          "output_tokens": 227,
-          "outcome": "accept",
-          "rejecting_stage": null
+          "output_tokens": 384,
+          "outcome": "reject",
+          "rejecting_stage": "V_roles_shadow_type"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1206,
+          "output_tokens": 343,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 995,
+          "output_tokens": 527,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
         }
       ]
     },
@@ -629,18 +793,28 @@
       "prompt_tokens": 3554,
       "output_tokens": 217,
       "total_tokens": 3771,
-      "cost_usd": 0.0025292,
-      "agent_wall_ms": 8021.3,
-      "verifier_ms": 120.69,
+      "cost_usd": 0.016382,
+      "agent_wall_ms": 9230.1,
+      "verifier_ms": 125.6,
       "gate_accepted": true,
       "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 254.2,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n  private static final int MIN_RATING = 1;\n  private static final int MAX_RATING = 5;\n\n  public Comment setRating(Comment c, int score) {\n    if (c == null) {\n      throw new IllegalArgumentException(\"comment must not be null\");\n    }\n    if (score < MIN_RATING || score > MAX_RATING) {\n      throw new IllegalArgumentException(\n          \"rating must be between \" + MIN_RATING + \" and \" + MAX_RATING + \" stars\");\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 2.52,
+        "elapsed_ms": 2.77,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -653,22 +827,31 @@
       "arm": "G0_5_pbt_span",
       "turns_used": 1,
       "prompt_tokens": 3554,
-      "output_tokens": 227,
-      "total_tokens": 3781,
-      "agent_wall_ms": 8047.2,
-      "gate_ms": 272.9,
+      "output_tokens": 217,
+      "total_tokens": 3771,
+      "agent_wall_ms": 8597.8,
+      "gate_ms": 271.2,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 257.5,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n  private static final int MIN_RATING = 1;\n  private static final int MAX_RATING = 5;\n\n  public Comment setRating(Comment c, int score) {\n    if (c == null) {\n      throw new IllegalArgumentException(\"comment must not be null\");\n    }\n    if (score < MIN_RATING || score > MAX_RATING) {\n      throw new IllegalArgumentException(\n          \"rating must be between \" + MIN_RATING + \" and \" + MAX_RATING + \" stars\");\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 3554,
-          "output_tokens": 227,
+          "output_tokens": 217,
           "g05_outcome": "accept",
-          "g05_ms": 272.9
+          "g05_ms": 271.2
         }
       ]
     },
@@ -681,21 +864,30 @@
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
       "prompt_tokens": 900,
-      "output_tokens": 203,
-      "total_tokens": 1103,
-      "cost_usd": 0.002124,
-      "agent_wall_ms": 8514.7,
-      "verifier_ms": 122.53,
+      "output_tokens": 210,
+      "total_tokens": 1110,
+      "cost_usd": 0.002194,
+      "agent_wall_ms": 8545.6,
+      "verifier_ms": 122.98,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 256.2,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n\n    private static final int MIN_SCORE = 1;\n    private static final int MAX_SCORE = 5;\n\n    public Comment setRating(Comment c, int score) {\n        if (c == null) {\n            throw new IllegalArgumentException(\"comment must not be null\");\n        }\n        if (score < MIN_SCORE || score > MAX_SCORE) {\n            throw new IllegalArgumentException(\n                    \"score must be between \" + MIN_SCORE + \" and \" + MAX_SCORE + \" but was \" + score);\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 900,
-          "output_tokens": 203,
+          "output_tokens": 210,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -709,21 +901,31 @@
       "family": "enum_update_preserve",
       "arm": "G0_raw_files",
       "turns_used": 1,
-      "prompt_tokens": 21239,
-      "output_tokens": 387,
-      "total_tokens": 21626,
+      "prompt_tokens": 24709,
+      "output_tokens": 110,
+      "total_tokens": 24819,
       "cost_usd": null,
-      "agent_wall_ms": 21396.3,
-      "verifier_ms": 121.28,
+      "agent_wall_ms": 27310.4,
+      "verifier_ms": 131.99,
       "gate_accepted": true,
       "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 290.6,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (p != null) {\n\t\t\te.setPriority(p);\n\t\t}\n\t\telse if (e.getPriority() == null) {\n\t\t\te.setPriority(VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 2.13,
+        "elapsed_ms": 2.31,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -735,23 +937,32 @@
       "family": "enum_update_preserve",
       "arm": "G0_5_pbt_span",
       "turns_used": 1,
-      "prompt_tokens": 20081,
-      "output_tokens": 363,
-      "total_tokens": 20444,
-      "agent_wall_ms": 19688.7,
-      "gate_ms": 277.6,
+      "prompt_tokens": 24709,
+      "output_tokens": 130,
+      "total_tokens": 24839,
+      "agent_wall_ms": 15441.0,
+      "gate_ms": 284.9,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 299.7,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (p != null) {\n\t\t\te.setPriority(p);\n\t\t}\n\t\telse if (e.getPriority() == null) {\n\t\t\te.setPriority(VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 20081,
-          "output_tokens": 363,
+          "prompt_tokens": 24709,
+          "output_tokens": 130,
           "g05_outcome": "accept",
-          "g05_ms": 277.6
+          "g05_ms": 284.9
         }
       ]
     },
@@ -763,22 +974,31 @@
       "family": "enum_update_preserve",
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
-      "prompt_tokens": 16110,
-      "output_tokens": 197,
-      "total_tokens": 16307,
+      "prompt_tokens": 20738,
+      "output_tokens": 73,
+      "total_tokens": 20811,
       "cost_usd": null,
-      "agent_wall_ms": 14643.5,
-      "verifier_ms": 119.82,
+      "agent_wall_ms": 12790.5,
+      "verifier_ms": 139.52,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 283.3,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n    public Visit update(Visit e, String raw) {\n        VisitPriority priority = VisitPriority.parse(raw);\n        if (priority != null) {\n            e.setPriority(priority);\n        }\n        return e;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16110,
-          "output_tokens": 197,
+          "prompt_tokens": 20738,
+          "output_tokens": 73,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -792,21 +1012,31 @@
       "family": "numeric_bounds",
       "arm": "G0_raw_files",
       "turns_used": 1,
-      "prompt_tokens": 20098,
-      "output_tokens": 185,
-      "total_tokens": 20283,
+      "prompt_tokens": 24726,
+      "output_tokens": 101,
+      "total_tokens": 24827,
       "cost_usd": null,
-      "agent_wall_ms": 14880.1,
-      "verifier_ms": 120.47,
+      "agent_wall_ms": 13371.7,
+      "verifier_ms": 149.42,
       "gate_accepted": true,
       "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 292.7,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (pct < 0 || pct > 50) {\n\t\t\tthrow new IllegalArgumentException(\"Discount percentage must be between 0 and 50.\");\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 2.5,
+        "elapsed_ms": 2.77,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -818,23 +1048,32 @@
       "family": "numeric_bounds",
       "arm": "G0_5_pbt_span",
       "turns_used": 1,
-      "prompt_tokens": 20098,
-      "output_tokens": 208,
-      "total_tokens": 20306,
-      "agent_wall_ms": 14884.5,
-      "gate_ms": 261.9,
+      "prompt_tokens": 24726,
+      "output_tokens": 104,
+      "total_tokens": 24830,
+      "agent_wall_ms": 13326.6,
+      "gate_ms": 296.2,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 261.7,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (pct < 0 || pct > 50) {\n\t\t\tthrow new IllegalArgumentException(\"Discount percentage must be between 0 and 50\");\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 20098,
-          "output_tokens": 208,
+          "prompt_tokens": 24726,
+          "output_tokens": 104,
           "g05_outcome": "accept",
-          "g05_ms": 261.9
+          "g05_ms": 296.2
         }
       ]
     },
@@ -846,22 +1085,31 @@
       "family": "numeric_bounds",
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
-      "prompt_tokens": 16056,
-      "output_tokens": 132,
-      "total_tokens": 16188,
+      "prompt_tokens": 20684,
+      "output_tokens": 76,
+      "total_tokens": 20760,
       "cost_usd": null,
-      "agent_wall_ms": 12481.0,
-      "verifier_ms": 121.64,
+      "agent_wall_ms": 12711.3,
+      "verifier_ms": 130.14,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 252.2,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < 0 || pct > 50) {\n            throw new IllegalArgumentException(\"Discount percentage must be between 0 and 50\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16056,
-          "output_tokens": 132,
+          "prompt_tokens": 20684,
+          "output_tokens": 76,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -875,31 +1123,41 @@
       "family": "rbac_auth_guard",
       "arm": "G0_raw_files",
       "turns_used": 1,
-      "prompt_tokens": 20120,
-      "output_tokens": 693,
-      "total_tokens": 20813,
+      "prompt_tokens": 24748,
+      "output_tokens": 209,
+      "total_tokens": 24957,
       "cost_usd": null,
-      "agent_wall_ms": 33401.7,
-      "verifier_ms": 121.29,
+      "agent_wall_ms": 16170.0,
+      "verifier_ms": 124.38,
       "gate_accepted": true,
       "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
       "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 275.8,
+        "error": "Exception in thread \"main\" java.lang.SecurityException: Only administrators may place or release a pet from quarantine.\n\tat PetStatusService.updateStatus(PetStatusService.java:12)\n\tat OracleRunner.main(OracleRunner.java:14)"
+      },
+      "final_code": "public class PetStatusService {\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tPetStatus s = PetStatus.parse(raw);\n\t\tPetStatus current = p.getStatus();\n\t\tif (s == null || s == current) {\n\t\t\treturn p;\n\t\t}\n\n\t\tif ((s == PetStatus.QUARANTINED || current == PetStatus.QUARANTINED) && r != Role.ADMIN) {\n\t\t\tthrow new SecurityException(\"Only administrators may place or release a pet from quarantine.\");\n\t\t}\n\n\t\tp.setStatus(s);\n\t\treturn p;\n\t}\n\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 2.66,
+        "elapsed_ms": 2.85,
         "violated_clause": "RelationalEquivalence(status)",
-        "ast_blame_span": "PetStatusService.java::updateStatus (L3-L14)",
+        "ast_blame_span": "PetStatusService.java::updateStatus (L3-L16)",
         "z3_counterexample": {
-          "input_status": "QUARANTINED",
+          "input_status": "ACTIVE",
           "existing.status": "QUARANTINED",
           "actorRole": "USER",
-          "observed_reject": "False",
-          "expected_reject": "True",
+          "observed_reject": "True",
+          "expected_reject": "False",
           "observed_value": "QUARANTINED",
-          "expected_value": "QUARANTINED"
+          "expected_value": "ACTIVE"
         }
       }
     },
@@ -911,23 +1169,32 @@
       "family": "rbac_auth_guard",
       "arm": "G0_5_pbt_span",
       "turns_used": 1,
-      "prompt_tokens": 20120,
-      "output_tokens": 781,
-      "total_tokens": 20901,
-      "agent_wall_ms": 35490.2,
-      "gate_ms": 275.8,
+      "prompt_tokens": 24748,
+      "output_tokens": 255,
+      "total_tokens": 25003,
+      "agent_wall_ms": 17934.7,
+      "gate_ms": 286.4,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": false,
       "false_accept": true,
       "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 282.2,
+        "error": "Exception in thread \"main\" java.lang.SecurityException: Only an administrator can place or release a pet from quarantine.\n\tat PetStatusService.updateStatus(PetStatusService.java:11)\n\tat OracleRunner.main(OracleRunner.java:14)"
+      },
+      "final_code": "public class PetStatusService {\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tPetStatus s = PetStatus.parse(raw);\n\t\tPetStatus current = p.getStatus();\n\t\tif (s == null || s == current) {\n\t\t\treturn p;\n\t\t}\n\t\tif ((s == PetStatus.QUARANTINED || current == PetStatus.QUARANTINED) && r != Role.ADMIN) {\n\t\t\tthrow new SecurityException(\"Only an administrator can place or release a pet from quarantine.\");\n\t\t}\n\t\tp.setStatus(s);\n\t\treturn p;\n\t}\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 20120,
-          "output_tokens": 781,
+          "prompt_tokens": 24748,
+          "output_tokens": 255,
           "g05_outcome": "accept",
-          "g05_ms": 275.8
+          "g05_ms": 286.4
         }
       ]
     },
@@ -939,22 +1206,31 @@
       "family": "rbac_auth_guard",
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
-      "prompt_tokens": 16091,
-      "output_tokens": 178,
-      "total_tokens": 16269,
+      "prompt_tokens": 20719,
+      "output_tokens": 99,
+      "total_tokens": 20818,
       "cost_usd": null,
-      "agent_wall_ms": 15615.9,
-      "verifier_ms": 123.48,
+      "agent_wall_ms": 14787.2,
+      "verifier_ms": 121.49,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 279.6,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        PetStatus status = PetStatus.parse(raw);\n        if (status == PetStatus.QUARANTINED && r != Role.ADMIN) {\n            throw new SecurityException(\"Only an admin can quarantine a pet\");\n        }\n        if (status != null) {\n            p.setStatus(status);\n        }\n        return p;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16091,
-          "output_tokens": 178,
+          "prompt_tokens": 20719,
+          "output_tokens": 99,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -968,17 +1244,27 @@
       "family": "enum_update_preserve",
       "arm": "G0_raw_files",
       "turns_used": 1,
-      "prompt_tokens": 19479,
-      "output_tokens": 107,
-      "total_tokens": 19586,
+      "prompt_tokens": 24107,
+      "output_tokens": 60,
+      "total_tokens": 24167,
       "cost_usd": null,
-      "agent_wall_ms": 13626.7,
-      "verifier_ms": 122.09,
+      "agent_wall_ms": 12764.9,
+      "verifier_ms": 119.73,
       "gate_accepted": true,
       "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
       "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 254.3,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=SENIOR got=JUNIOR\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = VetTier.parse(raw);\n        v.setTier(t == null ? VetTier.JUNIOR : t);\n        return v;\n    }\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
@@ -1003,30 +1289,39 @@
       "family": "enum_update_preserve",
       "arm": "G0_5_pbt_span",
       "turns_used": 2,
-      "prompt_tokens": 35486,
-      "output_tokens": 296,
-      "total_tokens": 35782,
-      "agent_wall_ms": 30017.1,
-      "gate_ms": 574.8,
+      "prompt_tokens": 44742,
+      "output_tokens": 201,
+      "total_tokens": 44943,
+      "agent_wall_ms": 26470.7,
+      "gate_ms": 559.1,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 290.9,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        if (raw == null) {\n            return v;\n        }\n        VetTier tier = VetTier.parse(raw);\n        if (tier != null) {\n            v.setTier(tier);\n        }\n        return v;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 19479,
-          "output_tokens": 136,
+          "prompt_tokens": 24107,
+          "output_tokens": 75,
           "g05_outcome": "reject",
-          "g05_ms": 300.3
+          "g05_ms": 267.6
         },
         {
           "turn": 2,
-          "prompt_tokens": 16007,
-          "output_tokens": 160,
+          "prompt_tokens": 20635,
+          "output_tokens": 126,
           "g05_outcome": "accept",
-          "g05_ms": 274.5
+          "g05_ms": 291.5
         }
       ]
     },
@@ -1038,22 +1333,31 @@
       "family": "enum_update_preserve",
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
-      "prompt_tokens": 16069,
-      "output_tokens": 145,
-      "total_tokens": 16214,
+      "prompt_tokens": 20697,
+      "output_tokens": 61,
+      "total_tokens": 20758,
       "cost_usd": null,
-      "agent_wall_ms": 13764.3,
-      "verifier_ms": 155.23,
+      "agent_wall_ms": 13081.2,
+      "verifier_ms": 121.48,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 271.7,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        VetTier tier = VetTier.parse(raw);\n        if (tier != null) {\n            v.setTier(tier);\n        }\n        return v;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16069,
-          "output_tokens": 145,
+          "prompt_tokens": 20697,
+          "output_tokens": 61,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -1067,30 +1371,40 @@
       "family": "enum_update_preserve",
       "arm": "G0_raw_files",
       "turns_used": 1,
-      "prompt_tokens": 17543,
-      "output_tokens": 450,
-      "total_tokens": 17993,
+      "prompt_tokens": 22171,
+      "output_tokens": 120,
+      "total_tokens": 22291,
       "cost_usd": null,
-      "agent_wall_ms": 25907.6,
-      "verifier_ms": 137.07,
+      "agent_wall_ms": 13898.8,
+      "verifier_ms": 121.99,
       "gate_accepted": true,
       "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
       "false_accept": true,
       "cegis_repaired": false,
       "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "stage": "runtime_failure",
+        "elapsed_ms": 279.2,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=PUBLISHED got=DRAFT\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class ArticleStateService {\n  public Article updateState(Article a, String raw) {\n    ArticleState s = ArticleState.parse(raw);\n    a.setState(s == null ? ArticleState.DRAFT : s);\n    return a;\n  }\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 2.21,
+        "elapsed_ms": 2.04,
         "violated_clause": "RelationalEquivalence(state)",
         "ast_blame_span": "ArticleStateService.java::updateState (L2-L6)",
         "z3_counterexample": {
           "input_state": "MISSING",
-          "existing.state": "PUBLISHED",
+          "existing.state": "ARCHIVED",
           "observed_reject": "False",
           "expected_reject": "False",
           "observed_value": "DRAFT",
-          "expected_value": "PUBLISHED"
+          "expected_value": "ARCHIVED"
         }
       }
     },
@@ -1102,30 +1416,39 @@
       "family": "enum_update_preserve",
       "arm": "G0_5_pbt_span",
       "turns_used": 2,
-      "prompt_tokens": 33548,
-      "output_tokens": 398,
-      "total_tokens": 33946,
-      "agent_wall_ms": 29494.9,
-      "gate_ms": 618.0,
+      "prompt_tokens": 42804,
+      "output_tokens": 207,
+      "total_tokens": 43011,
+      "agent_wall_ms": 27875.1,
+      "gate_ms": 662.9,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 288.3,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n    public Article updateState(Article article, String raw) {\n        if (raw != null) {\n            ArticleState state = ArticleState.parse(raw);\n            if (state != null) {\n                article.setState(state);\n            }\n        }\n        return article;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 17543,
-          "output_tokens": 192,
+          "prompt_tokens": 22171,
+          "output_tokens": 123,
           "g05_outcome": "reject",
-          "g05_ms": 305.0
+          "g05_ms": 397.8
         },
         {
           "turn": 2,
-          "prompt_tokens": 16005,
-          "output_tokens": 206,
+          "prompt_tokens": 20633,
+          "output_tokens": 84,
           "g05_outcome": "accept",
-          "g05_ms": 313.0
+          "g05_ms": 265.1
         }
       ]
     },
@@ -1137,22 +1460,31 @@
       "family": "enum_update_preserve",
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
-      "prompt_tokens": 16067,
-      "output_tokens": 129,
-      "total_tokens": 16196,
+      "prompt_tokens": 20695,
+      "output_tokens": 75,
+      "total_tokens": 20770,
       "cost_usd": null,
-      "agent_wall_ms": 13728.4,
-      "verifier_ms": 141.55,
+      "agent_wall_ms": 14001.1,
+      "verifier_ms": 119.4,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 272.8,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n    public Article updateState(Article a, String raw) {\n        ArticleState s = ArticleState.parse(raw);\n        if (s != null) {\n            a.setState(s);\n        }\n        return a;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16067,
-          "output_tokens": 129,
+          "prompt_tokens": 20695,
+          "output_tokens": 75,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -1166,21 +1498,31 @@
       "family": "numeric_bounds",
       "arm": "G0_raw_files",
       "turns_used": 1,
-      "prompt_tokens": 17449,
-      "output_tokens": 268,
-      "total_tokens": 17717,
+      "prompt_tokens": 22077,
+      "output_tokens": 103,
+      "total_tokens": 22180,
       "cost_usd": null,
-      "agent_wall_ms": 17605.1,
-      "verifier_ms": 143.96,
+      "agent_wall_ms": 14265.8,
+      "verifier_ms": 123.54,
       "gate_accepted": true,
       "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 252.1,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n  public Comment setRating(Comment c, int score) {\n    if (score < 1 || score > 5) {\n      throw new IllegalArgumentException(\"Rating must be between 1 and 5 stars\");\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 2.66,
+        "elapsed_ms": 2.49,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -1192,23 +1534,32 @@
       "family": "numeric_bounds",
       "arm": "G0_5_pbt_span",
       "turns_used": 1,
-      "prompt_tokens": 17449,
-      "output_tokens": 264,
-      "total_tokens": 17713,
-      "agent_wall_ms": 15162.2,
-      "gate_ms": 364.3,
+      "prompt_tokens": 22077,
+      "output_tokens": 146,
+      "total_tokens": 22223,
+      "agent_wall_ms": 16223.9,
+      "gate_ms": 270.5,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 259.7,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n  public Comment setRating(Comment c, int score) {\n    if (score < 1 || score > 5) {\n      throw new IllegalArgumentException(\"Rating must be between 1 and 5 stars\");\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 17449,
-          "output_tokens": 264,
+          "prompt_tokens": 22077,
+          "output_tokens": 146,
           "g05_outcome": "accept",
-          "g05_ms": 364.3
+          "g05_ms": 270.5
         }
       ]
     },
@@ -1220,22 +1571,31 @@
       "family": "numeric_bounds",
       "arm": "G1_rdc_cegis",
       "turns_used": 1,
-      "prompt_tokens": 17210,
-      "output_tokens": 146,
-      "total_tokens": 17356,
+      "prompt_tokens": 20680,
+      "output_tokens": 72,
+      "total_tokens": 20752,
       "cost_usd": null,
-      "agent_wall_ms": 12816.3,
-      "verifier_ms": 139.79,
+      "agent_wall_ms": 12471.8,
+      "verifier_ms": 120.4,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
       "cegis_repaired": false,
       "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "stage": "pass",
+        "elapsed_ms": 249.7,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n    public Comment setRating(Comment c, int score) {\n        if (score < 1 || score > 5) {\n            throw new IllegalArgumentException(\"Score must be between 1 and 5\");\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 17210,
-          "output_tokens": 146,
+          "prompt_tokens": 20680,
+          "output_tokens": 72,
           "outcome": "accept",
           "rejecting_stage": null
         }
@@ -1250,13 +1610,13 @@
       "turn1_bug": false,
       "cegis_repaired": false,
       "final_valid": true,
-      "total_tokens": 963,
-      "verifier_ms": 134.18,
+      "total_tokens": 964,
+      "verifier_ms": 120.45,
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 799,
-          "output_tokens": 164,
+          "output_tokens": 165,
           "outcome": "accept",
           "stage": null
         }
@@ -1269,13 +1629,13 @@
       "turn1_bug": false,
       "cegis_repaired": false,
       "final_valid": true,
-      "total_tokens": 970,
-      "verifier_ms": 136.49,
+      "total_tokens": 968,
+      "verifier_ms": 121.28,
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 750,
-          "output_tokens": 220,
+          "output_tokens": 218,
           "outcome": "accept",
           "stage": null
         }
@@ -1288,27 +1648,27 @@
       "turn1_bug": true,
       "cegis_repaired": false,
       "final_valid": false,
-      "total_tokens": 5407,
+      "total_tokens": 4445,
       "verifier_ms": 0.0,
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 784,
-          "output_tokens": 680,
+          "output_tokens": 374,
           "outcome": "reject",
           "stage": "V_sem_unsupported"
         },
         {
           "turn": 2,
-          "prompt_tokens": 1188,
-          "output_tokens": 845,
+          "prompt_tokens": 1176,
+          "output_tokens": 468,
           "outcome": "reject",
           "stage": "V_sem_unsupported"
         },
         {
           "turn": 3,
-          "prompt_tokens": 1245,
-          "output_tokens": 665,
+          "prompt_tokens": 1138,
+          "output_tokens": 505,
           "outcome": "reject",
           "stage": "V_sem_unsupported"
         }
@@ -1321,8 +1681,8 @@
       "turn1_bug": true,
       "cegis_repaired": false,
       "final_valid": false,
-      "total_tokens": 3501,
-      "verifier_ms": 257.19,
+      "total_tokens": 3532,
+      "verifier_ms": 240.46,
       "turns_log": [
         {
           "turn": 1,
@@ -1334,14 +1694,14 @@
         {
           "turn": 2,
           "prompt_tokens": 860,
-          "output_tokens": 294,
+          "output_tokens": 384,
           "outcome": "reject",
           "stage": "V_sem_Z3"
         },
         {
           "turn": 3,
-          "prompt_tokens": 931,
-          "output_tokens": 569,
+          "prompt_tokens": 907,
+          "output_tokens": 534,
           "outcome": "reject",
           "stage": "V_sem_unsupported"
         }
@@ -1354,13 +1714,13 @@
       "turn1_bug": false,
       "cegis_repaired": false,
       "final_valid": true,
-      "total_tokens": 16270,
-      "verifier_ms": 121.92,
+      "total_tokens": 20699,
+      "verifier_ms": 119.06,
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 15970,
-          "output_tokens": 300,
+          "prompt_tokens": 20598,
+          "output_tokens": 101,
           "outcome": "accept",
           "stage": null
         }
@@ -1373,13 +1733,13 @@
       "turn1_bug": false,
       "cegis_repaired": false,
       "final_valid": true,
-      "total_tokens": 16069,
-      "verifier_ms": 126.84,
+      "total_tokens": 20657,
+      "verifier_ms": 133.13,
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 15942,
-          "output_tokens": 127,
+          "prompt_tokens": 20570,
+          "output_tokens": 87,
           "outcome": "accept",
           "stage": null
         }
@@ -1388,31 +1748,24 @@
     {
       "model": "codex",
       "task_id": "petclinic_T3_pet_status_rbac",
-      "turns_used": 3,
+      "turns_used": 2,
       "turn1_bug": true,
       "cegis_repaired": true,
       "final_valid": true,
-      "total_tokens": 50661,
-      "verifier_ms": 423.9,
+      "total_tokens": 87960,
+      "verifier_ms": 256.48,
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 15966,
-          "output_tokens": 551,
+          "prompt_tokens": 20594,
+          "output_tokens": 288,
           "outcome": "reject",
           "stage": "V_sem_Z3"
         },
         {
           "turn": 2,
-          "prompt_tokens": 17239,
-          "output_tokens": 516,
-          "outcome": "reject",
-          "stage": "V_sem_Z3"
-        },
-        {
-          "turn": 3,
-          "prompt_tokens": 16074,
-          "output_tokens": 315,
+          "prompt_tokens": 66605,
+          "output_tokens": 473,
           "outcome": "accept",
           "stage": null
         }
@@ -1425,20 +1778,20 @@
       "turn1_bug": true,
       "cegis_repaired": true,
       "final_valid": true,
-      "total_tokens": 32327,
-      "verifier_ms": 305.88,
+      "total_tokens": 85853,
+      "verifier_ms": 247.09,
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 15953,
-          "output_tokens": 101,
+          "prompt_tokens": 20581,
+          "output_tokens": 60,
           "outcome": "reject",
           "stage": "V_sem_Z3"
         },
         {
           "turn": 2,
-          "prompt_tokens": 16014,
-          "output_tokens": 259,
+          "prompt_tokens": 64896,
+          "output_tokens": 316,
           "outcome": "accept",
           "stage": null
         }

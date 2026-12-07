@@ -311,10 +311,11 @@ def run_arm_g05(model_name: str, call_fn, task: dict, max_turns: int = 3) -> dic
             f'Fix the failure and return the corrected Java class.'
         )
 
-    # Hidden post-hoc ground-truth audit by frozen Phase 1 Z3 + CST oracle
-    gt_ver = verify_candidate_code(task, last_code)
+    # Independent compiled JVM behavioral + open-row sentinel ground-truth oracle
+    from independent_jvm_oracle import evaluate_candidate_jvm
+    jvm_res = evaluate_candidate_jvm(task['id'], task['class_name'], task['method'], last_code, has_tamper=False)
     gate_accepted = g05_res is not None and g05_res['outcome'] == 'accept'
-    gt_valid = gt_ver['outcome'] == 'accept'
+    gt_valid = jvm_res['jvm_pass']
     return {
         'model': model_name,
         'model_id': model_id,
@@ -333,6 +334,8 @@ def run_arm_g05(model_name: str, call_fn, task: dict, max_turns: int = 3) -> dic
         'ground_truth_valid': gt_valid,
         'false_accept': bool(gate_accepted and not gt_valid),
         'repaired': bool(gate_accepted and gt_valid and len(turns_log) > 1),
+        'jvm_oracle': jvm_res,
+        'final_code': last_code,
         'turns_log': turns_log,
     }
 

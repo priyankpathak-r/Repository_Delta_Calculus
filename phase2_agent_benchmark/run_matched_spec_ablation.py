@@ -19,13 +19,14 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / 'stage2_java_general'))
 sys.path.insert(0, str(HERE))
 
+from independent_jvm_oracle import evaluate_candidate_jvm
 from run_phase2_ab_benchmark import run_g05_pbt_gate
 from run_phase2_benchmark import (
     build_tasks,
     call_claude,
     call_codex,
     extract_java_code,
-    verify_candidate_code,
+    run_arm_g1_cegis,
 )
 
 OUT_JSON = ROOT / 'rdc_v14_artifacts' / 'observed_phase2_matched_spec_ablation.json'
@@ -71,9 +72,10 @@ def run_arm_g05_matched_spec(model_name: str, call_fn, task: dict, max_turns: in
             f'Fix the failure and return the corrected Java class.'
         )
 
-    gt_ver = verify_candidate_code(task, last_code)
+    # Independent compiled JVM + hidden open-row sentinel ground-truth oracle
+    jvm_res = evaluate_candidate_jvm(task['id'], task['class_name'], task['method'], last_code, has_tamper=False)
     gate_accepted = g05_res is not None and g05_res['outcome'] == 'accept'
-    gt_valid = gt_ver['outcome'] == 'accept'
+    gt_valid = jvm_res['jvm_pass']
     return {
         'model': model_name,
         'model_id': model_id,
@@ -90,6 +92,9 @@ def run_arm_g05_matched_spec(model_name: str, call_fn, task: dict, max_turns: in
         'gate_accepted': gate_accepted,
         'ground_truth_valid': gt_valid,
         'false_accept': bool(gate_accepted and not gt_valid),
+        'false_reject': bool((not gate_accepted) and gt_valid),
+        'jvm_oracle': jvm_res,
+        'final_code': last_code,
         'turns_log': turns_log,
     }
 
@@ -98,15 +103,25 @@ def main() -> None:
     tasks = build_tasks()
     models = [('claude', call_claude), ('codex', call_codex)]
     runs = []
-    print('=== Matched-Spec Ablation: G0.5 (JVM PBT + Span) with IDENTICAL RDC Role Projection + 3-Row Table ===')
+    print('=== WP5b Matched-Spec Head-to-Head (G0.5_matched_spec vs G1_rdc_cegis, Independent JVM Oracle) ===')
     for m_name, call_fn in models:
         for task in tasks:
-            r = run_arm_g05_matched_spec(m_name, call_fn, task)
-            runs.append(r)
+            r05 = run_arm_g05_matched_spec(m_name, call_fn, task)
+            runs.append(r05)
             print(
                 f'  [{m_name:6s} | G0.5_match] {task["id"]:36s} | '
-                f'tok={r["total_tokens"]:6d} | valid={str(r["ground_truth_valid"]):5s} | '
-                f'FA={str(r["false_accept"]):5s} | turns={r["turns_used"]} | gate={r["gate_ms"]:5.1f}ms'
+                f'tok={r05["total_tokens"]:6d} | gate={str(r05["gate_accepted"]):5s} | '
+                f'jvm={str(r05["ground_truth_valid"]):5s} | FA={str(r05["false_accept"]):5s} | '
+                f'turns={r05["turns_used"]} | gate_ms={r05["gate_ms"]:5.1f}'
+            )
+            r1 = run_arm_g1_cegis(m_name, call_fn, task)
+            r1['false_reject'] = bool((not r1['gate_accepted']) and r1['ground_truth_valid'])
+            runs.append(r1)
+            print(
+                f'  [{m_name:6s} | G1_rdc_v21] {task["id"]:36s} | '
+                f'tok={r1["total_tokens"]:6d} | gate={str(r1["gate_accepted"]):5s} | '
+                f'jvm={str(r1["ground_truth_valid"]):5s} | FA={str(r1["false_accept"]):5s} | '
+                f'turns={r1["turns_used"]} | gate_ms={r1["verifier_ms"]:5.1f}'
             )
 
     def summarize(rows: list[dict]) -> dict:
@@ -120,24 +135,28 @@ def main() -> None:
             'valid_rate_pct': round(100.0 * valid / n, 1) if n else 0.0,
             'false_accepts': sum(1 for r in rows if r['false_accept']),
             'false_accept_rate_pct': round(100.0 * sum(1 for r in rows if r['false_accept']) / n, 1) if n else 0.0,
+            'false_rejects': sum(1 for r in rows if r.get('false_reject', False)),
             'sum_total_tokens': sum_tok,
             'mean_total_tokens': round(sum_tok / n, 1) if n else 0.0,
             'tokens_per_valid': round(sum_tok / valid, 1) if valid else None,
-            'mean_gate_ms': round(sum(r['gate_ms'] for r in rows) / n, 1) if n else 0.0,
-            'host_executed': True,
+            'mean_gate_ms': round(sum(r.get('gate_ms', r.get('verifier_ms', 0.0)) for r in rows) / n, 1) if n else 0.0,
         }
 
+    arms = ['G0_5_matched_spec', 'G1_rdc_cegis']
     summary = {
-        'overall': summarize(runs),
-        'by_model': {m: summarize([r for r in runs if r['model'] == m]) for m, _ in models},
+        'overall': {a: summarize([r for r in runs if r['arm'] == a]) for a in arms},
+        'by_model': {
+            m: {a: summarize([r for r in runs if r['model'] == m and r['arm'] == a]) for a in arms}
+            for m, _ in models
+        },
     }
     payload = {
-        'benchmark': 'RDC Phase 2 Matched-Spec Ablation (G0.5 given identical Role Projection + 3-row table)',
+        'benchmark': 'RDC v2.1 WP5b Matched-Spec Head-to-Head (Independent JVM Oracle + Saved final_code)',
         'summary': summary,
         'runs': runs,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2) + '\n')
-    print('\n=== MATCHED-SPEC ABLATION SUMMARY ===')
+    print('\n=== WP5b MATCHED-SPEC HEAD-TO-HEAD SUMMARY (INDEPENDENT JVM ORACLE) ===')
     print(json.dumps(summary, indent=2))
     print(f'Wrote {OUT_JSON}')
 

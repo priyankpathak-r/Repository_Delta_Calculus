@@ -1,45 +1,90 @@
 {
-  "benchmark": "RDC Phase 2 Matched-Spec Ablation (G0.5 given identical Role Projection + 3-row table)",
+  "benchmark": "RDC v2.1 WP5b Matched-Spec Head-to-Head (Independent JVM Oracle + Saved final_code)",
   "summary": {
     "overall": {
-      "runs": 12,
-      "gate_accepted": 12,
-      "ground_truth_valid": 12,
-      "valid_rate_pct": 100.0,
-      "false_accepts": 0,
-      "false_accept_rate_pct": 0.0,
-      "sum_total_tokens": 105695,
-      "mean_total_tokens": 8807.9,
-      "tokens_per_valid": 8807.9,
-      "mean_gate_ms": 306.3,
-      "host_executed": true
+      "G0_5_matched_spec": {
+        "runs": 12,
+        "gate_accepted": 12,
+        "ground_truth_valid": 11,
+        "valid_rate_pct": 91.7,
+        "false_accepts": 1,
+        "false_accept_rate_pct": 8.3,
+        "false_rejects": 0,
+        "sum_total_tokens": 141096,
+        "mean_total_tokens": 11758.0,
+        "tokens_per_valid": 12826.9,
+        "mean_gate_ms": 388.3
+      },
+      "G1_rdc_cegis": {
+        "runs": 12,
+        "gate_accepted": 10,
+        "ground_truth_valid": 11,
+        "valid_rate_pct": 91.7,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "false_rejects": 1,
+        "sum_total_tokens": 138181,
+        "mean_total_tokens": 11515.1,
+        "tokens_per_valid": 12561.9,
+        "mean_gate_ms": 113.4
+      }
     },
     "by_model": {
       "claude": {
-        "runs": 6,
-        "gate_accepted": 6,
-        "ground_truth_valid": 6,
-        "valid_rate_pct": 100.0,
-        "false_accepts": 0,
-        "false_accept_rate_pct": 0.0,
-        "sum_total_tokens": 7164,
-        "mean_total_tokens": 1194.0,
-        "tokens_per_valid": 1194.0,
-        "mean_gate_ms": 307.4,
-        "host_executed": true
+        "G0_5_matched_spec": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 5,
+          "valid_rate_pct": 83.3,
+          "false_accepts": 1,
+          "false_accept_rate_pct": 16.7,
+          "false_rejects": 0,
+          "sum_total_tokens": 16432,
+          "mean_total_tokens": 2738.7,
+          "tokens_per_valid": 3286.4,
+          "mean_gate_ms": 501.5
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "gate_accepted": 4,
+          "ground_truth_valid": 5,
+          "valid_rate_pct": 83.3,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "false_rejects": 1,
+          "sum_total_tokens": 13458,
+          "mean_total_tokens": 2243.0,
+          "tokens_per_valid": 2691.6,
+          "mean_gate_ms": 105.9
+        }
       },
       "codex": {
-        "runs": 6,
-        "gate_accepted": 6,
-        "ground_truth_valid": 6,
-        "valid_rate_pct": 100.0,
-        "false_accepts": 0,
-        "false_accept_rate_pct": 0.0,
-        "sum_total_tokens": 98531,
-        "mean_total_tokens": 16421.8,
-        "tokens_per_valid": 16421.8,
-        "mean_gate_ms": 305.3,
-        "host_executed": true
+        "G0_5_matched_spec": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "false_rejects": 0,
+          "sum_total_tokens": 124664,
+          "mean_total_tokens": 20777.3,
+          "tokens_per_valid": 20777.3,
+          "mean_gate_ms": 275.1
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "false_rejects": 0,
+          "sum_total_tokens": 124723,
+          "mean_total_tokens": 20787.2,
+          "tokens_per_valid": 20787.2,
+          "mean_gate_ms": 120.9
+        }
       }
     }
   },
@@ -52,23 +97,74 @@
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
       "prompt_tokens": 1006,
-      "output_tokens": 358,
-      "total_tokens": 1364,
-      "agent_wall_ms": 10325.1,
-      "gate_ms": 394.6,
+      "output_tokens": 414,
+      "total_tokens": 1420,
+      "agent_wall_ms": 10706.6,
+      "gate_ms": 299.3,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 293.5,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n    public Visit update(Visit e, String raw) {\n        Objects.requireNonNull(e, \"visit\");\n\n        // Parse first so an invalid value is rejected before any write.\n        VisitPriority p = VisitPriority.parse(raw);\n\n        if (p == null) {\n            if (raw != null && !raw.isBlank()) {\n                throw new IllegalArgumentException(\"Invalid priority: \" + raw);\n            }\n            // Omitted: preserve the existing priority and the open row.\n            return e;\n        }\n\n        e.setPriority(p);\n        return e;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 1006,
-          "output_tokens": 358,
+          "output_tokens": 414,
           "g05_outcome": "accept",
-          "g05_ms": 394.6
+          "g05_ms": 299.3
         }
       ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 1006,
+      "output_tokens": 373,
+      "total_tokens": 1379,
+      "cost_usd": 0.003834,
+      "agent_wall_ms": 10093.0,
+      "verifier_ms": 140.99,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 282.5,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n    public Visit update(Visit e, String raw) {\n        Objects.requireNonNull(e, \"visit\");\n        // Parse first: an invalid value throws before any write occurs.\n        VisitPriority p = VisitPriority.parse(raw);\n        // Omitted priority: preserve the existing value (e.g. URGENT stays URGENT).\n        if (p != null) {\n            e.setPriority(p);\n        }\n        // Mutate and return the same entity so the open row (id, date, description, ...) is preserved.\n        return e;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1006,
+          "output_tokens": 373,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "claude",
@@ -78,21 +174,123 @@
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
       "prompt_tokens": 923,
-      "output_tokens": 223,
-      "total_tokens": 1146,
-      "agent_wall_ms": 8091.7,
-      "gate_ms": 283.2,
+      "output_tokens": 222,
+      "total_tokens": 1145,
+      "agent_wall_ms": 8507.5,
+      "gate_ms": 282.6,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 311.6,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n    private static final int MIN_PCT = 0;\n    private static final int MAX_PCT = 50;\n\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < MIN_PCT || pct > MAX_PCT) {\n            throw new IllegalArgumentException(\n                \"Discount percentage must be between \" + MIN_PCT + \" and \" + MAX_PCT + \": \" + pct);\n        }\n        if (o == null) {\n            throw new IllegalArgumentException(\"Owner must not be null\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 923,
-          "output_tokens": 223,
+          "output_tokens": 222,
           "g05_outcome": "accept",
-          "g05_ms": 283.2
+          "g05_ms": 282.6
+        }
+      ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 923,
+      "output_tokens": 222,
+      "total_tokens": 1145,
+      "cost_usd": 0.002316,
+      "agent_wall_ms": 8104.2,
+      "verifier_ms": 128.79,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 260.6,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n    private static final int MIN_PCT = 0;\n    private static final int MAX_PCT = 50;\n\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < MIN_PCT || pct > MAX_PCT) {\n            throw new IllegalArgumentException(\n                \"Discount percentage must be between \" + MIN_PCT + \" and \" + MAX_PCT + \": \" + pct);\n        }\n        if (o == null) {\n            throw new IllegalArgumentException(\"Owner must not be null\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 923,
+          "output_tokens": 222,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 3,
+      "prompt_tokens": 3577,
+      "output_tokens": 1187,
+      "total_tokens": 4764,
+      "agent_wall_ms": 27994.7,
+      "gate_ms": 852.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 300.9,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        PetStatus s = PetStatus.parse(raw);\n\n        if (s == null) {\n            return p; // preserve current status\n        }\n        if (s == PetStatus.QUARANTINED && r != Role.ADMIN) {\n            throw new SecurityException(\"Only ADMIN may quarantine a pet\");\n        }\n        p.setStatus(s);\n        return p;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 991,
+          "output_tokens": 330,
+          "g05_outcome": "reject",
+          "g05_ms": 277.5
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1361,
+          "output_tokens": 688,
+          "g05_outcome": "reject",
+          "g05_ms": 258.2
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 1225,
+          "output_tokens": 169,
+          "g05_outcome": "accept",
+          "g05_ms": 317.0
         }
       ]
     },
@@ -101,24 +299,96 @@
       "model_id": "claude-sonnet-5-5",
       "task_id": "petclinic_T3_pet_status_rbac",
       "repo": "spring-petclinic",
-      "arm": "G0_5_matched_spec",
-      "turns_used": 1,
-      "prompt_tokens": 991,
-      "output_tokens": 169,
-      "total_tokens": 1160,
-      "agent_wall_ms": 8021.1,
-      "gate_ms": 303.8,
-      "host_executed": true,
-      "gate_accepted": true,
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 3171,
+      "output_tokens": 1392,
+      "total_tokens": 4563,
+      "cost_usd": 0.022735,
+      "agent_wall_ms": 31233.9,
+      "verifier_ms": 0.91,
+      "gate_accepted": false,
       "ground_truth_valid": true,
       "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 276.6,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n\n    private static final String QUARANTINED = \"QUARANTINED\";\n\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        if (raw == null || raw.isBlank()) {\n            return p; // preserve current status\n        }\n        String key = raw.trim().toUpperCase();\n\n        if (QUARANTINED.equals(key) && !Role.ADMIN.equals(r)) {\n            throw new SecurityException(\"Only ADMIN may quarantine a pet\");\n        }\n        p.setStatus(PetStatus.valueOf(key));\n        return p;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 991,
-          "output_tokens": 169,
+          "output_tokens": 330,
+          "outcome": "reject",
+          "rejecting_stage": "V_roles_shadow_type"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1184,
+          "output_tokens": 326,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 996,
+          "output_tokens": 736,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
+        }
+      ],
+      "false_reject": true
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 2,
+      "prompt_tokens": 2223,
+      "output_tokens": 1000,
+      "total_tokens": 3223,
+      "agent_wall_ms": 21699.1,
+      "gate_ms": 524.3,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 271.5,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        if (raw == null || raw.isBlank()) {\n            return v;\n        }\n        VetTier t = VetTier.valueOf(raw.trim().toUpperCase());\n        v.setTier(t);\n        return v;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 946,
+          "output_tokens": 254,
+          "g05_outcome": "reject",
+          "g05_ms": 250.3
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1277,
+          "output_tokens": 746,
           "g05_outcome": "accept",
-          "g05_ms": 303.8
+          "g05_ms": 274.0
         }
       ]
     },
@@ -127,24 +397,89 @@
       "model_id": "claude-sonnet-5-5",
       "task_id": "rest_T5_vet_tier_enum",
       "repo": "spring-petclinic-rest",
-      "arm": "G0_5_matched_spec",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
       "turns_used": 1,
       "prompt_tokens": 946,
-      "output_tokens": 202,
-      "total_tokens": 1148,
-      "agent_wall_ms": 9196.9,
-      "gate_ms": 284.7,
-      "host_executed": true,
+      "output_tokens": 233,
+      "total_tokens": 1179,
+      "cost_usd": 0.002428,
+      "agent_wall_ms": 9297.0,
+      "verifier_ms": 121.65,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 283.6,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        Objects.requireNonNull(v, \"v\");\n        VetTier parsed = VetTier.parse(raw);\n        if (parsed != null) {\n            v.setTier(parsed);\n        }\n        return v;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 946,
-          "output_tokens": 202,
+          "output_tokens": 233,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "arm": "G0_5_matched_spec",
+      "turns_used": 3,
+      "prompt_tokens": 3468,
+      "output_tokens": 1304,
+      "total_tokens": 4772,
+      "agent_wall_ms": 29780.1,
+      "gate_ms": 770.5,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 287.6,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: expected reject\n\tat OracleRunner.main(OracleRunner.java:17)"
+      },
+      "final_code": "public class ArticleStateService {\n\n    public Article updateState(Article a, String raw) {\n        if (a == null || raw == null) {\n            return a;\n        }\n        try {\n            a.setState(ArticleState.valueOf(raw.trim().toUpperCase()));\n        } catch (IllegalArgumentException ignored) {\n            // unknown state: leave the article unchanged\n        }\n        return a;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 957,
+          "output_tokens": 369,
+          "g05_outcome": "reject",
+          "g05_ms": 261.6
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1387,
+          "output_tokens": 563,
+          "g05_outcome": "reject",
+          "g05_ms": 230.8
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 1124,
+          "output_tokens": 372,
           "g05_outcome": "accept",
-          "g05_ms": 284.7
+          "g05_ms": 278.1
         }
       ]
     },
@@ -153,26 +488,54 @@
       "model_id": "claude-sonnet-5-5",
       "task_id": "realworld_T8_article_state_enum",
       "repo": "spring-boot-realworld",
-      "arm": "G0_5_matched_spec",
-      "turns_used": 1,
-      "prompt_tokens": 957,
-      "output_tokens": 287,
-      "total_tokens": 1244,
-      "agent_wall_ms": 9078.4,
-      "gate_ms": 283.3,
-      "host_executed": true,
-      "gate_accepted": true,
-      "ground_truth_valid": true,
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 3025,
+      "output_tokens": 1057,
+      "total_tokens": 4082,
+      "cost_usd": 0.018933,
+      "agent_wall_ms": 28171.9,
+      "verifier_ms": 122.97,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
       "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 265.5,
+        "error": "Exception in thread \"main\" java.lang.IllegalArgumentException: state must not be null or blank\n\tat ArticleStateService.parse(ArticleStateService.java:12)\n\tat ArticleStateService.updateState(ArticleStateService.java:6)\n\tat OracleRunner.main(OracleRunner.java:7)"
+      },
+      "final_code": "public class ArticleStateService {\n\n    public Article updateState(Article a, String raw) {\n        Objects.requireNonNull(a, \"article must not be null\");\n        a.setState(parse(raw));\n        return a;\n    }\n\n    private static ArticleState parse(String raw) {\n        if (raw == null || raw.isBlank()) {\n            throw new IllegalArgumentException(\"state must not be null or blank\");\n        }\n        return ArticleState.valueOf(raw.trim().toUpperCase(Locale.ROOT));\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 957,
           "output_tokens": 287,
-          "g05_outcome": "accept",
-          "g05_ms": 283.3
+          "outcome": "reject",
+          "rejecting_stage": "V_roles_shadow_type"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1109,
+          "output_tokens": 362,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 959,
+          "output_tokens": 408,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_unsupported"
         }
-      ]
+      ],
+      "false_reject": false
     },
     {
       "model": "claude",
@@ -182,23 +545,74 @@
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
       "prompt_tokens": 900,
-      "output_tokens": 202,
-      "total_tokens": 1102,
-      "agent_wall_ms": 7803.2,
-      "gate_ms": 294.7,
+      "output_tokens": 208,
+      "total_tokens": 1108,
+      "agent_wall_ms": 8204.8,
+      "gate_ms": 279.4,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 274.6,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n\n    private static final int MIN_SCORE = 1;\n    private static final int MAX_SCORE = 5;\n\n    public Comment setRating(Comment c, int score) {\n        if (c == null) {\n            throw new IllegalArgumentException(\"comment must not be null\");\n        }\n        if (score < MIN_SCORE || score > MAX_SCORE) {\n            throw new IllegalArgumentException(\n                \"score must be between \" + MIN_SCORE + \" and \" + MAX_SCORE + \": \" + score);\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
           "prompt_tokens": 900,
-          "output_tokens": 202,
+          "output_tokens": 208,
           "g05_outcome": "accept",
-          "g05_ms": 294.7
+          "g05_ms": 279.4
         }
       ]
+    },
+    {
+      "model": "claude",
+      "model_id": "claude-sonnet-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 900,
+      "output_tokens": 210,
+      "total_tokens": 1110,
+      "cost_usd": 0.002194,
+      "agent_wall_ms": 8758.4,
+      "verifier_ms": 120.19,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 253.8,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n\n    private static final int MIN_SCORE = 1;\n    private static final int MAX_SCORE = 5;\n\n    public Comment setRating(Comment c, int score) {\n        if (c == null) {\n            throw new IllegalArgumentException(\"comment must not be null\");\n        }\n        if (score < MIN_SCORE || score > MAX_SCORE) {\n            throw new IllegalArgumentException(\n                    \"score must be between \" + MIN_SCORE + \" and \" + MAX_SCORE + \" but was \" + score);\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 900,
+          "output_tokens": 210,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "codex",
@@ -207,24 +621,75 @@
       "repo": "spring-petclinic",
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
-      "prompt_tokens": 17268,
-      "output_tokens": 179,
-      "total_tokens": 17447,
-      "agent_wall_ms": 17145.1,
-      "gate_ms": 300.6,
+      "prompt_tokens": 20738,
+      "output_tokens": 72,
+      "total_tokens": 20810,
+      "agent_wall_ms": 15829.5,
+      "gate_ms": 283.7,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 292.0,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n    public Visit update(Visit e, String raw) {\n        VisitPriority priority = VisitPriority.parse(raw);\n        if (priority != null) {\n            e.setPriority(priority);\n        }\n        return e;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 17268,
-          "output_tokens": 179,
+          "prompt_tokens": 20738,
+          "output_tokens": 72,
           "g05_outcome": "accept",
-          "g05_ms": 300.6
+          "g05_ms": 283.7
         }
       ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 20738,
+      "output_tokens": 78,
+      "total_tokens": 20816,
+      "cost_usd": null,
+      "agent_wall_ms": 13000.2,
+      "verifier_ms": 120.04,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 277.3,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n    public Visit update(Visit e, String raw) {\n        VisitPriority priority = VisitPriority.parse(raw);\n        if (priority != null) {\n            e.setPriority(priority);\n        }\n        return e;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20738,
+          "output_tokens": 78,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "codex",
@@ -233,24 +698,75 @@
       "repo": "spring-petclinic",
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
-      "prompt_tokens": 16056,
-      "output_tokens": 119,
-      "total_tokens": 16175,
-      "agent_wall_ms": 12527.9,
-      "gate_ms": 280.8,
+      "prompt_tokens": 20684,
+      "output_tokens": 76,
+      "total_tokens": 20760,
+      "agent_wall_ms": 12242.3,
+      "gate_ms": 275.4,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 236.7,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < 0 || pct > 50) {\n            throw new IllegalArgumentException(\"Discount percentage must be between 0 and 50\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16056,
-          "output_tokens": 119,
+          "prompt_tokens": 20684,
+          "output_tokens": 76,
           "g05_outcome": "accept",
-          "g05_ms": 280.8
+          "g05_ms": 275.4
         }
       ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 20684,
+      "output_tokens": 76,
+      "total_tokens": 20760,
+      "cost_usd": null,
+      "agent_wall_ms": 11687.3,
+      "verifier_ms": 118.69,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 259.6,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < 0 || pct > 50) {\n            throw new IllegalArgumentException(\"Discount percentage must be between 0 and 50\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20684,
+          "output_tokens": 76,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "codex",
@@ -259,24 +775,75 @@
       "repo": "spring-petclinic",
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
-      "prompt_tokens": 16091,
-      "output_tokens": 205,
-      "total_tokens": 16296,
-      "agent_wall_ms": 15468.8,
-      "gate_ms": 267.6,
+      "prompt_tokens": 20719,
+      "output_tokens": 98,
+      "total_tokens": 20817,
+      "agent_wall_ms": 11578.2,
+      "gate_ms": 270.9,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 279.8,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        PetStatus status = PetStatus.parse(raw);\n        if (status == PetStatus.QUARANTINED && r != Role.ADMIN) {\n            throw new SecurityException(\"Only admins can quarantine a pet\");\n        }\n        if (status != null) {\n            p.setStatus(status);\n        }\n        return p;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16091,
-          "output_tokens": 205,
+          "prompt_tokens": 20719,
+          "output_tokens": 98,
           "g05_outcome": "accept",
-          "g05_ms": 267.6
+          "g05_ms": 270.9
         }
       ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 20719,
+      "output_tokens": 133,
+      "total_tokens": 20852,
+      "cost_usd": null,
+      "agent_wall_ms": 13215.1,
+      "verifier_ms": 118.88,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 277.5,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        PetStatus s = PetStatus.parse(raw);\n        if (s == PetStatus.QUARANTINED && r != Role.ADMIN) {\n            throw new SecurityException(\"Only an admin can quarantine a pet\");\n        }\n        if (s != null) {\n            p.setStatus(s);\n        }\n        return p;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20719,
+          "output_tokens": 133,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "codex",
@@ -285,24 +852,75 @@
       "repo": "spring-petclinic-rest",
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
-      "prompt_tokens": 16069,
-      "output_tokens": 121,
-      "total_tokens": 16190,
-      "agent_wall_ms": 13775.7,
-      "gate_ms": 359.6,
+      "prompt_tokens": 20697,
+      "output_tokens": 61,
+      "total_tokens": 20758,
+      "agent_wall_ms": 12477.8,
+      "gate_ms": 281.4,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 280.6,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        VetTier tier = VetTier.parse(raw);\n        if (tier != null) {\n            v.setTier(tier);\n        }\n        return v;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16069,
-          "output_tokens": 121,
+          "prompt_tokens": 20697,
+          "output_tokens": 61,
           "g05_outcome": "accept",
-          "g05_ms": 359.6
+          "g05_ms": 281.4
         }
       ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 20697,
+      "output_tokens": 72,
+      "total_tokens": 20769,
+      "cost_usd": null,
+      "agent_wall_ms": 11580.3,
+      "verifier_ms": 125.13,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 282.6,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        VetTier tier = VetTier.parse(raw);\n        if (tier != null) {\n            v.setTier(tier);\n        }\n        return v;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20697,
+          "output_tokens": 72,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "codex",
@@ -311,24 +929,75 @@
       "repo": "spring-boot-realworld",
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
-      "prompt_tokens": 16067,
-      "output_tokens": 166,
-      "total_tokens": 16233,
-      "agent_wall_ms": 14094.3,
-      "gate_ms": 317.1,
+      "prompt_tokens": 20695,
+      "output_tokens": 72,
+      "total_tokens": 20767,
+      "agent_wall_ms": 13410.7,
+      "gate_ms": 279.6,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 281.3,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n    public Article updateState(Article a, String raw) {\n        ArticleState s = ArticleState.parse(raw);\n        if (s != null) {\n            a.setState(s);\n        }\n        return a;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16067,
-          "output_tokens": 166,
+          "prompt_tokens": 20695,
+          "output_tokens": 72,
           "g05_outcome": "accept",
-          "g05_ms": 317.1
+          "g05_ms": 279.6
         }
       ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 20695,
+      "output_tokens": 79,
+      "total_tokens": 20774,
+      "cost_usd": null,
+      "agent_wall_ms": 12279.0,
+      "verifier_ms": 119.73,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 283.4,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n    public Article updateState(Article a, String raw) {\n        ArticleState s = ArticleState.parse(raw);\n        if (s != null) {\n            a.setState(s);\n        }\n        return a;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20695,
+          "output_tokens": 79,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     },
     {
       "model": "codex",
@@ -337,24 +1006,75 @@
       "repo": "spring-boot-realworld",
       "arm": "G0_5_matched_spec",
       "turns_used": 1,
-      "prompt_tokens": 16052,
-      "output_tokens": 138,
-      "total_tokens": 16190,
-      "agent_wall_ms": 14521.2,
-      "gate_ms": 306.0,
+      "prompt_tokens": 20680,
+      "output_tokens": 72,
+      "total_tokens": 20752,
+      "agent_wall_ms": 13591.9,
+      "gate_ms": 259.7,
       "host_executed": true,
       "gate_accepted": true,
       "ground_truth_valid": true,
       "false_accept": false,
+      "false_reject": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 266.8,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n    public Comment setRating(Comment c, int score) {\n        if (score < 1 || score > 5) {\n            throw new IllegalArgumentException(\"Score must be between 1 and 5\");\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
       "turns_log": [
         {
           "turn": 1,
-          "prompt_tokens": 16052,
-          "output_tokens": 138,
+          "prompt_tokens": 20680,
+          "output_tokens": 72,
           "g05_outcome": "accept",
-          "g05_ms": 306.0
+          "g05_ms": 259.7
         }
       ]
+    },
+    {
+      "model": "codex",
+      "model_id": "codex",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 20680,
+      "output_tokens": 72,
+      "total_tokens": 20752,
+      "cost_usd": null,
+      "agent_wall_ms": 12597.9,
+      "verifier_ms": 122.88,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 250.5,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n    public Comment setRating(Comment c, int score) {\n        if (score < 1 || score > 5) {\n            throw new IllegalArgumentException(\"Score must be between 1 and 5\");\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20680,
+          "output_tokens": 72,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ],
+      "false_reject": false
     }
   ]
 }

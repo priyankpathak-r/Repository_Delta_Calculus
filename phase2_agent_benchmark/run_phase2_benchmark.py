@@ -425,7 +425,8 @@ def format_z3_blame(task: dict, ver: dict) -> str:
 
 
 def run_arm_g0(model_name: str, call_fn, task: dict) -> dict:
-    """Arm 1: Conventional Raw-File Agent (G0 syntax/smoke check + hidden Z3 ground-truth audit)."""
+    """Arm 1: Conventional Raw-File Agent (G0 syntax/smoke check + independent JVM oracle audit)."""
+    from independent_jvm_oracle import evaluate_candidate_jvm
     raw_ctx = read_repo_context(REPOS[task['repo']], task['raw_context_files'])
     prompt = (
         f'Repository context files:\n\n{raw_ctx}\n\n'
@@ -436,7 +437,9 @@ def run_arm_g0(model_name: str, call_fn, task: dict) -> dict:
     # G0 gate: only checks that Java parses cleanly and contains the target method name
     ver = verify_candidate_code(task, code)
     g0_parses = ver.get('rejecting_stage') != 'V_parse' and (task['method'] in code)
-    gt_valid = ver['outcome'] == 'accept'
+    # Independent compiled JVM behavioral + open-row sentinel ground-truth oracle
+    jvm_res = evaluate_candidate_jvm(task['id'], task['class_name'], task['method'], code, has_tamper=False)
+    gt_valid = jvm_res['jvm_pass']
     return {
         'model': model_name,
         'model_id': resp['model_id'],
@@ -453,9 +456,12 @@ def run_arm_g0(model_name: str, call_fn, task: dict) -> dict:
         'verifier_ms': ver.get('total_ms', 0.0),
         'gate_accepted': g0_parses,
         'ground_truth_valid': gt_valid,
+        'rdc_checker_accepted': ver['outcome'] == 'accept',
         'false_accept': bool(g0_parses and not gt_valid),
         'cegis_repaired': False,
         'rejecting_stage': ver.get('rejecting_stage'),
+        'jvm_oracle': jvm_res,
+        'final_code': code,
         'details': ver.get('details', {}),
     }
 
@@ -507,7 +513,12 @@ def run_arm_g1_cegis(model_name: str, call_fn, task: dict, max_turns: int = 3) -
             f'Fix ONLY the violated contract condition while preserving open row rho. Return the corrected Java class.'
         )
 
-    gt_valid = ver is not None and ver['outcome'] == 'accept'
+    from independent_jvm_oracle import evaluate_candidate_jvm
+    gate_accepted = ver is not None and ver['outcome'] == 'accept'
+    # Independent compiled JVM behavioral + open-row sentinel ground-truth oracle
+    # (RDC is NEVER used as its own ground-truth judge.)
+    jvm_res = evaluate_candidate_jvm(task['id'], task['class_name'], task['method'], last_code, has_tamper=False)
+    gt_valid = jvm_res['jvm_pass']
     return {
         'model': model_name,
         'model_id': model_id,
@@ -522,11 +533,13 @@ def run_arm_g1_cegis(model_name: str, call_fn, task: dict, max_turns: int = 3) -
         'cost_usd': round(total_cost, 6) if has_cost else None,
         'agent_wall_ms': round(total_wall_ms, 1),
         'verifier_ms': round(total_ver_ms, 2),
-        'gate_accepted': gt_valid,
+        'gate_accepted': gate_accepted,
         'ground_truth_valid': gt_valid,
-        'false_accept': False,
-        'cegis_repaired': bool(gt_valid and len(turns_log) > 1),
-        'rejecting_stage': None if gt_valid else (ver.get('rejecting_stage') if ver else 'error'),
+        'false_accept': bool(gate_accepted and not gt_valid),
+        'cegis_repaired': bool(gate_accepted and gt_valid and len(turns_log) > 1),
+        'rejecting_stage': None if gate_accepted else (ver.get('rejecting_stage') if ver else 'error'),
+        'jvm_oracle': jvm_res,
+        'final_code': last_code,
         'turns_log': turns_log,
     }
 

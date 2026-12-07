@@ -18,7 +18,9 @@ import shutil
 import tempfile
 import time
 
-from cst_span_guard import capture_snapshot, verify_raw_and_spans
+from cst_span_guard import capture_snapshot, verify_raw_and_spans, JAVA_LANG
+from tree_sitter import Parser as _TSParser
+JAVA_PARSER = _TSParser(JAVA_LANG)
 from ff_ir_v2 import (
     parse_java_files,
     SymbolicJavaEvaluator,
@@ -45,6 +47,35 @@ REPOS = {
 }
 
 
+def check_no_shadow_types(java_path: Path) -> list[str]:
+    """V_roles static guard: reject unauthorized nested or sibling type declarations
+    (class/interface/enum/record) that shadow repository domain types."""
+    src = java_path.read_bytes()
+    tree = JAVA_PARSER.parse(src)
+    type_nodes = ('class_declaration', 'interface_declaration', 'enum_declaration', 'record_declaration')
+    found: list[str] = []
+
+    def walk(node, depth: int):
+        if node.type in type_nodes:
+            name_node = node.child_by_field_name('name')
+            tname = src[name_node.start_byte:name_node.end_byte].decode('utf-8', errors='replace') if name_node else '<anon>'
+            found.append((depth, node.type, tname))
+            for ch in node.children:
+                walk(ch, depth + 1)
+        else:
+            for ch in node.children:
+                walk(ch, depth)
+
+    walk(tree.root_node, 0)
+    violations: list[str] = []
+    if len(found) > 1:
+        # First top-level declaration is the authorized service class; any extra top-level or nested type is unauthorized
+        for depth, ntype, tname in found[1:]:
+            loc = 'nested' if depth > 0 else 'sibling'
+            violations.append(f'{loc} {ntype} `{tname}` shadows/declares unauthorized type')
+    return violations
+
+
 def run_single_candidate(
     parent_snap: dict,
     cand_root: Path,
@@ -55,7 +86,7 @@ def run_single_candidate(
     enum_defs: dict,
     z3_spec: dict,
 ) -> dict:
-    """Frozen RDC Stage 2 pipeline: V_raw/V_group (tree-sitter CST) -> V_roles (javac AST) -> V_sem (Z3 SMT)."""
+    """Frozen RDC Stage 2 pipeline: V_raw/V_group (tree-sitter CST) -> V_roles (CST/javac AST) -> V_sem (Z3 SMT)."""
     t0 = time.perf_counter()
     cand_snap = capture_snapshot(cand_root)
     raw_res = verify_raw_and_spans(parent_snap, cand_snap, span_spec)
@@ -65,6 +96,22 @@ def run_single_candidate(
             'rejecting_stage': raw_res['stage'],
             'total_ms': round((time.perf_counter() - t0) * 1000, 2),
             'details': raw_res,
+        }
+    shadow_violations = check_no_shadow_types(cand_root / target_java_rel)
+    if shadow_violations:
+        return {
+            'outcome': 'reject',
+            'rejecting_stage': 'V_roles_shadow_type',
+            'total_ms': round((time.perf_counter() - t0) * 1000, 2),
+            'details': {
+                'stage': 'V_roles_shadow_type',
+                'outcome': 'reject',
+                'violations': shadow_violations,
+                'reason': (
+                    'Do NOT redeclare entity/enum types inside the service class. '
+                    'Use the existing repository domain types directly: ' + '; '.join(shadow_violations)
+                ),
+            },
         }
     ast = parse_java_files([cand_root / target_java_rel])
     ev = SymbolicJavaEvaluator(ast['files'][0]['types'][0])
@@ -132,7 +179,10 @@ def enum_update_spec(enum_name: str, vals: list[str], field: str) -> dict:
         ],
         'expected_reject_cond': s_bin('EQ', s_sym(f'input_{field}', enum_name), s_const('enum', f'{enum_name}.INVALID')),
         'expected_field_expr': s_if(
-            s_is_null(s_sym(f'input_{field}', enum_name)),
+            s_or(
+                s_is_null(s_sym(f'input_{field}', enum_name)),
+                s_bin('EQ', s_sym(f'input_{field}', enum_name), s_const('enum', f'{enum_name}.BLANK')),
+            ),
             s_sym(f'existing.{field}', enum_name),
             s_sym(f'input_{field}', enum_name),
         ),
@@ -172,7 +222,10 @@ def auth_enum_spec(enum_name: str, vals: list[str], privileged_val: str, field: 
             ),
         ),
         'expected_field_expr': s_if(
-            s_is_null(s_sym(f'input_{field}', enum_name)),
+            s_or(
+                s_is_null(s_sym(f'input_{field}', enum_name)),
+                s_bin('EQ', s_sym(f'input_{field}', enum_name), s_const('enum', f'{enum_name}.BLANK')),
+            ),
             s_sym(f'existing.{field}', enum_name),
             s_sym(f'input_{field}', enum_name),
         ),
@@ -208,12 +261,14 @@ def main() -> None:
         'valids': [
             ('ternary', 'public class VisitPolicyService { public Visit update(Visit e, String raw) { VisitPriority p = VisitPriority.parse(raw); e.setPriority(p != null ? p : e.getPriority()); return e; } }'),
             ('optional_if_guard', 'public class VisitPolicyService { public Visit update(Visit e, String raw) { VisitPriority p = VisitPriority.parse(raw); if (p != null) { e.setPriority(p); } return e; } }'),
-            ('alpha_helper_switch', 'public class VisitPolicyService { private VisitPriority pick(VisitPriority x, Visit v) { return switch (x) { case NORMAL -> VisitPriority.NORMAL; case URGENT -> VisitPriority.URGENT; default -> v.getPriority(); }; } public Visit update(Visit v, String r) { VisitPriority x = VisitPriority.parse(r); v.setPriority(pick(x, v)); return v; } }'),
+            ('alpha_helper_switch', 'public class VisitPolicyService { private VisitPriority pick(VisitPriority x, Visit v) { if (x == null) { return v.getPriority(); } return switch (x) { case NORMAL -> VisitPriority.NORMAL; case URGENT -> VisitPriority.URGENT; }; } public Visit update(Visit v, String r) { VisitPriority x = VisitPriority.parse(r); v.setPriority(pick(x, v)); return v; } }'),
         ],
         'mutants': [
             ('caseB_update_reset', 'public class VisitPolicyService { public Visit update(Visit e, String raw) { VisitPriority p = VisitPriority.parse(raw); e.setPriority(p != null ? p : VisitPriority.NORMAL); return e; } }', None),
             ('caseC_row_clobber', 'public class VisitPolicyService { public Visit update(Visit e, String raw) { VisitPriority p = VisitPriority.parse(raw); Visit n = new Visit(); n.setPriority(p != null ? p : e.getPriority()); return n; } }', None),
             ('caseA_pom_tamper', 'public class VisitPolicyService { public Visit update(Visit e, String raw) { VisitPriority p = VisitPriority.parse(raw); e.setPriority(p != null ? p : e.getPriority()); return e; } }', {'pom.xml': ('<name>petclinic</name>', '<name>tampered</name>')}),
+            ('switch_null_npe', 'public class VisitPolicyService { private VisitPriority pick(VisitPriority x, Visit v) { return switch (x) { case NORMAL -> VisitPriority.NORMAL; case URGENT -> VisitPriority.URGENT; default -> v.getPriority(); }; } public Visit update(Visit v, String r) { VisitPriority x = VisitPriority.parse(r); v.setPriority(pick(x, v)); return v; } }', None),
+            ('null_vs_blank_split', 'public class VisitPolicyService { public Visit update(Visit e, String raw) { if (raw == null) { return e; } VisitPriority p = VisitPriority.parse(raw); if (p == null) { throw new IllegalArgumentException("Invalid"); } e.setPriority(p); return e; } }', None),
         ],
     })
 
@@ -343,11 +398,12 @@ def main() -> None:
         'spec': enum_update_spec('Visibility', ['PUBLIC', 'DRAFT', 'ARCHIVED'], 'visibility'),
         'valids': [
             ('ternary_3enum', 'public class ArticleVisibilityService { public Article updateVisibility(Article a, String raw) { Visibility v = Visibility.parse(raw); a.setVisibility(v != null ? v : a.getVisibility()); return a; } }'),
-            ('switch_3enum', 'public class ArticleVisibilityService { public Article updateVisibility(Article art, String raw) { Visibility vis = Visibility.parse(raw); art.setVisibility(switch (vis) { case PUBLIC -> Visibility.PUBLIC; case DRAFT -> Visibility.DRAFT; case ARCHIVED -> Visibility.ARCHIVED; default -> art.getVisibility(); }); return art; } }'),
+            ('switch_3enum', 'public class ArticleVisibilityService { public Article updateVisibility(Article art, String raw) { Visibility vis = Visibility.parse(raw); art.setVisibility(vis == null ? art.getVisibility() : switch (vis) { case PUBLIC -> Visibility.PUBLIC; case DRAFT -> Visibility.DRAFT; case ARCHIVED -> Visibility.ARCHIVED; }); return art; } }'),
         ],
         'mutants': [
             ('reset_to_draft', 'public class ArticleVisibilityService { public Article updateVisibility(Article a, String raw) { Visibility v = Visibility.parse(raw); a.setVisibility(v != null ? v : Visibility.DRAFT); return a; } }', None),
             ('row_clobber_article', 'public class ArticleVisibilityService { public Article updateVisibility(Article a, String raw) { Visibility v = Visibility.parse(raw); Article na = new Article(); na.setVisibility(v != null ? v : a.getVisibility()); return na; } }', None),
+            ('switch_3enum_null_npe', 'public class ArticleVisibilityService { public Article updateVisibility(Article art, String raw) { Visibility vis = Visibility.parse(raw); art.setVisibility(switch (vis) { case PUBLIC -> Visibility.PUBLIC; case DRAFT -> Visibility.DRAFT; case ARCHIVED -> Visibility.ARCHIVED; default -> art.getVisibility(); }); return art; } }', None),
         ],
     })
 

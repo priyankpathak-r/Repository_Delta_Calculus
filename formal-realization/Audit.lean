@@ -9,3 +9,8 @@ import Realization
 #print axioms RDC.Realization.FieldFlow.case_C_rejected
 #print axioms RDC.Realization.Joint.decodeSlot_sound
 #print axioms RDC.Realization.Joint.joint_validator_sound
+#print axioms RDC.Realization.TwoDeltaCaseStudy.validateTwoDeltaAST_sound
+#print axioms RDC.Realization.TwoDeltaCaseStudy.already_urgent_omitted_never_demands_reason
+#print axioms RDC.Realization.TwoDeltaCaseStudy.valid_idioms_accepted
+#print axioms RDC.Realization.TwoDeltaCaseStudy.all_six_mutants_rejected
+#print axioms RDC.Realization.TwoDeltaCaseStudy.joint_two_delta_sound

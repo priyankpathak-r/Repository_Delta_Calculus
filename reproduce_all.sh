@@ -6,36 +6,48 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PY="${RDC_PYTHON:-/Users/priyankpathak/mcse/.venv/bin/python}"
-LAKE="${LAKE_BIN:-/Users/priyankpathak/.elan/bin/lake}"
+PY="${RDC_PYTHON:-python3}"
+LAKE="${LAKE_BIN:-lake}"
 
 echo "=================================================================="
-echo " Repository Delta Calculus (RDC) v2.0 — Artifact Reproduction"
+echo " Repository Delta Calculus (RDC) v2.1 — Artifact Reproduction"
 echo "=================================================================="
 
 echo ""
-echo "[1/6] Lean 4.33.1 Mechanized Proofs & Axiom Audit (formal-realization/)"
+echo "[1/9] Lean 4.33.1 Mechanized Proofs & Axiom Audit (formal-realization/ incl. TwoDeltaCaseStudy)"
 (cd "$ROOT/formal-realization" && "$LAKE" build && "$LAKE" env lean Audit.lean)
 
 echo ""
-echo "[2/6] Python Reference Oracle & Gate Simulator (rdc_v14_artifacts/reference_model.py)"
+echo "[2/9] Python Reference Oracle & Gate Simulator (rdc_v14_artifacts/reference_model.py)"
 "$PY" "$ROOT/rdc_v14_artifacts/reference_model.py"
 
 echo ""
-echo "[3/6] Phase 1 Frozen Multi-Repo Java Verifier (3 repos, 40 candidates, 0 per-task edits)"
+echo "[3/9] Phase 1 Frozen Multi-Repo Java Verifier (3 repos, 43 candidates, 0 per-task edits)"
 javac "$ROOT/stage2_java_general/JavaAstExtractor.java"
 "$PY" "$ROOT/stage2_java_general/run_m5_benchmark.py"
 
 echo ""
-echo "[4/6] Milestone C — 4-Layer Multi-File Verifier (Controller -> Service -> Entity -> SQL)"
+echo "[4/9] WP1 — Independent Compiled JVM + Raw-Byte Snapshot Diff Oracle (43/43 audit)"
+"$PY" "$ROOT/stage2_java_general/independent_jvm_oracle.py"
+
+echo ""
+echo "[5/9] WP2 — Real Two-Change Sequential Case Study (spring-petclinic + H2 JDBC, 3 verdicts)"
+"$PY" "$ROOT/stage2_java_general/two_delta_case_study.py"
+
+echo ""
+echo "[6/9] WP5a — Pure-Checker Comparison (43 Identical Snapshots) & Deterministic Codemod Baseline"
+"$PY" "$ROOT/stage2_java_general/wp5_controlled_checker_benchmark.py"
+
+echo ""
+echo "[7/9] Milestone C — 4-Layer Multi-File Verifier (Controller -> Service -> Entity -> SQL)"
 "$PY" "$ROOT/stage2_java_general/multifile_verifier.py"
 
 echo ""
-echo "[5/6] Milestone C — Prospective 30-Commit Real-Repo Gate 3 Coverage Audit"
+echo "[8/9] Milestone C — Prospective 30-Commit Real-Repo Gate 3 Heuristic Scope Screen"
 "$PY" "$ROOT/stage2_java_general/audit_30_real_commits.py"
 
 echo ""
-echo "[6/6] Milestone D — Gate 6 Total Economics & Break-Even Calculator"
+echo "[9/9] Milestone D — Gate 6 Total Economics & Break-Even Sensitivity Model"
 "$PY" "$ROOT/phase2_agent_benchmark/compute_gate6_economics.py"
 
 if [[ "${1:-}" == "--live" ]]; then

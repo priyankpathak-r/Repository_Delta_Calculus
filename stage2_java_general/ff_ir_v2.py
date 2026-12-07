@@ -196,6 +196,18 @@ class SymbolicJavaEvaluator:
                 self._exec_stmt(st['else'], state, s_and(path_cond, s_not(cond)), inline_depth)
         elif node == 'switch':
             sw_val = self._eval_expr(st['expr'], state, path_cond, inline_depth)
+            # Java 17 JLS §14.11.3: switching on a null reference/enum throws NullPointerException
+            # before matching default:. Guard non-primitive switch selectors accordingly.
+            sw_is_primitive = (
+                (sw_val.get('ir') == 'const' and sw_val.get('kind') in ('int', 'real', 'bool'))
+                or (sw_val.get('ir') == 'sym' and sw_val.get('type') in ('int', 'long', 'short', 'byte', 'char', 'boolean'))
+            )
+            if not sw_is_primitive:
+                npe_cond = s_and(path_cond, {'ir': 'is_null', 'expr': sw_val})
+                state['reject_cond'] = s_or(state['reject_cond'], npe_cond)
+                sw_path = s_and(path_cond, s_not({'ir': 'is_null', 'expr': sw_val}))
+            else:
+                sw_path = path_cond
             seen_cond = s_const('bool', False)
             for c in st['cases']:
                 labels = c.get('labels', [])
@@ -205,13 +217,13 @@ class SymbolicJavaEvaluator:
                 else:
                     c_cond = s_const('bool', False)
                     for lbl in labels:
-                        lbl_e = self._eval_expr(lbl, state, path_cond, inline_depth)
+                        lbl_e = self._eval_expr(lbl, state, sw_path, inline_depth)
                         c_cond = s_or(c_cond, s_bin('EQ', sw_val, lbl_e))
                     seen_cond = s_or(seen_cond, c_cond)
                 for sub in c.get('stmts', []):
                     if sub.get('node') == 'other_stmt' and sub.get('kind') == 'BREAK':
                         break
-                    self._exec_stmt(sub, state, s_and(path_cond, c_cond), inline_depth)
+                    self._exec_stmt(sub, state, s_and(sw_path, c_cond), inline_depth)
         elif node == 'throw':
             state['reject_cond'] = s_or(state['reject_cond'], path_cond)
         elif node == 'return':
@@ -261,6 +273,12 @@ class SymbolicJavaEvaluator:
         if node == 'binary':
             op = ex['op']
             l = self._eval_expr(ex['left'], state, path_cond, inline_depth)
+            if op == 'CONDITIONAL_AND':
+                r = self._eval_expr(ex['right'], state, s_and(path_cond, l), inline_depth)
+                return s_and(l, r)
+            if op == 'CONDITIONAL_OR':
+                r = self._eval_expr(ex['right'], state, s_and(path_cond, s_not(l)), inline_depth)
+                return s_or(l, r)
             r = self._eval_expr(ex['right'], state, path_cond, inline_depth)
             if op == 'NOT_EQUAL_TO':
                 if r == s_const('null', None):
@@ -312,18 +330,30 @@ class SymbolicJavaEvaluator:
             return rhs
         if node == 'switch_expr':
             sw_val = self._eval_expr(ex['expr'], state, path_cond, inline_depth)
+            # Java 17 JLS §15.28.2: switch expression on a null reference/enum throws
+            # NullPointerException before reaching default:.
+            sw_is_primitive = (
+                (sw_val.get('ir') == 'const' and sw_val.get('kind') in ('int', 'real', 'bool'))
+                or (sw_val.get('ir') == 'sym' and sw_val.get('type') in ('int', 'long', 'short', 'byte', 'char', 'boolean'))
+            )
+            if not sw_is_primitive:
+                npe_cond = s_and(path_cond, {'ir': 'is_null', 'expr': sw_val})
+                state['reject_cond'] = s_or(state['reject_cond'], npe_cond)
+                sw_path = s_and(path_cond, s_not({'ir': 'is_null', 'expr': sw_val}))
+            else:
+                sw_path = path_cond
             # Fold cases from bottom up (default first)
             default_val = s_const('null', None)
             pairs = []
             for c in ex['cases']:
-                body_e = self._eval_expr(c['body'], state, path_cond, inline_depth)
+                body_e = self._eval_expr(c['body'], state, sw_path, inline_depth)
                 labels = c.get('labels', [])
                 if not labels:
                     default_val = body_e
                 else:
                     c_cond = s_const('bool', False)
                     for lbl in labels:
-                        lbl_e = self._eval_expr(lbl, state, path_cond, inline_depth)
+                        lbl_e = self._eval_expr(lbl, state, sw_path, inline_depth)
                         c_cond = s_or(c_cond, s_bin('EQ', sw_val, lbl_e))
                     pairs.append((c_cond, body_e))
             acc = default_val
@@ -382,14 +412,20 @@ class SymbolicJavaEvaluator:
             # Case 4: Enum parser call like VisitPriority.parse(raw)
             if mname == 'parse' and len(args) == 1:
                 raw_e = self._eval_expr(args[0], state, path_cond, inline_depth)
-                # Parsing rejects when input is invalid quotient
+                # Parsing rejects on INVALID, and collapses BLANK -> MISSING (null) while preserving MISSING
                 state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_bin('EQ', raw_e, s_const('enum', 'INVALID'))))
-                return raw_e
+                return s_if(s_bin('EQ', raw_e, s_const('enum', 'BLANK')), s_const('enum', 'MISSING'), raw_e)
 
-            # Case 5: String.isBlank() / .trim() / .length()
-            if mname == 'isBlank' and len(args) == 0:
+            # Case 5: String.isBlank() / .isEmpty() / .trim() / .length()
+            if mname in ('isBlank', 'isEmpty') and len(args) == 0:
                 t_e = self._eval_expr(target, state, path_cond, inline_depth)
+                # Calling .isBlank()/.isEmpty() on a null reference throws NullPointerException
+                state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_is_null(t_e)))
                 return s_un('IS_BLANK', t_e)
+            if mname == 'trim' and len(args) == 0:
+                t_e = self._eval_expr(target, state, path_cond, inline_depth)
+                state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_is_null(t_e)))
+                return t_e
             if mname == 'length' and len(args) == 0:
                 t_e = self._eval_expr(target, state, path_cond, inline_depth)
                 return s_un('STR_LEN', t_e)

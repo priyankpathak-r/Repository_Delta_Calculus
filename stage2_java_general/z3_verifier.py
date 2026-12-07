@@ -24,8 +24,8 @@ class Z3FFIRVerifier:
         self.enum_sorts: dict[str, tuple[z3.DatatypeSortRef, dict[str, z3.ExprRef]]] = {}
         for ename, values in self.enum_defs.items():
             dt = z3.Datatype(ename)
-            # Always include MISSING and INVALID quotients alongside enum literals
-            all_vals = ['MISSING', *values, 'INVALID']
+            # Include MISSING (null), BLANK (whitespace-only string), valid literals, and INVALID
+            all_vals = ['MISSING', 'BLANK', *values, 'INVALID']
             for v in all_vals:
                 dt.declare(v)
             sort = dt.create()
@@ -97,6 +97,9 @@ class Z3FFIRVerifier:
             if op == 'NOT':
                 return z3.Not(sub)
             if op == 'IS_BLANK':
+                for ename, (sort, consts) in self.enum_sorts.items():
+                    if sub.sort() == sort:
+                        return sub == consts['BLANK']
                 return z3.Or(sub == z3.StringVal('__NULL__'), z3.Length(sub) == 0)
             if op == 'STR_LEN':
                 return z3.Length(sub)
@@ -221,10 +224,24 @@ class Z3FFIRVerifier:
         spec_val = self._compile_expr(spec['expected_field_expr'], z3_env, expected_type=field_type)
         cand_val = self._compile_expr(cand_field_ir, z3_env, expected_type=field_type)
 
-        # Violation: either reject conditions differ, OR both accept and output field values differ
+        # Violation: either reject conditions differ, OR both accept and any output field value differs
+        field_diffs = [cand_val != spec_val]
+        extra_compiled = []
+        for ef_name, (ef_type, ef_spec_ir) in spec.get('extra_expected_fields', {}).items():
+            ef_cand_ir = cand_ir['fields'].get(ef_name)
+            if ef_cand_ir is None:
+                if cand_ir.get('row_origin') == 'existing':
+                    ef_cand_ir = {'ir': 'select', 'obj': {'ir': 'sym', 'name': 'existing'}, 'field': ef_name}
+                else:
+                    ef_cand_ir = {'ir': 'const', 'kind': 'null', 'val': None}
+            ef_spec_z3 = self._compile_expr(ef_spec_ir, z3_env, expected_type=ef_type)
+            ef_cand_z3 = self._compile_expr(ef_cand_ir, z3_env, expected_type=ef_type)
+            field_diffs.append(ef_cand_z3 != ef_spec_z3)
+            extra_compiled.append((ef_name, ef_cand_z3, ef_spec_z3))
+
         violation = z3.Or(
             cand_rej != spec_rej,
-            z3.And(z3.Not(spec_rej), z3.Not(cand_rej), cand_val != spec_val),
+            z3.And(z3.Not(spec_rej), z3.Not(cand_rej), z3.Or(*field_diffs)),
         )
         s.add(violation)
 
@@ -243,6 +260,9 @@ class Z3FFIRVerifier:
         cex['expected_reject'] = str(m.eval(spec_rej, model_completion=True))
         cex['observed_value'] = str(m.eval(cand_val, model_completion=True))
         cex['expected_value'] = str(m.eval(spec_val, model_completion=True))
+        for ef_name, ef_cand_z3, ef_spec_z3 in extra_compiled:
+            cex[f'observed_{ef_name}'] = str(m.eval(ef_cand_z3, model_completion=True))
+            cex[f'expected_{ef_name}'] = str(m.eval(ef_spec_z3, model_completion=True))
         return {
             'stage': 'V_sem_Z3',
             'outcome': 'reject',

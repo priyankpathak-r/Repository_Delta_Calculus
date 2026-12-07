@@ -1,4 +1,4 @@
-# Repository Delta Calculus (RDC) — Version 2.0
+# Repository Delta Calculus (RDC) — Version 2.1
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24895314.svg)](https://doi.org/10.5281/zenodo.24895314)
 
@@ -6,24 +6,25 @@
 
 - **Author:** Priyank Pathak (Independent Researcher)
 - **ORCID:** [0009-0000-5488-7514](https://orcid.org/0009-0000-5488-7514)
-- **DOI:** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
-- **Date:** 6 December 2026
-- **Main Paper:** [Repository_Delta_Calculus_White_Paper_v2_0.pdf](./Repository_Delta_Calculus_White_Paper_v2_0.pdf)
-- **Plain-English 1-to-1 Mirror:** [Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf)
+- **Zenodo Concept / v2.0 DOI:** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
+- **Date:** 7 December 2026 *(preserves Version 2.0 baseline)*
+- **Latest Main Paper (v2.1):** [Repository_Delta_Calculus_White_Paper_v2_1.pdf](./Repository_Delta_Calculus_White_Paper_v2_1.pdf)
+- **Latest Plain-English 1-to-1 Mirror (v2.1):** [Repository_Delta_Calculus_White_Paper_v2_1_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v2_1_ELI5.pdf)
+- **Preserved v2.0 Baseline:** [v2.0 PDF](./Repository_Delta_Calculus_White_Paper_v2_0.pdf) · [v2.0 ELI5 PDF](./Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf)
 
-## Highlights (All 6 Decision Gates Executed)
+## Highlights in Version 2.1 (Independent 3-Verdict Audit + Two-Change Case Study)
 
-- **Lean 4.33.1 Mechanized Soundness (`formal-realization/`):** Proves `Joint.joint_validator_sound` (0 `sorry`s, standard axioms only) composing raw-byte snapshot accountability (`Core.lean`) with polymorphic open-row `FF-IR` soundness (`FieldFlow.lean`).
-- **Frozen Multi-Repo Static Verifier (`stage2_java_general/`):** OpenJDK 17 AST + independent `tree-sitter-java` CST + Z3 5.5.0 SMT + auto-frames across 3 open-source Java repos (211 files, 1,009 CST members, 40 candidates, 0 per-task edits): **20/20 valid (0.0% FP)**, **20/20 mutants (100.0% recall)** in **~112–129 ms** static latency (`host_executed=false`).
-- **4-Layer Multi-File & Gate 3 Audit:** Verifies coupled `Controller -> Service -> Entity -> SQL` edits (2/2 valid, 6/6 mutants offline; **4/4 Turn-1 valid, 0% FA live across 4 models** vs. 0/4 under $G_0$), and audits 30 real historical commits (**66.7%** of app-logic commits directly covered).
-- **116 Live Provider-Metered Runs Across 4 Models (`phase2_agent_benchmark/`):** `claude-sonnet-5-5`, `gpt-6-astra`, `claude-haiku-5-5`, and `gpt-6-luna`. Across 72 3-arm runs, $G_1$ reaches **95.8% valid, 0.0% false accepts** (3.4x faster than JVM PBT $G_{0.5}$), cutting net task tokens by **70.4%–83.9%** across both vendors. Lightweight `claude-haiku-5-5` + RDC reaches **6/6 (100%) valid** for **`$0.002566` total**, outperforming flagship Sonnet under $G_0$ and $G_{0.5}$.
-- **Gate 5 & Gate 6:** Option 5A Surface Delta DSL cuts output tokens by **72%–86%** on frontier models & `gpt-6-luna`; realistic SaaS break-even is **23 tasks vs. $G_0$** and **48 tasks vs. $G_{0.5}$** (**8 / 18** in high-assurance teams).
+- **Independent 3-Verdict Differential Audit (WP1):** Replaces all self-judging with three independent verdicts per candidate — RDC static verdict (`host_executed=false`), independent compiled JVM + hidden open-row sentinel oracle (`independent_jvm_oracle.py`), and independent raw-byte snapshot diff oracle. Auditing v2.0 exposed and closed three real Java-to-`FF-IR` soundness gaps: Java 17 unguarded `switch (null)` NPE, nested shadow types (`V_roles_shadow_type`), and `raw == null` vs. blank-string enum collapsing. Frozen Phase 1 achieves **43/43 (100.0%) exact 3-verdict agreement** (**20/20 valid controls, 23/23 mutants caught, 0.0% independent false accepts** in **112.0 ms**).
+- **Real, Buildable Two-Change Sequential Case Study (WP2, `two_delta_case_study.py`):** Executes $\Delta_1 ; \Delta_2$ on pinned `spring-projects/spring-petclinic` (`6b2ad3e4`) with real H2 JDBC (`h2-2.5.252.jar`) Create → `INSERT` → `SELECT` reload → Update → `UPDATE` → `SELECT` reload — proving the decisive *already-urgent + omitted priority* transition (`7/7 = 100.0%` exact 3-verdict agreement, `0.9–132.6 ms` static).
+- **Lean 4.33.1 Mechanized Two-Change AST Fragment Proof (WP3, `formal-realization/Realization/TwoDeltaCaseStudy.lean`):** Builds with **0 errors, 0 warnings, 0 `sorry`s**, standard axioms only (`[propext, Quot.sound]` / none), proving `validateTwoDeltaAST_sound`, `already_urgent_omitted_never_demands_reason`, `valid_idioms_accepted`, `all_six_mutants_rejected`, and `joint_two_delta_sound` alongside `Joint.joint_validator_sound` with an explicit trusted boundary.
+- **Controlled Pure-Checker Comparison & Deterministic Codemod (WP5a, `wp5_controlled_checker_benchmark.py`):** On **43 identical candidate snapshots**, realistic $G_{0.5}$ (JVM contract PBT + `tree-sitter` span) hits **73.9% defect recall** (`6` open-row $\rho$ false accepts at `230.1 ms`, `host_executed=true`), whereas **$G_1$ hits 100.0% recall (`0` false accepts, `0` false positives at `116.4 ms`, `host_executed=false`)**. A deterministic template codemod hits `6/6` at `0` LLM tokens (`0.006 ms`) on rigid recurring templates.
+- **Simultaneous Live Independently JVM-Graded Matched-Spec Comparison (WP5b, `run_matched_spec_ablation.py`):** Across 24 live runs (`claude-sonnet-5-5` + `gpt-6-astra`, `final_code` persisted), **`G1_rdc_v21` achieves `0/12 (0.0%)` independent false accepts** vs. `1/12 (8.3%)` on `G0.5_matched_spec` at **3.4x faster static speed (`113.4 ms` vs. `388.3 ms`)** with `1/12` conservative safe rejection (`petclinic_T3`), cleanly attributing per-turn token savings to RDC's Role Projection + 3-row boundary spec.
 
 ## Quick Reproduction
 
 ```bash
-./reproduce_all.sh          # Deterministic Lean 4 + Z3 + Multi-Repo + Economics checks
-./reproduce_all.sh --live   # Also re-runs live LLM benchmarks (requires CLI auth)
+./reproduce_all.sh          # All 9 deterministic Lean 4 + JVM/H2 Oracle + WP1/WP2/WP5a + Economics checks
+./reproduce_all.sh --live   # Also re-runs live LLM benchmarks (requires local CLI auth)
 ```
 
 ## Citation
@@ -32,7 +33,7 @@
 @techreport{pathak2026rdc,
   author      = {Pathak, Priyank},
   title       = {Repository Delta Calculus: Checking Semantic Change Realization and Repository Edit Accountability},
-  version     = {2.0.0},
+  version     = {2.1.0},
   year        = {2026},
   month       = dec,
   publisher   = {Zenodo},
