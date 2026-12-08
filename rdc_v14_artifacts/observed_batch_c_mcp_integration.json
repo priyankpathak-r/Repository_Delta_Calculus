@@ -32,7 +32,7 @@
         "repo": "spring-petclinic",
         "java_files_framed": 30,
         "members_framed": 117,
-        "elapsed_ms": 39.21
+        "elapsed_ms": 34.31
       }
     },
     {
@@ -40,7 +40,7 @@
       "pass": true,
       "detail": {
         "outcome": "accept",
-        "elapsed_ms": 185.03
+        "elapsed_ms": 179.92
       }
     },
     {
@@ -49,7 +49,7 @@
       "detail": {
         "outcome": "reject",
         "stage": "V_sem_Z3",
-        "elapsed_ms": 169.87
+        "elapsed_ms": 177.43
       }
     },
     {
@@ -68,7 +68,7 @@
       "pass": true,
       "detail": {
         "outcome": "accept",
-        "elapsed_ms": 177.99
+        "elapsed_ms": 175.81
       }
     },
     {
@@ -92,7 +92,7 @@
       "detail": {
         "status": "COMMUTES_ZERO_LLM_MERGE",
         "git_conflict": false,
-        "elapsed_ms": 2.45
+        "elapsed_ms": 2.27
       }
     },
     {
@@ -123,7 +123,7 @@
       "detail": {
         "path": "PATH_1_ZERO_MODEL_CALLS",
         "llm_tokens": 0,
-        "elapsed_ms": 0.005
+        "elapsed_ms": 0.007
       }
     },
     {

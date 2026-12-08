@@ -7,7 +7,7 @@
     "exact_agreement_pct": 100.0,
     "independent_false_accepts": 0,
     "conservative_false_rejects": 0,
-    "mean_z3_ms": 4.53
+    "mean_z3_ms": 4.29
   },
   "records": [
     {
@@ -18,7 +18,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 8.3
+      "rdc_ms": 9.85
     },
     {
       "family": "FSM",
@@ -28,7 +28,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 7.19
+      "rdc_ms": 7.34
     },
     {
       "family": "FSM",
@@ -38,7 +38,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 5.42
+      "rdc_ms": 5.21
     },
     {
       "family": "FSM",
@@ -48,7 +48,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 4.69
+      "rdc_ms": 4.64
     },
     {
       "family": "FSM",
@@ -58,7 +58,7 @@
       "violated_clause": "RelationalEquivalence(state)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 5.17
+      "rdc_ms": 4.73
     },
     {
       "family": "FSM",
@@ -78,7 +78,7 @@
       "violated_clause": "RelationalEquivalence(state)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 13.9
+      "rdc_ms": 13.15
     },
     {
       "family": "FSM",
@@ -88,7 +88,7 @@
       "violated_clause": "ParametricRowPreservation(rho) on state",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 1.25
+      "rdc_ms": 0.93
     },
     {
       "family": "COL",
@@ -98,7 +98,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 1.93
+      "rdc_ms": 1.81
     },
     {
       "family": "COL",
@@ -108,7 +108,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 1.92
+      "rdc_ms": 1.79
     },
     {
       "family": "COL",
@@ -118,7 +118,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 1.91
+      "rdc_ms": 1.82
     },
     {
       "family": "COL",
@@ -128,7 +128,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 1.75
+      "rdc_ms": 1.67
     },
     {
       "family": "COL",
@@ -138,7 +138,7 @@
       "violated_clause": "RelationalEquivalence(tags)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 3.89
+      "rdc_ms": 3.06
     },
     {
       "family": "COL",
@@ -148,7 +148,7 @@
       "violated_clause": "RelationalEquivalence(tags)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 3.11
+      "rdc_ms": 2.63
     },
     {
       "family": "COL",
@@ -158,7 +158,7 @@
       "violated_clause": "RelationalEquivalence(tags)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 2.78
+      "rdc_ms": 2.53
     },
     {
       "family": "COL",
@@ -168,7 +168,7 @@
       "violated_clause": "RelationalEquivalence(tags)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 3.11
+      "rdc_ms": 3.02
     },
     {
       "family": "REPO",
@@ -178,7 +178,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 5.75
+      "rdc_ms": 4.98
     },
     {
       "family": "REPO",
@@ -188,7 +188,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 5.05
+      "rdc_ms": 4.27
     },
     {
       "family": "REPO",
@@ -198,7 +198,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 4.16
+      "rdc_ms": 4.11
     },
     {
       "family": "REPO",
@@ -208,7 +208,7 @@
       "violated_clause": null,
       "jvm_oracle_pass": true,
       "exact_agreement": true,
-      "rdc_ms": 8.85
+      "rdc_ms": 9.12
     },
     {
       "family": "REPO",
@@ -218,7 +218,7 @@
       "violated_clause": "RepositoryEffectContract (load/save)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 3.8
+      "rdc_ms": 3.32
     },
     {
       "family": "REPO",
@@ -228,7 +228,7 @@
       "violated_clause": "RepositoryEffectContract (load/save)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 3.74
+      "rdc_ms": 3.18
     },
     {
       "family": "REPO",
@@ -238,7 +238,7 @@
       "violated_clause": "RelationalEquivalence(priority)",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 5.29
+      "rdc_ms": 4.26
     },
     {
       "family": "REPO",
@@ -248,7 +248,7 @@
       "violated_clause": "ParametricRowPreservation(rho) on priority",
       "jvm_oracle_pass": false,
       "exact_agreement": true,
-      "rdc_ms": 1.04
+      "rdc_ms": 0.87
     }
   ]
 }

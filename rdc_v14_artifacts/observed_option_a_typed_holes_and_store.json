@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_checks": 6,
-    "passed_checks": 6,
+    "total_checks": 10,
+    "passed_checks": 10,
     "pass_rate_pct": 100.0
   },
   "checks": [
@@ -58,6 +58,43 @@
           "priority"
         ],
         "z3": "accept"
+      }
+    },
+    {
+      "check": "roundtrip_enum_preserve_vs_literal_normal",
+      "pass": true,
+      "detail": {
+        "pres_on_pres": "accept",
+        "pres_on_norm": "reject",
+        "norm_on_norm": "accept",
+        "norm_on_pres": "reject"
+      }
+    },
+    {
+      "check": "roundtrip_rbac_preserve_vs_literal_active",
+      "pass": true,
+      "detail": {
+        "pres_on_pres": "accept",
+        "pres_on_act": "reject",
+        "act_on_act": "accept",
+        "act_on_pres": "reject"
+      }
+    },
+    {
+      "check": "roundtrip_numeric_bounds",
+      "pass": true,
+      "detail": {
+        "b50_on_50": "accept",
+        "b49_on_50": "reject"
+      }
+    },
+    {
+      "check": "roundtrip_t2_composed_against_both_t1_policies",
+      "pass": true,
+      "detail": {
+        "reset_on_reset": "accept",
+        "pres_on_reset": "reject",
+        "reset_on_pres": "reject"
       }
     },
     {

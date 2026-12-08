@@ -82,8 +82,8 @@ def main() -> None:
             'review_min': {'G0': 25.0, 'G0.5': 12.0, 'G1': 1.0},
             'escape_remediation_hrs': 12.0,                       # $1,440 per escaped bug
         },
-        'wp6_measured': {
-            # Charges full WP6 measured contract authoring time (2.25 min/task) under realistic SaaS assumptions
+        'wp6_estimated': {
+            # Charges WP6 author-estimated contract authoring time (2.25 min/task from measured 8.0-LOC contracts; not stopwatch-timed)
             'review_min': {'G0': 15.0, 'G0.5': 8.0, 'G1': 2.25},
             'escape_remediation_hrs': 4.0,
         },

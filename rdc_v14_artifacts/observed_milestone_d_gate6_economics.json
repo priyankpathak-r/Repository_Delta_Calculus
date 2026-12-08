@@ -80,7 +80,7 @@
       "n_break_even_vs_G0": 8,
       "n_break_even_vs_G0.5": 18
     },
-    "wp6_measured": {
+    "wp6_estimated": {
       "fixed_plus_maint_usd": {
         "G0": 0.0,
         "G0.5": 1440.0,

@@ -22,8 +22,9 @@
     "stage_B_real_prefix_parents_rejected": 8,
     "stage_B_tamper_mutants_rejected": 8,
     "still_out_of_stratum_app_logic_commits": 4,
-    "mean_contract_authoring_loc": 8.0,
-    "mean_contract_authoring_min": 2.25
+    "mean_measured_contract_loc": 8.0,
+    "mean_estimated_authoring_min": 2.25,
+    "authoring_time_source": "author_configured_estimate_not_stopwatch_timed"
   },
   "records": [
     {
@@ -50,7 +51,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 10.64,
+      "verify_ms": 9.22,
       "authoring_loc": 6,
       "est_authoring_min": 2.0,
       "pre_fix_evidence": {
@@ -70,7 +71,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 7.94,
+      "verify_ms": 7.53,
       "authoring_loc": 6,
       "est_authoring_min": 1.5,
       "pre_fix_evidence": {
@@ -90,7 +91,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 2.36,
+      "verify_ms": 2.17,
       "authoring_loc": 5,
       "est_authoring_min": 1.5,
       "pre_fix_evidence": [
@@ -109,7 +110,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 3.15,
+      "verify_ms": 3.65,
       "authoring_loc": 8,
       "est_authoring_min": 2.0,
       "pre_fix_evidence": [
@@ -147,7 +148,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 5.3,
+      "verify_ms": 5.69,
       "authoring_loc": 14,
       "est_authoring_min": 3.5,
       "pre_fix_evidence": [
@@ -175,7 +176,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 4.13,
+      "verify_ms": 3.98,
       "authoring_loc": 7,
       "est_authoring_min": 2.5,
       "pre_fix_evidence": [
@@ -194,7 +195,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 3.98,
+      "verify_ms": 4.14,
       "authoring_loc": 9,
       "est_authoring_min": 2.5,
       "pre_fix_evidence": [
@@ -214,7 +215,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 4.02,
+      "verify_ms": 3.9,
       "authoring_loc": 9,
       "est_authoring_min": 2.5,
       "pre_fix_evidence": [

@@ -366,12 +366,15 @@ def run_law3_multi_agent_scenarios() -> list[dict]:
             '  private VisitPriority priority = VisitPriority.NORMAL;\n'
             '  private String triageNote = "NONE";\n'
             '  private String urgencyReason = null;\n'
+            '  private int discountPct = 0;\n'
             '  public VisitPriority getPriority() { return priority; }\n'
             '  public void setPriority(VisitPriority p) { this.priority = p; }\n'
             '  public String getTriageNote() { return triageNote; }\n'
             '  public void setTriageNote(String n) { this.triageNote = n; }\n'
             '  public String getUrgencyReason() { return urgencyReason; }\n'
             '  public void setUrgencyReason(String r) { this.urgencyReason = r; }\n'
+            '  public int getDiscountPct() { return discountPct; }\n'
+            '  public void setDiscountPct(int d) { this.discountPct = d; }\n'
             '}\n'
         )
         (parent / 'VisitPriority.java').write_text(
@@ -549,8 +552,23 @@ def run_law3_multi_agent_scenarios() -> list[dict]:
         bb3 = Path(tempfile.mkdtemp(prefix='rdc_law3_s3b_'))
         shutil.copytree(parent, ba3, dirs_exist_ok=True)
         shutil.copytree(parent, bb3, dirs_exist_ok=True)
-        (ba3 / 'AgentADiscount50.java').write_text('public class AgentADiscount50 {}\n')
-        (bb3 / 'AgentBDiscount30.java').write_text('public class AgentBDiscount30 {}\n')
+        (ba3 / 'AgentADiscount50.java').write_text(
+            'public class AgentADiscount50 {\n'
+            '  public static Visit apply(Visit v, int pct) {\n'
+            '    if (pct < 0 || pct > 50) throw new IllegalArgumentException("bad pct");\n'
+            '    v.setDiscountPct(pct);\n'
+            '    return v;\n'
+            '  }\n'
+            '}\n'
+        )
+        (bb3 / 'AgentBDiscount30.java').write_text(
+            'public class AgentBDiscount30 {\n'
+            '  public static Visit apply(Visit v) {\n'
+            '    if (v.getDiscountPct() > 30) v.setDiscountPct(30);\n'
+            '    return v;\n'
+            '  }\n'
+            '}\n'
+        )
         pct = s_sym('pct', 'int')
         da3 = DeltaContract(
             name='AgentA_SetDiscountCap50',
@@ -575,9 +593,32 @@ def run_law3_multi_agent_scenarios() -> list[dict]:
             field_updates={'discountPct': ('int', s_if(s_bin('GT', s_sym('existing.discountPct', 'int'), s_const('int', 30)), s_const('int', 30), s_sym('existing.discountPct', 'int')))},
         )
         res3 = check_commutes(parent, ba3, da3, bb3, db3)
-        res3['independent_jvm_confirmation'] = True  # arithmetic witness: pct=40 -> A;B gives 30, B;A gives 40!
+
+        # Independently confirm the exact Z3 witness on compiled OpenJDK 17 (`javac` + `java`)!
+        w_init = int(res3['witness']['existing.discountPct'])
+        w_pct = int(res3['witness']['pct'])
+        w_ab = int(res3['witness']['order_AB_discountPct'])
+        w_ba = int(res3['witness']['order_BA_discountPct'])
+        jvm3_td = Path(tempfile.mkdtemp(prefix='rdc_law3_jvm3_'))
+        shutil.copytree(ba3, jvm3_td, dirs_exist_ok=True)
+        shutil.copy2(bb3 / 'AgentBDiscount30.java', jvm3_td / 'AgentBDiscount30.java')
+        (jvm3_td / 'ConflictCheck3.java').write_text(
+            'public class ConflictCheck3 {\n'
+            '  public static void main(String[] a) {\n'
+            f'    Visit v1 = new Visit(); v1.setDiscountPct({w_init});\n'
+            f'    int ab = AgentBDiscount30.apply(AgentADiscount50.apply(v1, {w_pct})).getDiscountPct();\n'
+            f'    Visit v2 = new Visit(); v2.setDiscountPct({w_init});\n'
+            f'    int ba = AgentADiscount50.apply(AgentBDiscount30.apply(v2), {w_pct}).getDiscountPct();\n'
+            f'    if (ab == {w_ab} && ba == {w_ba} && ab != ba) System.out.println("JVM_WW_CONFLICT_CONFIRMED");\n'
+            '  }\n'
+            '}\n'
+        )
+        subprocess.run(['javac', *[str(p) for p in jvm3_td.glob('*.java')]], cwd=jvm3_td, check=True, capture_output=True)
+        j3 = subprocess.run(['java', 'ConflictCheck3'], cwd=jvm3_td, check=True, capture_output=True, text=True)
+        res3['independent_jvm_confirmation'] = 'JVM_WW_CONFLICT_CONFIRMED' in j3.stdout
         shutil.rmtree(ba3, ignore_errors=True)
         shutil.rmtree(bb3, ignore_errors=True)
+        shutil.rmtree(jvm3_td, ignore_errors=True)
 
         return [
             {'scenario': 'S1_disjoint_commuting_merge', **res1},

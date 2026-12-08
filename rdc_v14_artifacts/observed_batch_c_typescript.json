@@ -8,7 +8,7 @@
     "exact_agreement_count": 16,
     "exact_agreement_pct": 100.0,
     "independent_false_accepts": 0,
-    "mean_static_ms": 519.0
+    "mean_static_ms": 533.7
   },
   "records": [
     {
@@ -17,7 +17,7 @@
       "expected_valid": true,
       "rdc_outcome": "accept",
       "rdc_stage": "ACCEPT",
-      "rdc_ms": 581.9,
+      "rdc_ms": 585.0,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -28,7 +28,7 @@
       "expected_valid": true,
       "rdc_outcome": "accept",
       "rdc_stage": "ACCEPT",
-      "rdc_ms": 568.2,
+      "rdc_ms": 541.8,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -39,7 +39,7 @@
       "expected_valid": true,
       "rdc_outcome": "accept",
       "rdc_stage": "ACCEPT",
-      "rdc_ms": 563.0,
+      "rdc_ms": 547.6,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -50,7 +50,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_raw_V_group_TS",
-      "rdc_ms": 0.6,
+      "rdc_ms": 0.4,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": false,
       "exact_agreement": true
@@ -61,7 +61,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 564.3,
+      "rdc_ms": 556.8,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -72,7 +72,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 541.1,
+      "rdc_ms": 550.7,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -83,7 +83,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_group_same_file_TS",
-      "rdc_ms": 378.8,
+      "rdc_ms": 368.1,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": false,
       "exact_agreement": true
@@ -94,7 +94,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 567.8,
+      "rdc_ms": 560.0,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -105,7 +105,7 @@
       "expected_valid": true,
       "rdc_outcome": "accept",
       "rdc_stage": "ACCEPT",
-      "rdc_ms": 574.8,
+      "rdc_ms": 566.7,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -116,7 +116,7 @@
       "expected_valid": true,
       "rdc_outcome": "accept",
       "rdc_stage": "ACCEPT",
-      "rdc_ms": 566.9,
+      "rdc_ms": 539.2,
       "indep_tsc_node_pass": true,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -127,7 +127,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 546.2,
+      "rdc_ms": 552.8,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -138,7 +138,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 556.6,
+      "rdc_ms": 606.8,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -149,7 +149,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 547.3,
+      "rdc_ms": 723.3,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -171,7 +171,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 589.5,
+      "rdc_ms": 552.6,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true
@@ -182,7 +182,7 @@
       "expected_valid": false,
       "rdc_outcome": "reject",
       "rdc_stage": "V_sem_Z3",
-      "rdc_ms": 580.2,
+      "rdc_ms": 710.6,
       "indep_tsc_node_pass": false,
       "indep_edit_acc_pass": true,
       "exact_agreement": true

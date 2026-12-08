@@ -161,6 +161,10 @@ def synthesize_partial_delta(
                 reason=f'Unresolved required binding `{key}` for operator `{op}`.',
             ))
 
+    for opt_key in ('parent_on_missing', 'enum_values', 'role_values'):
+        if opt_key in approved_req and approved_req[opt_key] is not None:
+            bindings[opt_key] = approved_req[opt_key]
+
     return PartialDelta(
         delta_id=delta_id,
         op=op,
@@ -238,15 +242,17 @@ def elaborate_bound_delta_to_java(pd: PartialDelta) -> str:
         pfield = str(b['priority_field'])
         rfield = str(b['reason_field'])
         trig = str(b['trigger_value'])
+        parent_on_missing = str(b.get('parent_on_missing', 'preserve_existing'))
         pget = 'get' + pfield[0].upper() + pfield[1:]
         pset = 'set' + pfield[0].upper() + pfield[1:]
         rset = 'set' + rfield[0].upper() + rfield[1:]
+        fallback_p = 'oldP' if parent_on_missing == 'preserve_existing' else f'VisitPriority.{parent_on_missing}'
         return (
             f'public class {cls} {{\n'
             f'  public {entity} {method}({entity} existing, String rawPriority, String urgencyReason) {{\n'
             f'    VisitPriority parsed = VisitPriority.parse(rawPriority);\n'
             f'    VisitPriority oldP = existing.{pget}();\n'
-            f'    VisitPriority nextP = parsed != null ? parsed : oldP;\n'
+            f'    VisitPriority nextP = parsed != null ? parsed : {fallback_p};\n'
             f'    if (oldP != VisitPriority.{trig} && nextP == VisitPriority.{trig}) {{\n'
             f'      if (urgencyReason == null || urgencyReason.isBlank()) {{\n'
             f'        throw new IllegalArgumentException("Urgency reason required");\n'
@@ -340,11 +346,25 @@ def fill_holes(pd: PartialDelta, resolution: dict[str, object]) -> PartialDelta:
 
 
 def contract_from_record(rec: dict) -> DeltaContract:
-    """Reconstruct executable DeltaContract from a persisted AcceptedDeltaRecord."""
+    """Reconstruct executable DeltaContract from a persisted AcceptedDeltaRecord.
+
+    Enforces Semantic Round-Trip Preservation: every approved omission policy (`preserve_existing`
+    or explicit enum literal), RBAC guard, numeric bound, and open-row flag is faithfully
+    reconstructed so `spec(reload(save(Delta))) == spec(Delta)` for every supported input.
+    """
     op = rec['op']
     b = rec['bindings']
     auth = set(rec['authorized_paths'])
     name = rec['delta_id']
+    preserve_row = bool(b.get('preserve_row', True))
+
+    def _resolve_omission_fallback(ename: str, vals: list[str], old_sym: dict) -> dict:
+        on_missing = str(b.get('on_missing', ''))
+        if on_missing == 'preserve_existing':
+            return old_sym
+        if on_missing in vals:
+            return s_const('enum', f'{ename}.{on_missing}')
+        raise ValueError(f'Invalid or missing `on_missing` policy `{on_missing}` in record `{name}` (valid: preserve_existing or {vals})')
 
     if op == 'bind_enum_update':
         ename = str(b['enum'])
@@ -353,7 +373,8 @@ def contract_from_record(rec: dict) -> DeltaContract:
         old_f = s_sym(f'existing.{fname}', ename)
         in_f = s_sym(f'input_{fname}', ename)
         omitted = s_or(s_is_null(in_f), s_bin('EQ', in_f, s_const('enum', f'{ename}.BLANK')))
-        next_f = s_if(omitted, old_f, in_f)
+        fallback = _resolve_omission_fallback(ename, vals, old_f)
+        next_f = s_if(omitted, fallback, in_f)
         pre = s_or(*[s_bin('EQ', old_f, s_const('enum', f'{ename}.{v}')) for v in vals])
         return DeltaContract(
             name=name,
@@ -365,6 +386,39 @@ def contract_from_record(rec: dict) -> DeltaContract:
             preconditions=[pre],
             reject_cond=s_bin('EQ', in_f, s_const('enum', f'{ename}.INVALID')),
             field_updates={fname: (ename, next_f)},
+            require_open_row_preservation=preserve_row,
+        )
+
+    if op == 'bind_rbac_enum_update':
+        ename = str(b['enum'])
+        fname = str(b['field'])
+        vals = list(b.get('enum_values', ['ACTIVE', 'QUARANTINED']))
+        priv = str(b['privileged_value'])
+        req_role = str(b['required_role'])
+        role_vals = list(b.get('role_values', ['USER', 'ADMIN']))
+        old_f = s_sym(f'existing.{fname}', ename)
+        in_f = s_sym(f'input_{fname}', ename)
+        actor = s_sym('actorRole', 'Role')
+        omitted = s_or(s_is_null(in_f), s_bin('EQ', in_f, s_const('enum', f'{ename}.BLANK')))
+        fallback = _resolve_omission_fallback(ename, vals, old_f)
+        next_f = s_if(omitted, fallback, in_f)
+        pre_f = s_or(*[s_bin('EQ', old_f, s_const('enum', f'{ename}.{v}')) for v in vals])
+        pre_r = s_or(*[s_bin('EQ', actor, s_const('enum', f'Role.{rv}')) for rv in role_vals])
+        unauth = s_and(
+            s_bin('EQ', in_f, s_const('enum', f'{ename}.{priv}')),
+            s_not(s_bin('EQ', actor, s_const('enum', f'Role.{req_role}'))),
+        )
+        return DeltaContract(
+            name=name,
+            reads={fname, 'actorRole'},
+            writes={fname},
+            authorized_paths=auth,
+            enum_defs={ename: vals, 'Role': role_vals},
+            input_vars={f'input_{fname}': ename, f'existing.{fname}': ename, 'actorRole': 'Role'},
+            preconditions=[pre_f, pre_r],
+            reject_cond=s_or(s_bin('EQ', in_f, s_const('enum', f'{ename}.INVALID')), unauth),
+            field_updates={fname: (ename, next_f)},
+            require_open_row_preservation=preserve_row,
         )
 
     if op == 'bind_escalation_reason':
@@ -393,6 +447,7 @@ def contract_from_record(rec: dict) -> DeltaContract:
             ],
             reject_cond=s_and(became, blank_r),
             field_updates={rfield: ('ReasonText', s_if(became, in_r, old_r))},
+            require_open_row_preservation=preserve_row,
         )
 
     if op == 'bind_numeric_bounds':
@@ -409,6 +464,7 @@ def contract_from_record(rec: dict) -> DeltaContract:
             preconditions=[],
             reject_cond=s_or(s_bin('LT', val, s_const('int', lo)), s_bin('GT', val, s_const('int', hi))),
             field_updates={fname: ('int', val)},
+            require_open_row_preservation=preserve_row,
         )
 
     raise ValueError(f'Unknown record op: {op}')
@@ -651,7 +707,145 @@ def run_self_test() -> None:
             {'status': comp['status'], 'writes': comp['writes'], 'propagated': comp['frame_propagated_fields'], 'z3': z3_comp['outcome']},
         )
 
-        # 6. DeltaStore Staleness Guard: Mutate 1 byte in VisitPriority.java -> compose_by_ref MUST refuse reuse!
+        # 6. Semantic Round-Trip Preservation (v3.0.1):
+        #    Saving and reloading DeltaStore MUST distinguish `preserve_existing` vs explicit `NORMAL`
+        #    omission policies across bind_enum_update, bind_rbac_enum_update, bind_numeric_bounds,
+        #    AND composed Ticket-2 verification!
+        store.register_accepted(
+            delta_id='D1_reset_normal',
+            op='bind_enum_update',
+            bindings={'method': 'updateVisit', 'entity': 'Visit', 'enum': 'VisitPriority', 'field': 'priority', 'on_missing': 'NORMAL'},
+            authorized_paths=['VisitPolicyService.java'],
+            repo_root=td,
+            dep_rel_paths=['VisitPriority.java', 'VisitPolicyService.java'],
+            repo_rev_sha='rev_A1_reset',
+        )
+        store.register_accepted(
+            delta_id='D_rbac_preserve',
+            op='bind_rbac_enum_update',
+            bindings={'method': 'updateStatus', 'entity': 'Pet', 'enum': 'PetStatus', 'field': 'status',
+                      'privileged_value': 'QUARANTINED', 'required_role': 'ADMIN', 'on_missing': 'preserve_existing'},
+            authorized_paths=['PetStatusService.java'],
+            repo_root=td,
+            dep_rel_paths=['VisitPriority.java'],
+            repo_rev_sha='rev_rbac1',
+        )
+        store.register_accepted(
+            delta_id='D_rbac_reset_active',
+            op='bind_rbac_enum_update',
+            bindings={'method': 'updateStatus', 'entity': 'Pet', 'enum': 'PetStatus', 'field': 'status',
+                      'privileged_value': 'QUARANTINED', 'required_role': 'ADMIN', 'on_missing': 'ACTIVE'},
+            authorized_paths=['PetStatusService.java'],
+            repo_root=td,
+            dep_rel_paths=['VisitPriority.java'],
+            repo_rev_sha='rev_rbac2',
+        )
+        store.register_accepted(
+            delta_id='D_bounds_0_50',
+            op='bind_numeric_bounds',
+            bindings={'method': 'applyDiscount', 'entity': 'Owner', 'field': 'discountPct', 'min': 0, 'max': 50},
+            authorized_paths=['OwnerDiscountService.java'],
+            repo_root=td,
+            dep_rel_paths=['VisitPriority.java'],
+            repo_rev_sha='rev_b1',
+        )
+
+        # Reload completely fresh from disk!
+        reloaded = DeltaStore(td / 'delta_store.json')
+
+        def _verify_java_against_dc(code: str, cls_fname: str, method: str, roles: dict, dc: DeltaContract, field: str) -> str:
+            fp = td / cls_fname
+            fp.write_text(code)
+            ast = parse_java_files([fp])
+            ir = SymbolicJavaEvaluator(ast['files'][0]['types'][0]).extract_method_ir(method, param_roles=roles)
+            spec = delta_to_z3_spec(dc, primary_field=field)
+            return Z3FFIRVerifier(enum_defs=dc.enum_defs).verify_contract(ir, spec)['outcome']
+
+        # 6a. Enum round-trip: preserve_existing vs NORMAL must cross-reject!
+        code_pres = dispatch_partial_delta(synthesize_partial_delta(
+            'D1_priority', 'bind_enum_update', 'VisitPolicyService',
+            {'method': 'updateVisit', 'entity': 'Visit', 'enum': 'VisitPriority', 'field': 'priority', 'on_missing': 'preserve_existing'},
+        ))['materialized_code']
+        code_norm = dispatch_partial_delta(synthesize_partial_delta(
+            'D1_reset_normal', 'bind_enum_update', 'VisitPolicyService',
+            {'method': 'updateVisit', 'entity': 'Visit', 'enum': 'VisitPriority', 'field': 'priority', 'on_missing': 'NORMAL'},
+        ))['materialized_code']
+        dc_pres = contract_from_record(reloaded.records['D1_priority'])
+        dc_norm = contract_from_record(reloaded.records['D1_reset_normal'])
+        eroles = {0: ('existing', 'Visit'), 1: ('input_priority', 'VisitPriority')}
+        e_pp = _verify_java_against_dc(code_pres, 'RT_ep.java', 'updateVisit', eroles, dc_pres, 'priority')
+        e_pn = _verify_java_against_dc(code_pres, 'RT_ep2.java', 'updateVisit', eroles, dc_norm, 'priority')
+        e_nn = _verify_java_against_dc(code_norm, 'RT_en.java', 'updateVisit', eroles, dc_norm, 'priority')
+        e_np = _verify_java_against_dc(code_norm, 'RT_en2.java', 'updateVisit', eroles, dc_pres, 'priority')
+        rec_check(
+            'roundtrip_enum_preserve_vs_literal_normal',
+            e_pp == 'accept' and e_pn == 'reject' and e_nn == 'accept' and e_np == 'reject',
+            {'pres_on_pres': e_pp, 'pres_on_norm': e_pn, 'norm_on_norm': e_nn, 'norm_on_pres': e_np},
+        )
+
+        # 6b. RBAC round-trip: preserve_existing vs ACTIVE must cross-reject!
+        code_rp = dispatch_partial_delta(synthesize_partial_delta(
+            'D_rbac_preserve', 'bind_rbac_enum_update', 'PetStatusService',
+            {'method': 'updateStatus', 'entity': 'Pet', 'enum': 'PetStatus', 'field': 'status',
+             'privileged_value': 'QUARANTINED', 'required_role': 'ADMIN', 'on_missing': 'preserve_existing'},
+        ))['materialized_code']
+        code_ra = dispatch_partial_delta(synthesize_partial_delta(
+            'D_rbac_reset_active', 'bind_rbac_enum_update', 'PetStatusService',
+            {'method': 'updateStatus', 'entity': 'Pet', 'enum': 'PetStatus', 'field': 'status',
+             'privileged_value': 'QUARANTINED', 'required_role': 'ADMIN', 'on_missing': 'ACTIVE'},
+        ))['materialized_code']
+        dc_rp = contract_from_record(reloaded.records['D_rbac_preserve'])
+        dc_ra = contract_from_record(reloaded.records['D_rbac_reset_active'])
+        rroles = {0: ('existing', 'Pet'), 1: ('actorRole', 'Role'), 2: ('input_status', 'PetStatus')}
+        r_pp = _verify_java_against_dc(code_rp, 'RT_rp.java', 'updateStatus', rroles, dc_rp, 'status')
+        r_pa = _verify_java_against_dc(code_rp, 'RT_rp2.java', 'updateStatus', rroles, dc_ra, 'status')
+        r_aa = _verify_java_against_dc(code_ra, 'RT_ra.java', 'updateStatus', rroles, dc_ra, 'status')
+        r_ap = _verify_java_against_dc(code_ra, 'RT_ra2.java', 'updateStatus', rroles, dc_rp, 'status')
+        rec_check(
+            'roundtrip_rbac_preserve_vs_literal_active',
+            r_pp == 'accept' and r_pa == 'reject' and r_aa == 'accept' and r_ap == 'reject',
+            {'pres_on_pres': r_pp, 'pres_on_act': r_pa, 'act_on_act': r_aa, 'act_on_pres': r_ap},
+        )
+
+        # 6c. Numeric bounds round-trip: [0, 50] accepts [0, 50] and rejects [0, 49]
+        code_b50 = dispatch_partial_delta(synthesize_partial_delta(
+            'D_bounds_0_50', 'bind_numeric_bounds', 'OwnerDiscountService',
+            {'method': 'applyDiscount', 'entity': 'Owner', 'field': 'discountPct', 'min': 0, 'max': 50},
+        ))['materialized_code']
+        code_b49 = code_b50.replace('> 50', '> 49')
+        dc_b50 = contract_from_record(reloaded.records['D_bounds_0_50'])
+        broles = {0: ('existing', 'Owner'), 1: ('val', 'int')}
+        b_ok = _verify_java_against_dc(code_b50, 'RT_b50.java', 'applyDiscount', broles, dc_b50, 'discountPct')
+        b_bad = _verify_java_against_dc(code_b49, 'RT_b49.java', 'applyDiscount', broles, dc_b50, 'discountPct')
+        rec_check(
+            'roundtrip_numeric_bounds',
+            b_ok == 'accept' and b_bad == 'reject',
+            {'b50_on_50': b_ok, 'b49_on_50': b_bad},
+        )
+
+        # 6d. Composed Ticket-2 round-trip against BOTH reloaded Ticket-1 omission policies!
+        comp_reset = reloaded.compose_by_ref('D1_reset_normal', 'D2_urgency_reason', repo_root=td, mode='layer_transition')
+        code_d2_reset = dispatch_partial_delta(synthesize_partial_delta(
+            'D2_urgency_reason', 'bind_escalation_reason', 'VisitPolicyService',
+            {'method': 'updateVisit', 'entity': 'Visit', 'priority_field': 'priority',
+             'trigger_value': 'URGENT', 'reason_field': 'urgencyReason', 'parent_on_missing': 'NORMAL'},
+        ))['materialized_code']
+        f_d2r = td / 'RT_d2_reset.java'
+        f_d2r.write_text(code_d2_reset)
+        ir_d2r = SymbolicJavaEvaluator(parse_java_files([f_d2r])['files'][0]['types'][0]).extract_method_ir(
+            'updateVisit',
+            param_roles={0: ('existing', 'Visit'), 1: ('input_priority', 'VisitPriority'), 2: ('urgencyReason', 'ReasonText')},
+        )
+        t2_reset_on_reset = Z3FFIRVerifier(enum_defs=comp_reset['enum_defs']).verify_contract(ir_d2r, comp_reset['z3_spec'])['outcome']
+        t2_pres_on_reset = Z3FFIRVerifier(enum_defs=comp_reset['enum_defs']).verify_contract(ir_d2, comp_reset['z3_spec'])['outcome']
+        t2_reset_on_pres = Z3FFIRVerifier(enum_defs=comp['enum_defs']).verify_contract(ir_d2r, comp['z3_spec'])['outcome']
+        rec_check(
+            'roundtrip_t2_composed_against_both_t1_policies',
+            t2_reset_on_reset == 'accept' and t2_pres_on_reset == 'reject' and t2_reset_on_pres == 'reject',
+            {'reset_on_reset': t2_reset_on_reset, 'pres_on_reset': t2_pres_on_reset, 'reset_on_pres': t2_reset_on_pres},
+        )
+
+        # 7. DeltaStore Staleness Guard: Mutate 1 byte in VisitPriority.java -> compose_by_ref MUST refuse reuse!
         (td / 'VisitPriority.java').write_text('public enum VisitPriority { NORMAL, URGENT, CRITICAL; }\n')
         stale = store.compose_by_ref('D1_priority', 'D2_urgency_reason', repo_root=td, mode='layer_transition')
         rec_check(

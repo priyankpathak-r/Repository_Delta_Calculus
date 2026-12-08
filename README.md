@@ -1,4 +1,4 @@
-# Repository Delta Calculus (RDC) — Version 3.0
+# Repository Delta Calculus (RDC) — Version 3.0.1
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24895312.svg)](https://doi.org/10.5281/zenodo.24895312)
 
@@ -7,14 +7,18 @@
 - **Author:** Priyank Pathak (Independent Researcher)
 - **ORCID:** [0009-0000-5488-7514](https://orcid.org/0009-0000-5488-7514)
 - **Zenodo Concept DOI (Always latest version):** [10.5281/zenodo.24895312](https://doi.org/10.5281/zenodo.24895312)
-- **Version 3.0.0 DOI (8 Dec 2026):** [10.5281/zenodo.24962902](https://doi.org/10.5281/zenodo.24962902)
+- **Version 3.0.0 DOI (8 Dec 2026, preserved):** [10.5281/zenodo.24962902](https://doi.org/10.5281/zenodo.24962902)
 - **Version 2.1.0 DOI (7 Dec 2026, preserved):** [10.5281/zenodo.24948151](https://doi.org/10.5281/zenodo.24948151)
 - **Version 2.0.0 DOI (6 Dec 2026, preserved):** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
-- **Latest Main Paper (v3.0):** [Repository_Delta_Calculus_White_Paper_v3_0.pdf](./Repository_Delta_Calculus_White_Paper_v3_0.pdf) (33 pp., 0 Overfull, 0 Missing)
-- **Latest Plain-English 1-to-1 Mirror (v3.0):** [Repository_Delta_Calculus_White_Paper_v3_0_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v3_0_ELI5.pdf) (21 pp., 0 Overfull, 0 Missing)
-- **Preserved Prior Versions:** [v2.1 PDF](./Repository_Delta_Calculus_White_Paper_v2_1.pdf) · [v2.1 ELI5](./Repository_Delta_Calculus_White_Paper_v2_1_ELI5.pdf) · [v2.0 PDF](./Repository_Delta_Calculus_White_Paper_v2_0.pdf) · [v2.0 ELI5](./Repository_Delta_Calculus_White_Paper_v2_0_ELI5.pdf)
+- **Latest Main Paper (v3.0.1):** [Repository_Delta_Calculus_White_Paper_v3_0_1.pdf](./Repository_Delta_Calculus_White_Paper_v3_0_1.pdf)
+- **Latest Plain-English 1-to-1 Mirror (v3.0.1):** [Repository_Delta_Calculus_White_Paper_v3_0_1_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v3_0_1_ELI5.pdf)
+- **Preserved Prior Versions:** [v3.0.0 PDF](./Repository_Delta_Calculus_White_Paper_v3_0.pdf) · [v3.0.0 ELI5](./Repository_Delta_Calculus_White_Paper_v3_0_ELI5.pdf) · [v2.1 PDF](./Repository_Delta_Calculus_White_Paper_v2_1.pdf) · [v2.0 PDF](./Repository_Delta_Calculus_White_Paper_v2_0.pdf)
 
-## Highlights in Version 3.0
+## Highlights in Version 3.0.1 (Round-Trip `DeltaStore` & Audit Hardening)
+
+- **Semantic Round-Trip Preservation in `DeltaStore` (`typed_holes_and_store.py`, `10/10` checks):** Fixes a v3.0.0 bug where `contract_from_record()` ignored non-`preserve_existing` omission fallbacks; reloading any saved record now faithfully preserves `preserve_existing`, explicit enum literals (`NORMAL`, `ACTIVE`), RBAC guards, numeric bounds, and Ticket-2 composition against both reloaded Ticket-1 policies, with SHA-256 staleness rejection on 1-byte dependency drift.
+- **All 3 Law 3 Scenarios Genuinely Compiled & Executed on OpenJDK 17 (`delta_algebra.py`):** Replaces the arithmetic note on Scenario 3 (`S3_write_write_cap_conflict`) with genuine `javac` + `java ConflictCheck3` execution confirming the Z3 divergence witness.
+- **Tightened Evidence Labels & Crisp Publication Abstract (~420 words, cut >50% from v3.0.0):** Clearly distinguishes WP6's **measured `8.0`-LOC contract size** from its **author-estimated `2.25 min` authoring time (`wp6_estimated`)**; headlines lightweight **gate-accepted, JVM-valid efficiency (`11/12` landed vs. `4/12` on $G_0$, `16,839` vs. `44,959` tok/landed = `-62.5%`, `0` FA, `+3.0%` gross tokens)**; and explicitly disaggregates the `52.0%` follow-up savings into **T2 reference reuse (`-6.4%`, `2/2` vs. `1/2` valid)** and **T3 zero-call dispatch (`-100.0%`, `0` LLM tokens)**.
 
 - **Mechanized Lean 4.33.1 Foundations (5 Modules, 17 Kernel-Checked Theorems, 0 `sorry`s):** Extends `Core.lean`, `FieldFlow.lean`, `Joint.lean`, and `TwoDeltaCaseStudy.lean` with **`Realization/DeltaAlgebra.lean`** proving Law 1+2 (`seq_frame_propagation`), Law 3 (`disjoint_deltas_commute`), and the necessity counterexample (`read_write_overlap_breaks_commutativity`), audited by `Audit.lean` with standard Lean axioms only.
 - **Executable Delta Algebra & 500-Program Automated Differential Fuzzer:** `stage2_java_general/delta_algebra.py` mechanically derives WP2's composed contract (`5/5`) and uses Law 3 to certify zero-LLM merges (`1.37 ms`) while catching **2 silent semantic merge conflicts despite `0` git text conflicts** (`2.80–5.72 ms`, JVM-confirmed). `differential_fuzzer.py` (`seed=20261208`) exposed and closed a 4th lowering bug (`crash_cond` vs. `reject_cond` for NPEs) and reached **500/500 (100.0%, `0` FA, `0` FR, `5.66 ms`/program)** against OpenJDK 17; closing standard JDK idioms lifted saved WP5b live $G_1$ replay to **12/12 (100.0%)**.
@@ -40,11 +44,11 @@ See [`rdc_mcp/README.md`](./rdc_mcp/README.md) for copy-paste stdio MCP config s
 @techreport{pathak2026rdc,
   author      = {Pathak, Priyank},
   title       = {Repository Delta Calculus: Checking Semantic Change Realization and Repository Edit Accountability},
-  version     = {3.0.0},
+  version     = {3.0.1},
   year        = {2026},
   month       = dec,
   publisher   = {Zenodo},
-  doi         = {10.5281/zenodo.24962902},
+  doi         = {10.5281/zenodo.24895312},
   url         = {https://doi.org/10.5281/zenodo.24895312}
 }
 ```

@@ -8,9 +8,9 @@
     "independent_false_accept_rate_pct": 0.0,
     "conservative_false_rejects": 0,
     "conservative_false_reject_rate_pct": 0.0,
-    "rdc_total_ms": 3834.5,
-    "rdc_mean_ms_per_program": 7.67,
-    "jvm_total_ms": 5316.5,
+    "rdc_total_ms": 3778.7,
+    "rdc_mean_ms_per_program": 7.56,
+    "jvm_total_ms": 5288.0,
     "by_family": {
       "F1": {
         "total": 150,

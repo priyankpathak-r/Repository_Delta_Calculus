@@ -375,8 +375,9 @@ def main() -> None:
         'stage_B_real_prefix_parents_rejected': sum(1 for r in verified_b if r['pre_fix_parent_rejected']),
         'stage_B_tamper_mutants_rejected': sum(1 for r in verified_b if r['tamper_mutant_rejected']),
         'still_out_of_stratum_app_logic_commits': out_app,
-        'mean_contract_authoring_loc': mean_loc,
-        'mean_contract_authoring_min': mean_min,
+        'mean_measured_contract_loc': mean_loc,
+        'mean_estimated_authoring_min': mean_min,
+        'authoring_time_source': 'author_configured_estimate_not_stopwatch_timed',
     }
     print('\n=== WP6 HONEST TWO-STAGE FUNNEL SUMMARY ===')
     print(json.dumps(funnel, indent=2))
