@@ -51,6 +51,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'stage2_java_general'))
 sys.path.insert(0, str(ROOT / 'stage3_typescript'))
 
+from approved_requirements_v32 import APPROVED_REQUIREMENTS_V32, build_authoritative_verification_plan
 from freeze_verifier_v32 import verify_v32_freeze
 from full_checkout_oracles import (
     apply_codemod_bounded_int,
@@ -556,84 +557,55 @@ def run_arm_rdc_full_discovery(
         prepare_task_checkout(task['task_id'], patched_dir)
 
         try:
+            # STRICT AUTHORITY SEPARATION (RDC v3.3):
+            # - The UNTRUSTED MATERIALIZER uses the model's autonomous discovery JSON `d1`.
+            # - The INDEPENDENT STATIC VERIFIER pulls ALL semantic postconditions (bounds,
+            #   omission policies, escalation triggers), authorized file paths, and within-file
+            #   complement-span policies EXCLUSIVELY from frozen human-approved requirement R!
             if route == 'PATH_1_BOUNDED_INT':
                 files_map = apply_codemod_bounded_int(base_dir, task['language'], d1)
                 apply_patch_files(patched_dir, files_map)
-                disc_auth = sorted(files_map.keys())
-                svc_rel = str(d1['service_file']).lstrip('/')
-                mname = str(d1['method_name']).strip()
-                fname = str(d1['field_name']).strip()
-                lo, hi = int(d1['min_val']), int(d1['max_val'])
-                if task['language'] == 'java':
-                    ename = Path(d1['entity_file']).stem
-                    spec_cfg = {
-                        'mode': 'single', 'delta_id': task['task_id'], 'op': 'bind_numeric_bounds',
-                        'primary_field': fname,
-                        'bindings': {'entity': ename, 'field': fname, 'min': lo, 'max': hi, 'method': mname},
-                        'param_roles': {0: ('existing', ename), 1: ('val', 'int')},
-                    }
-                else:
-                    spec_cfg = {'mode': 'ts_bounds', 'field': fname, 'min_val': lo, 'max_val': hi}
+                auth_plan = build_authoritative_verification_plan(task['task_id'], patched_dir)
                 rdc_ver = verify_rdc_full_checkout(
-                    lang=task['language'], base_dir=base_dir, patched_dir=patched_dir,
-                    authorized_paths=disc_auth, service_rel_path=svc_rel, method_name=mname,
-                    delta_spec_cfg=spec_cfg,
+                    lang=auth_plan['lang'],
+                    base_dir=base_dir,
+                    patched_dir=patched_dir,
+                    authorized_paths=auth_plan['authorized_paths'],
+                    service_rel_path=auth_plan['service_rel_path'],
+                    method_name=auth_plan['method_name'],
+                    delta_spec_cfg=auth_plan['delta_spec_cfg'],
+                    span_policy=auth_plan['span_policy'],
                 )
 
             elif route == 'PATH_2_ENUM_POLICY':
                 files_map = apply_rdc_path2_enum_policy(base_dir, task['language'], d1)
                 apply_patch_files(patched_dir, files_map)
-                disc_auth = sorted(files_map.keys())
-                svc_rel = str(d1['service_file']).lstrip('/')
-                mname = str(d1['method_name']).strip()
-                fname = str(d1['field_name']).strip()
-                vals = [str(v).strip() for v in d1.get('values', [])]
-                opol = str(d1.get('omission_policy', 'preserve_existing')).strip()
-                rlit = str(d1.get('reset_literal') or (vals[0] if vals else '')).strip()
-                if task['language'] == 'java':
-                    ename = Path(d1['entity_file']).stem
-                    enum_name = str(d1['enum_name']).strip()
-                    vals_u = [v.upper() for v in vals]
-                    on_miss = 'preserve_existing' if opol == 'preserve_existing' else rlit.upper()
-                    bindings = {
-                        'entity': ename, 'enum': enum_name, 'enum_values': vals_u,
-                        'field': fname, 'on_missing': on_miss, 'method': mname,
-                    }
-                    spec_cfg = {
-                        'mode': 'single', 'delta_id': task['task_id'], 'op': 'bind_enum_update',
-                        'primary_field': fname, 'bindings': bindings,
-                        'param_roles': {0: ('existing', ename), 1: (f'input_{fname}', enum_name)},
-                    }
-                    rdc_ver = verify_rdc_full_checkout(
-                        lang='java', base_dir=base_dir, patched_dir=patched_dir,
-                        authorized_paths=disc_auth, service_rel_path=svc_rel, method_name=mname,
-                        delta_spec_cfg=spec_cfg,
-                    )
-                    # Persist verified 3-value enum delta into DeltaStore for downstream composition!
-                    if rdc_ver.get('outcome') == 'accept':
-                        enum_rel = str(d1.get('enum_file') or str(Path(d1['entity_file']).parent / f'{enum_name}.java')).lstrip('/')
-                        # Mirror enum file into store_repo_root_dir so SHA-256 matches base checkout of follow-up task
-                        dep_dst = store_repo_root_dir / enum_rel
-                        dep_dst.parent.mkdir(parents=True, exist_ok=True)
-                        dep_dst.write_text((patched_dir / enum_rel).read_text(encoding='utf-8'), encoding='utf-8')
-                        store.register_accepted(
-                            delta_id=task['task_id'],
-                            op='bind_enum_update',
-                            bindings=bindings,
-                            authorized_paths=disc_auth,
-                            repo_root=patched_dir,
-                            dep_rel_paths=[enum_rel],
-                            repo_rev_sha='f9a0c4a47fc3',
-                        )
-                else:
-                    spec_cfg = {
-                        'mode': 'ts_enum', 'field': fname, 'values': vals,
-                        'omission_policy': opol, 'reset_literal': rlit,
-                    }
-                    rdc_ver = verify_rdc_full_checkout(
-                        lang='typescript', base_dir=base_dir, patched_dir=patched_dir,
-                        authorized_paths=disc_auth, service_rel_path=svc_rel, method_name=mname,
-                        delta_spec_cfg=spec_cfg,
+                auth_plan = build_authoritative_verification_plan(task['task_id'], patched_dir)
+                rdc_ver = verify_rdc_full_checkout(
+                    lang=auth_plan['lang'],
+                    base_dir=base_dir,
+                    patched_dir=patched_dir,
+                    authorized_paths=auth_plan['authorized_paths'],
+                    service_rel_path=auth_plan['service_rel_path'],
+                    method_name=auth_plan['method_name'],
+                    delta_spec_cfg=auth_plan['delta_spec_cfg'],
+                    span_policy=auth_plan['span_policy'],
+                )
+                # Persist R-verified 3-value enum delta into DeltaStore for downstream composition!
+                if task['language'] == 'java' and rdc_ver.get('outcome') == 'accept':
+                    req = APPROVED_REQUIREMENTS_V32[task['task_id']]
+                    enum_rel = req['enum_file']
+                    dep_dst = store_repo_root_dir / enum_rel
+                    dep_dst.parent.mkdir(parents=True, exist_ok=True)
+                    dep_dst.write_text((patched_dir / enum_rel).read_text(encoding='utf-8'), encoding='utf-8')
+                    store.register_accepted(
+                        delta_id=task['task_id'],
+                        op=req['semantic_contract']['op'],
+                        bindings=dict(req['semantic_contract']['bindings']),
+                        authorized_paths=list(req['authorized_paths']),
+                        repo_root=patched_dir,
+                        dep_rel_paths=[enum_rel],
+                        repo_rev_sha='f9a0c4a47fc3',
                     )
 
             elif route == 'PATH_3_COMPOSED_EDIT':
@@ -651,39 +623,16 @@ def run_arm_rdc_full_discovery(
                 pb = prec['bindings']
                 ename = str(pb['entity'])
                 enum_name = str(pb['enum'])
-                enum_vals = list(pb['enum_values'])
                 pfield = str(pb['field'])
                 parent_on_missing = str(pb['on_missing'])
 
-                # 1. Deterministically insert the new nullable reason/note field into the real Java entity!
+                # 1. Untrusted materializer inserts discovered field into entity file
                 orig_ent = (patched_dir / ent_rel).read_text(encoding='utf-8')
                 patched_ent = insert_java_entity_field(orig_ent, f'private String {new_field};')
                 (patched_dir / ent_rel).write_text(patched_ent, encoding='utf-8')
 
-                # 2. Register child escalation delta in DeltaStore so PUBLIC compose_by_ref() composes parent + child!
-                enum_rel = str(Path(ent_rel).parent / f'{enum_name}.java')
-                disc_auth = sorted({ent_rel, enum_rel, svc_rel})
-                child_id = task['task_id']
-                store.register_accepted(
-                    delta_id=child_id,
-                    op='bind_escalation_reason',
-                    bindings={
-                        'entity': ename, 'enum': enum_name, 'enum_values': enum_vals,
-                        'priority_field': pfield, 'reason_field': new_field,
-                        'trigger_value': trig, 'require_reason_on_any_trigger': any_trig,
-                        'method': mname,
-                    },
-                    authorized_paths=disc_auth,
-                    repo_root=patched_dir,
-                    dep_rel_paths=[enum_rel],
-                    repo_rev_sha='f9a0c4a47fc3',
-                )
-                spec_cfg = {
-                    'mode': 'compose_by_ref',
-                    'parent_id': parent_ref,
-                    'child_id': child_id,
-                    'param_roles': {0: ('existing', ename), 1: (f'input_{pfield}', enum_name), 2: (new_field, 'ReasonText')},
-                }
+                # 2. Independent verifier builds authoritative R-anchored compose_by_ref plan!
+                auth_plan = build_authoritative_verification_plan(task['task_id'], patched_dir, delta_store=store)
 
                 # 3. Scoped service-only edit + up to 2 turns of specific Z3 CEGIS counterexample repair!
                 cur_svc_src = (patched_dir / svc_rel).read_text(encoding='utf-8')
@@ -701,7 +650,7 @@ def run_arm_rdc_full_discovery(
                     f'Scoped edit for `{svc_rel}` (entity `{ent_rel}` already has `private String {new_field};` added).\n'
                     f'Keep all existing methods intact and add:\n'
                     f'  `public {ename} {mname}({ename} existing, String rawValue, String {new_field})`\n'
-                    f'Composed DeltaStore contract (`{parent_ref}` + `{child_id}`):\n'
+                    f'Composed DeltaStore contract (`{parent_ref}` + `{task["task_id"]}`):\n'
                     f'  - Parse via `{enum_name}.parse(rawValue)`.\n'
                     f'  - Omission policy (reused from `{parent_ref}`): when `parsed == null`, {omission_desc}.\n'
                     f'  - Trigger guard: {trig_desc}, require `{new_field} != null && !{new_field}.isBlank()` '
@@ -713,7 +662,7 @@ def run_arm_rdc_full_discovery(
 
                 rdc_ver = {'outcome': 'reject', 'stage': 'unrun', 'counterexample_hint': ''}
                 prompt_now = base_edit_prompt
-                for attempt in range(3):  # 1 initial scoped edit + up to 2 CEGIS repair turns
+                for attempt in range(3):
                     cegis_turns += 1
                     resp = call_model(model_key, prompt_now, JAVA_SCOPED_SYS)
                     codegen_u = _add_u(codegen_u, resp)
@@ -721,16 +670,22 @@ def run_arm_rdc_full_discovery(
                     cand_svc = extract_java_file_block(resp['text'])
                     (patched_dir / svc_rel).write_text(cand_svc, encoding='utf-8')
                     rdc_ver = verify_rdc_full_checkout(
-                        lang='java', base_dir=base_dir, patched_dir=patched_dir,
-                        authorized_paths=disc_auth, service_rel_path=svc_rel, method_name=mname,
-                        delta_spec_cfg=spec_cfg, delta_store=store,
+                        lang=auth_plan['lang'],
+                        base_dir=base_dir,
+                        patched_dir=patched_dir,
+                        authorized_paths=auth_plan['authorized_paths'],
+                        service_rel_path=auth_plan['service_rel_path'],
+                        method_name=auth_plan['method_name'],
+                        delta_spec_cfg=auth_plan['delta_spec_cfg'],
+                        delta_store=store,
+                        span_policy=auth_plan['span_policy'],
                     )
                     used_public_compose = bool(rdc_ver.get('used_public_compose_by_ref', False))
                     if rdc_ver.get('outcome') == 'accept':
                         break
                     prompt_now = (
                         f'{base_edit_prompt}\n\n'
-                        f'Your previous `{svc_rel}` failed frozen Z3 verification (`{rdc_ver.get("stage")}`):\n'
+                        f'Your previous `{svc_rel}` failed frozen Z3/span verification (`{rdc_ver.get("stage")}`):\n'
                         f'Counterexample / witness: {rdc_ver.get("counterexample_hint")}\n'
                         f'Previous code:\n```java\n{cand_svc}```\n'
                         f'Repair ONLY the defect shown by the counterexample and output the complete updated `{svc_rel}`.'

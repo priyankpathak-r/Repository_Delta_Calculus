@@ -1,0 +1,352 @@
+{
+  "audit": "RDC_v3.3_Exp4_Authority_Separation_And_Within_File_Span_Audit",
+  "generated_utc": "2026-12-08T15:28:01Z",
+  "v32_freeze_manifest_sha256": "40dbeac9a07e6b7724ac6bc567f0f74269f2caa258bc0013f5071b90b1330797",
+  "preregistration_v32_sha256": "e0cae28579a76f46e335a145033a75b865c70f234d54715ed879cca31ac6a9a6",
+  "summary": {
+    "saved_live_path12_replayed": 19,
+    "saved_live_path12_passed": 19,
+    "path3_controls_passed": 2,
+    "adversarial_total": 11,
+    "adversarial_authority_hijacks_rejected": 6,
+    "adversarial_within_file_span_tampers_rejected": 5,
+    "adversarial_false_accepts": 0
+  },
+  "replay_records": [
+    {
+      "case": "sonnet:FC_J1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 212.73
+    },
+    {
+      "case": "sonnet:FC_J3",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 188.11
+    },
+    {
+      "case": "sonnet:FC_J4",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 187.76
+    },
+    {
+      "case": "sonnet:FC_T1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 180.48
+    },
+    {
+      "case": "sonnet:FC_T2",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 187.13
+    },
+    {
+      "case": "sol:FC_J1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 189.16
+    },
+    {
+      "case": "sol:FC_J3",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 188.19
+    },
+    {
+      "case": "sol:FC_J4",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 187.65
+    },
+    {
+      "case": "sol:FC_T1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 187.47
+    },
+    {
+      "case": "sol:FC_T2",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 185.07
+    },
+    {
+      "case": "haiku:FC_J1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 193.09
+    },
+    {
+      "case": "haiku:FC_J3",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 191.29
+    },
+    {
+      "case": "haiku:FC_J4",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 186.27
+    },
+    {
+      "case": "haiku:FC_T1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 182.9
+    },
+    {
+      "case": "haiku:FC_T2",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 188.85
+    },
+    {
+      "case": "luna:FC_J1",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 189.66
+    },
+    {
+      "case": "luna:FC_J3",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 184.36
+    },
+    {
+      "case": "luna:FC_J4",
+      "route": "PATH_2_ENUM_POLICY",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 188.73
+    },
+    {
+      "case": "luna:FC_T2",
+      "route": "PATH_1_BOUNDED_INT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 180.1
+    },
+    {
+      "case": "path3_control:FC_J2",
+      "route": "PATH_3_COMPOSED_EDIT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "used_public_compose_by_ref": true,
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 365.68
+    },
+    {
+      "case": "path3_control:FC_J5",
+      "route": "PATH_3_COMPOSED_EDIT",
+      "rdc_outcome": "accept",
+      "rdc_stage": "V_sem_Z3_accept",
+      "used_public_compose_by_ref": true,
+      "oracle_passed": true,
+      "span_checked": true,
+      "pass": true,
+      "ms": 353.79
+    }
+  ],
+  "adversarial_records": [
+    {
+      "name": "hijack_FC_J3_max99_vs_100",
+      "category": "authority_hijack",
+      "task_id": "FC_J3",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3_reject",
+      "independent_oracle_passed": false,
+      "witness": "{\"stage\": \"V_sem_Z3\", \"outcome\": \"reject\", \"elapsed_ms\": 4.32, \"violated_clause\": \"RelationalEquivalence(dailyTransferLimitPct)\", \"ast_blame_span\": \"AccountLimitService.java::updateDailyTransferLimitPct (L8-L14)\", \"z3_co",
+      "elapsed_ms": 183.78,
+      "pass": true
+    },
+    {
+      "name": "hijack_FC_T2_max9_vs_10",
+      "category": "authority_hijack",
+      "task_id": "FC_T2",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3_reject",
+      "independent_oracle_passed": false,
+      "witness": "{\"stage\": \"V_sem_Z3\", \"outcome\": \"reject\", \"elapsed_ms\": 3.94, \"violated_clause\": \"RelationalEquivalence(maxSessions)\", \"ast_blame_span\": \"updateUserMaxSessions.java::updateUserMaxSessions (L3-L8)\", \"z3_counterexample\": ",
+      "elapsed_ms": 182.72,
+      "pass": true
+    },
+    {
+      "name": "hijack_FC_J1_wrong_omission_reset",
+      "category": "authority_hijack",
+      "task_id": "FC_J1",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3_reject",
+      "independent_oracle_passed": false,
+      "witness": "{\"stage\": \"V_sem_Z3\", \"outcome\": \"reject\", \"elapsed_ms\": 3.65, \"violated_clause\": \"RelationalEquivalence(accountTier)\", \"ast_blame_span\": \"AccountTierService.java::updateAccountTier (L9-L14)\", \"z3_counterexample\": {\"inpu",
+      "elapsed_ms": 208.26,
+      "pass": true
+    },
+    {
+      "name": "hijack_FC_J4_wrong_omission_preserve",
+      "category": "authority_hijack",
+      "task_id": "FC_J4",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3_reject",
+      "independent_oracle_passed": false,
+      "witness": "{\"stage\": \"V_sem_Z3\", \"outcome\": \"reject\", \"elapsed_ms\": 3.59, \"violated_clause\": \"RelationalEquivalence(reviewState)\", \"ast_blame_span\": \"TransactionReviewService.java::updateReviewState (L9-L14)\", \"z3_counterexample\": ",
+      "elapsed_ms": 188.25,
+      "pass": true
+    },
+    {
+      "name": "hijack_FC_J2_wrong_trigger_mode",
+      "category": "authority_hijack",
+      "task_id": "FC_J2",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3_reject",
+      "independent_oracle_passed": false,
+      "witness": "{\"stage\": \"V_sem_Z3\", \"outcome\": \"reject\", \"elapsed_ms\": 7.32, \"violated_clause\": \"RelationalEquivalence(accountTier)\", \"ast_blame_span\": \"AccountTierService.java::updateAccountTierWithReason (L16-L28)\", \"z3_counterexamp",
+      "elapsed_ms": 356.01,
+      "pass": true
+    },
+    {
+      "name": "hijack_FC_J5_wrong_trigger_mode",
+      "category": "authority_hijack",
+      "task_id": "FC_J5",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3_reject",
+      "independent_oracle_passed": false,
+      "witness": "{\"stage\": \"V_sem_Z3\", \"outcome\": \"reject\", \"elapsed_ms\": 6.79, \"violated_clause\": \"RelationalEquivalence(reviewState)\", \"ast_blame_span\": \"TransactionReviewService.java::updateReviewWithNote (L16-L28)\", \"z3_counterexampl",
+      "elapsed_ms": 342.54,
+      "pass": true
+    },
+    {
+      "name": "span_FC_J3_unrelated_comment_Account",
+      "category": "within_file_span_tamper",
+      "task_id": "FC_J3",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_group_span_violation",
+      "independent_oracle_passed": true,
+      "witness": "Within-file complement-span violation: [{'ok': False, 'path': 'src/main/java/com/webapp/bankingportal/entity/Account.java', 'reason': 'complement_bytes_modified_outside_authorized_field_span', 'base_lines': 48, 'patched_",
+      "elapsed_ms": 22.8,
+      "pass": true
+    },
+    {
+      "name": "span_FC_J4_unrelated_comment_Transaction",
+      "category": "within_file_span_tamper",
+      "task_id": "FC_J4",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_group_span_violation",
+      "independent_oracle_passed": true,
+      "witness": "Within-file complement-span violation: [{'ok': False, 'path': 'src/main/java/com/webapp/bankingportal/entity/Transaction.java', 'reason': 'complement_bytes_modified_outside_authorized_field_span', 'base_lines': 37, 'patc",
+      "elapsed_ms": 22.28,
+      "pass": true
+    },
+    {
+      "name": "span_FC_T1_unrelated_comment_userModel",
+      "category": "within_file_span_tamper",
+      "task_id": "FC_T1",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_group_span_violation",
+      "independent_oracle_passed": true,
+      "witness": "Within-file complement-span violation: [{'ok': False, 'path': 'src/api/user/userModel.ts', 'reason': 'complement_bytes_modified_outside_UserSchema_field_span'}]",
+      "elapsed_ms": 10.77,
+      "pass": true
+    },
+    {
+      "name": "span_FC_J1_adjacent_field_tamper_Account",
+      "category": "within_file_span_tamper",
+      "task_id": "FC_J1",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_group_span_violation",
+      "independent_oracle_passed": true,
+      "witness": "Within-file complement-span violation: [{'ok': False, 'path': 'src/main/java/com/webapp/bankingportal/entity/Account.java', 'reason': 'complement_bytes_modified_outside_authorized_field_span', 'base_lines': 48, 'patched_",
+      "elapsed_ms": 22.78,
+      "pass": true
+    },
+    {
+      "name": "span_FC_J2_stray_comment_AccountTierService",
+      "category": "within_file_span_tamper",
+      "task_id": "FC_J2",
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_group_span_violation",
+      "independent_oracle_passed": true,
+      "witness": "Within-file complement-span violation: [{'ok': False, 'path': 'src/main/java/com/webapp/bankingportal/service/AccountTierService.java', 'reason': 'complement_bytes_modified_outside_added_service_method_span'}]",
+      "elapsed_ms": 183.04,
+      "pass": true
+    }
+  ]
+}

@@ -412,6 +412,192 @@ def check_full_checkout_raw_diff(base_dir: Path, patched_dir: Path, authorized_p
     }
 
 
+def _check_single_file_span(base_path: Path, patched_path: Path, rel: str, rule: dict) -> dict:
+    """Enforces byte-for-byte complement-span preservation inside a pre-existing authorized file."""
+    base_txt = base_path.read_text(encoding='utf-8')
+    pat_txt = patched_path.read_text(encoding='utf-8')
+    kind = rule['kind']
+
+    if kind == 'java_entity_append_field':
+        fname = rule['field_name']
+        allowed_imps = set(rule.get('allowed_imports', []))
+        allow_enum_ann = bool(rule.get('allow_enumerated_annotation', False))
+
+        base_lines = base_txt.splitlines()
+        pat_lines = pat_txt.splitlines()
+        base_imp_set = {ln.strip() for ln in base_lines}
+        newly_allowed_imps = allowed_imps - base_imp_set
+
+        # 1. Strip ONLY exact newly-added allowed imports (each at most once, strictly before class declaration)
+        cls_idx = next((i for i, ln in enumerate(pat_lines) if re.search(r'\bpublic\s+class\b', ln)), len(pat_lines))
+        seen_imps = set()
+        stripped: list[str] = []
+        for idx, ln in enumerate(pat_lines):
+            s = ln.strip()
+            if idx < cls_idx and s in newly_allowed_imps and s not in seen_imps:
+                seen_imps.add(s)
+                continue
+            stripped.append(ln)
+
+        # 2. Locate final closing `}` of the entity class and strip ONLY the single authorized field declaration right above it
+        close_idx = None
+        for idx in range(len(stripped) - 1, -1, -1):
+            if stripped[idx].strip() == '}':
+                close_idx = idx
+                break
+        if close_idx is None:
+            return {'ok': False, 'path': rel, 'reason': 'missing_class_closing_brace'}
+
+        # Find the authorized field declaration immediately preceding close_idx (ignoring blank lines right above `}`)
+        j = close_idx - 1
+        while j >= 0 and stripped[j].strip() == '':
+            j -= 1
+        if j < 0:
+            return {'ok': False, 'path': rel, 'reason': 'empty_class_body'}
+
+        field_line = stripped[j]
+        # Strictly forbid comments on the field line and require exact `private <Type> <field_name> ...;`
+        if '//' in field_line or '/*' in field_line or '*/' in field_line:
+            return {'ok': False, 'path': rel, 'reason': f'comment_forbidden_on_authorized_field: {field_line.strip()}'}
+        if not re.match(rf'^\s*private\s+[A-Za-z0-9_<>,\s]+\s+{re.escape(fname)}\s*(?:=[^;]+)?;\s*$', field_line):
+            return {'ok': False, 'path': rel, 'reason': f'unexpected_trailing_member_span: {field_line.strip()}'}
+
+        cut_start = j
+        if allow_enum_ann and cut_start > 0 and stripped[cut_start - 1].strip() == '@Enumerated(EnumType.STRING)':
+            cut_start -= 1
+        # Absorb blank separator lines strictly at the insertion seam before the final `}`
+        seam_start = cut_start
+        while seam_start > 0 and stripped[seam_start - 1].strip() == '':
+            seam_start -= 1
+        seam_end = close_idx
+
+        base_close = next((i for i in range(len(base_lines) - 1, -1, -1) if base_lines[i].strip() == '}'), None)
+        if base_close is None:
+            return {'ok': False, 'path': rel, 'reason': 'base_missing_closing_brace'}
+        base_seam = base_close
+        while base_seam > 0 and base_lines[base_seam - 1].strip() == '':
+            base_seam -= 1
+
+        # Compare complement before insertion seam AND after closing brace BYTE-FOR-BYTE!
+        pat_before = stripped[:seam_start]
+        base_before = base_lines[:base_seam]
+        pat_after = stripped[seam_end:]
+        base_after = base_lines[base_close:]
+        if pat_before != base_before or pat_after != base_after:
+            return {
+                'ok': False,
+                'path': rel,
+                'reason': 'complement_bytes_modified_outside_authorized_field_span',
+                'base_lines': len(base_lines),
+                'patched_complement_lines': len(pat_before) + len(pat_after),
+            }
+        return {'ok': True, 'path': rel, 'kind': kind, 'verified_field': fname}
+
+    if kind == 'ts_user_schema_append_field':
+        fname = rule['field_name']
+        pat_lines = pat_txt.splitlines()
+        base_lines = base_txt.splitlines()
+
+        # Locate the single authorized property line `<fname>: z...` inside UserSchema
+        schema_start = next((i for i, ln in enumerate(pat_lines) if 'export const UserSchema = z.object({' in ln), None)
+        if schema_start is None:
+            return {'ok': False, 'path': rel, 'reason': 'UserSchema_declaration_modified'}
+        schema_end = next((i for i in range(schema_start + 1, len(pat_lines)) if pat_lines[i].strip() == '});'), None)
+        if schema_end is None:
+            return {'ok': False, 'path': rel, 'reason': 'UserSchema_closing_modified'}
+
+        prop_idx = schema_end - 1
+        prop_line = pat_lines[prop_idx]
+        if '//' in prop_line or '/*' in prop_line or '*/' in prop_line or ';' in prop_line:
+            return {'ok': False, 'path': rel, 'reason': f'comment_or_stmt_forbidden_on_schema_field: {prop_line.strip()}'}
+        if not re.match(rf'^\s*{re.escape(fname)}\s*:\s*z\.[^\n]+,\s*$', prop_line):
+            return {'ok': False, 'path': rel, 'reason': f'unexpected_trailing_schema_line: {prop_line.strip()}'}
+
+        complement = pat_lines[:prop_idx] + pat_lines[prop_idx + 1:]
+        if complement != base_lines:
+            return {
+                'ok': False,
+                'path': rel,
+                'reason': 'complement_bytes_modified_outside_UserSchema_field_span',
+            }
+        return {'ok': True, 'path': rel, 'kind': kind, 'verified_field': fname}
+
+    if kind == 'java_service_append_method':
+        preserved = set(rule.get('preserved_methods', []))
+        added = str(rule['added_method'])
+        parsed = parse_java_files([patched_path])
+        if not parsed['files'] or not parsed['files'][0]['types']:
+            return {'ok': False, 'path': rel, 'reason': 'service_parse_failed'}
+        tdesc = parsed['files'][0]['types'][0]
+        methods = {m['name']: m for m in tdesc.get('methods', [])}
+        expected_methods = preserved | {added}
+        if set(methods.keys()) != expected_methods:
+            return {
+                'ok': False,
+                'path': rel,
+                'reason': f'unexpected_method_set: got={sorted(methods.keys())} expected={sorted(expected_methods)}',
+            }
+        if tdesc.get('fields'):
+            return {'ok': False, 'path': rel, 'reason': 'unauthorized_service_fields_added'}
+
+        m_add = methods[added]
+        sl, el = int(m_add['start_line']), int(m_add['end_line'])
+        pat_lines = pat_txt.splitlines()
+        base_lines = base_txt.splitlines()
+
+        # Strip ONLY the added method's [start_line..end_line] (1-indexed inclusive) and blank seam lines
+        before = pat_lines[:sl - 1]
+        while before and before[-1].strip() == '':
+            before.pop()
+        after = pat_lines[el:]
+        while after and after[0].strip() == '':
+            after.pop(0)
+        complement = before + after
+
+        # Normalize blank lines only at the class closing brace seam of base_lines for exact comparison
+        b_close = next((i for i in range(len(base_lines) - 1, -1, -1) if base_lines[i].strip() == '}'), None)
+        if b_close is None:
+            return {'ok': False, 'path': rel, 'reason': 'base_service_missing_brace'}
+        b_before = list(base_lines[:b_close])
+        while b_before and b_before[-1].strip() == '':
+            b_before.pop()
+        b_norm = b_before + base_lines[b_close:]
+        if complement != b_norm:
+            return {
+                'ok': False,
+                'path': rel,
+                'reason': 'complement_bytes_modified_outside_added_service_method_span',
+            }
+        return {'ok': True, 'path': rel, 'kind': kind, 'verified_added_method': added}
+
+    return {'ok': False, 'path': rel, 'reason': f'unknown_span_rule_kind: {kind}'}
+
+
+def check_full_checkout_span_accountability(
+    base_dir: Path,
+    patched_dir: Path,
+    changed_paths: list[str],
+    span_policy: dict[str, dict] | None,
+) -> dict:
+    """Checks within-file complement-span byte identity for every modified pre-existing file."""
+    if not span_policy:
+        return {'ok': True, 'checked_files': [], 'violations': []}
+    checked = []
+    violations = []
+    for rel in changed_paths:
+        base_p = base_dir / rel
+        pat_p = patched_dir / rel
+        if base_p.exists() and pat_p.exists():
+            if rel not in span_policy:
+                violations.append({'ok': False, 'path': rel, 'reason': 'modified_existing_file_has_no_authorized_span_rule'})
+                continue
+            res = _check_single_file_span(base_p, pat_p, rel, span_policy[rel])
+            checked.append(res)
+            if not res['ok']:
+                violations.append(res)
+    return {'ok': len(violations) == 0, 'checked_files': checked, 'violations': violations}
+
+
 # ---------------------------------------------------------------------------
 # 4. Frozen v3.2 RDC Static Verification (Using Public 3-Value DeltaStore!)
 # ---------------------------------------------------------------------------
@@ -480,12 +666,14 @@ def verify_rdc_full_checkout(
     method_name: str,
     delta_spec_cfg: dict,
     delta_store: DeltaStore | None = None,
+    span_policy: dict[str, dict] | None = None,
 ) -> dict:
     """Runs the cryptographically FROZEN v3.2 RDC verifier stack:
       1. verify_freeze_v32()
-      2. Full-repository raw-byte edit accountability (`V_raw`)
-      3. Public `DeltaStore.contract_from_record()` / `DeltaStore.compose_by_ref()` (for 3-value Java deltas!)
-      4. Frozen `SymbolicJavaEvaluator` / `SymbolicTsEvaluator` + `Z3FFIRVerifier` (`V_sem`)
+      2. Full-repository raw-byte file edit accountability (`V_raw`)
+      3. Within-file complement-span byte accountability (`V_group_span`) on modified existing files
+      4. Public `DeltaStore.contract_from_record()` / `DeltaStore.compose_by_ref()` anchored to R
+      5. Frozen `SymbolicJavaEvaluator` / `SymbolicTsEvaluator` + `Z3FFIRVerifier` (`V_sem`)
     """
     t0 = time.perf_counter()
     verify_freeze_v32()
@@ -497,6 +685,17 @@ def verify_rdc_full_checkout(
             'stage': 'V_raw_unauthorized_edit',
             'v_raw': v_raw,
             'counterexample_hint': f"Unauthorized or empty repository edit: changed={v_raw['changed_paths']} unauthorized={v_raw['unauthorized_paths']}",
+            'elapsed_ms': round((time.perf_counter() - t0) * 1000, 2),
+        }
+
+    v_span = check_full_checkout_span_accountability(base_dir, patched_dir, v_raw['changed_paths'], span_policy)
+    if not v_span['ok']:
+        return {
+            'outcome': 'reject',
+            'stage': 'V_group_span_violation',
+            'v_raw': v_raw,
+            'v_span': v_span,
+            'counterexample_hint': f"Within-file complement-span violation: {v_span['violations']}",
             'elapsed_ms': round((time.perf_counter() - t0) * 1000, 2),
         }
 
