@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .hdr { font-size: 11px; font-weight: 700; }
+      .sub { font-size: 9.8px; fill: #334155; }
+      .stat { font-size: 9.8px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="920" height="358" fill="#ffffff"/>
+  <text x="460" y="24" text-anchor="middle" class="t title">Typed-Hole 3-Tier Execution Dispatcher &amp; Exp #1 Pre-Assigned Route Breakdown (N = 60 Runs, 3 Unseen Repos)</text>
+
+  <rect x="295" y="42" width="330" height="44" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="460" y="61" text-anchor="middle" class="t hdr" fill="#0f172a">Pre-Registered Ticket + Frozen Repo AST/CST</text>
+  <text x="460" y="76" text-anchor="middle" class="t sub">Stratum Check + Hole Synthesis + DeltaStore SHA-256 Lookup</text>
+
+  <line x1="460" y1="86" x2="460" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="112" x2="805" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="112" x2="115" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="345" y1="112" x2="345" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="575" y1="112" x2="575" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="805" y1="112" x2="805" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+
+  <!-- Path 1 -->
+  <rect x="18" y="138" width="194" height="148" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.7"/>
+  <text x="115" y="158" text-anchor="middle" class="t hdr" fill="#14532d">Path 1: Zero Model Calls</text>
+  <text x="115" y="174" text-anchor="middle" class="t stat" fill="#15803d">0 Holes · 16/60 (26.7%)</text>
+  <line x1="32" y1="183" x2="198" y2="183" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="115" y="200" text-anchor="middle" class="t sub">Deterministic elaboration</text>
+  <text x="115" y="215" text-anchor="middle" class="t sub">+ Z3/CST proof (0 LLM tok)</text>
+  <text x="115" y="235" text-anchor="middle" class="t stat" fill="#0f172a">16/16 Landed · 0% FA</text>
+  <text x="115" y="251" text-anchor="middle" class="t sub">71% of gross saving vs Native</text>
+  <text x="115" y="269" text-anchor="middle" class="t sub" fill="#475569">(Codemod also 0 tok; no Z3)</text>
+
+  <!-- Path 2 -->
+  <rect x="248" y="138" width="194" height="148" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="345" y="158" text-anchor="middle" class="t hdr" fill="#1e3a8a">Path 2: Single-Binding Hole</text>
+  <text x="345" y="174" text-anchor="middle" class="t stat" fill="#1d4ed8">1+ Holes · 8/60 (13.3%)</text>
+  <line x1="262" y1="183" x2="428" y2="183" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="345" y="200" text-anchor="middle" class="t sub">Compact JSON hole query</text>
+  <text x="345" y="215" text-anchor="middle" class="t sub">(binding tokens metered!)</text>
+  <text x="345" y="235" text-anchor="middle" class="t stat" fill="#0f172a">8/8 Landed · 0% FA</text>
+  <text x="345" y="251" text-anchor="middle" class="t sub">-75.1% Claude / -15.4% all</text>
+  <text x="345" y="269" text-anchor="middle" class="t sub" fill="#475569">(Beyond Codemod scope)</text>
+
+  <!-- Path 3 -->
+  <rect x="478" y="138" width="194" height="148" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.7"/>
+  <text x="575" y="158" text-anchor="middle" class="t hdr" fill="#78350f">Path 3: Scoped Edit + Store</text>
+  <text x="575" y="174" text-anchor="middle" class="t stat" fill="#b45309">Coupled/RBAC · 28/60 (46.7%)</text>
+  <line x1="492" y1="183" x2="658" y2="183" stroke="#fde68a" stroke-width="1"/>
+  <text x="575" y="200" text-anchor="middle" class="t sub">DeltaStore SHA-256 ref reuse</text>
+  <text x="575" y="215" text-anchor="middle" class="t sub">+ Specific Z3 CEGIS repair</text>
+  <text x="575" y="235" text-anchor="middle" class="t stat" fill="#0f172a">26/28 Landed · 0% FA</text>
+  <text x="575" y="251" text-anchor="middle" class="t sub">-46.5% Claude / -17.1% all</text>
+  <text x="575" y="269" text-anchor="middle" class="t sub" fill="#475569">(FW-Native: 25/28, 3 sem FA)</text>
+
+  <!-- Unsupported -->
+  <rect x="708" y="138" width="194" height="148" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.7" stroke-dasharray="6,3"/>
+  <text x="805" y="158" text-anchor="middle" class="t hdr" fill="#334155">Out-of-Stratum Fallback</text>
+  <text x="805" y="174" text-anchor="middle" class="t stat" fill="#64748b">Unsupported · 8/60 (13.3%)</text>
+  <line x1="722" y1="183" x2="888" y2="183" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="805" y="200" text-anchor="middle" class="t sub">External Redis Streams / Lua</text>
+  <text x="805" y="215" text-anchor="middle" class="t sub">cluster infra tickets</text>
+  <text x="805" y="235" text-anchor="middle" class="t stat" fill="#334155">Honest UNSUPPORTED</text>
+  <text x="805" y="251" text-anchor="middle" class="t sub">0 false verification claims</text>
+  <text x="805" y="269" text-anchor="middle" class="t sub" fill="#475569">Route to standard CI / tests</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="18" y="302" width="884" height="42" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="460" y="319" text-anchor="middle" class="t stat" fill="#0f172a">Exp #1 (52 in-scope): RDC 50/52 Landed (52/52 oracle, 0% FA, 400,268 tok) vs FW-Native 49/52 (94.2%, 3 sem FA, 675,703 tok)</text>
+  <text x="460" y="335" text-anchor="middle" class="t sub">Gross saving: -40.8% vs FW-Native (-41.9% tok/landed) · Beyond Codemod+Native hybrid (481,019 tok): -16.8% pooled (-51.3% Claude)</text>
+</svg>

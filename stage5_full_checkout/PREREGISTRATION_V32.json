@@ -1,0 +1,160 @@
+{
+  "arms": [
+    {
+      "description": "Receives raw issue + full file tree + AST/CST RepoMap -> chooses files to inspect -> outputs full multi-file repository patch (G0 build gate).",
+      "id": "Native_FullCheckout_Agent"
+    },
+    {
+      "description": "Receives identical raw issue + full file tree + AST/CST RepoMap + deterministic bounded-integer codemod tool; autonomously chooses codemod (metering discovery tokens) OR reads files and emits native multi-file patch.",
+      "id": "Codemod_Assisted_Native"
+    },
+    {
+      "description": "Receives identical raw issue + full file tree + AST/CST RepoMap + DeltaStore index; runs 1 metered autonomous discovery/route/binding call -> UNSUPPORTED stop, or deterministic Path 1/2 multi-file patch + frozen Z3/CST verification, or Path 3 scoped edit + public DeltaStore.compose_by_ref() + Z3 CEGIS (up to 2 repair turns) + full-repo V_raw check.",
+      "id": "RDC_v32_FullDiscovery"
+    }
+  ],
+  "created_utc": "2026-12-08T11:09:08Z",
+  "models": {
+    "frontier_mid": [
+      "claude-sonnet-5-5",
+      "gpt-6.2-sol"
+    ],
+    "lightweight": [
+      "claude-haiku-5-5",
+      "gpt-6-luna"
+    ]
+  },
+  "preregistration_version": "rdc_v3.2_exp4_full_checkout_discovery",
+  "repositories": {
+    "BankingPortal-API": {
+      "commit": "f9a0c4a47fc3ce97cb849fbde5cd8ee3b67b1fae",
+      "java_file_count": 80,
+      "language": "java17_spring_lombok",
+      "url": "https://github.com/abhi9720/BankingPortal-API"
+    },
+    "express-typescript": {
+      "commit": "983fa0413659cd921c5754b00f7817903eb91364",
+      "language": "typescript5_express_zod",
+      "ts_file_count": 24,
+      "url": "https://github.com/edwinhern/express-typescript"
+    }
+  },
+  "tasks": [
+    {
+      "authorized_paths": [
+        "src/main/java/com/webapp/bankingportal/entity/Account.java",
+        "src/main/java/com/webapp/bankingportal/entity/AccountTier.java",
+        "src/main/java/com/webapp/bankingportal/service/AccountTierService.java"
+      ],
+      "depends_on": null,
+      "expected_route_ground_truth": "PATH_2_ENUM_POLICY",
+      "in_scope_gradable": true,
+      "issue_text": "Add an `accountTier` field of a new enum `AccountTier` (values: `STANDARD`, `PREMIUM`, `FROZEN`; defaulting to `AccountTier.STANDARD`) to the banking portal `Account` JPA entity without removing or altering any existing fields, defaults, or annotations. Also add a Spring `@Service` class `AccountTierService` in the service package with method `public Account updateAccountTier(Account account, String rawTier)` that parses `rawTier` case-insensitively (`STANDARD`, `PREMIUM`, `FROZEN`, throwing `IllegalArgumentException` on unrecognized non-blank strings). When `rawTier` is `null` or blank, preserve the account's existing `accountTier` (defaulting to `STANDARD` only if currently `null`). Mutate and return the same `Account` instance leaving all other account fields unchanged.",
+      "language": "java",
+      "repo": "BankingPortal-API",
+      "sequence": "SeqA_Banking_Account",
+      "task_id": "FC_J1"
+    },
+    {
+      "authorized_paths": [
+        "src/main/java/com/webapp/bankingportal/entity/Account.java",
+        "src/main/java/com/webapp/bankingportal/entity/AccountTier.java",
+        "src/main/java/com/webapp/bankingportal/service/AccountTierService.java"
+      ],
+      "depends_on": "FC_J1",
+      "expected_route_ground_truth": "PATH_3_COMPOSED_EDIT",
+      "in_scope_gradable": true,
+      "issue_text": "Follow up on the `Account` tier feature (`FC_J1`): add a nullable `String freezeReason` field to the `Account` JPA entity (preserving all existing fields and annotations) and add method `public Account updateAccountTierWithReason(Account account, String rawTier, String reason)` to `AccountTierService` (keeping `updateAccountTier` intact). Reuse the exact omission behavior established for `accountTier` (null/blank `rawTier` preserves the current tier). Whenever the account transitions into `FROZEN` (i.e., old tier was NOT `FROZEN` and new tier IS `FROZEN`), require `reason` to be non-null and non-blank (otherwise throw `IllegalArgumentException`) and store `reason` in `freezeReason`. When already `FROZEN` and `rawTier` is null/blank, keep `FROZEN` without requiring a new `reason` and preserve the existing `freezeReason`. When not transitioning into `FROZEN`, preserve the existing `freezeReason` as an audit trail. Mutate and return the same `Account` instance leaving all other fields unchanged.",
+      "language": "java",
+      "repo": "BankingPortal-API",
+      "sequence": "SeqA_Banking_Account",
+      "task_id": "FC_J2"
+    },
+    {
+      "authorized_paths": [
+        "src/main/java/com/webapp/bankingportal/entity/Account.java",
+        "src/main/java/com/webapp/bankingportal/service/AccountLimitService.java"
+      ],
+      "codemod_eligible": true,
+      "depends_on": null,
+      "expected_route_ground_truth": "PATH_1_BOUNDED_INT",
+      "in_scope_gradable": true,
+      "issue_text": "Add an integer field `int dailyTransferLimitPct = 50;` to the `Account` JPA entity without altering any existing fields or annotations, and add a Spring `@Service` class `AccountLimitService` in the service package with method `public Account updateDailyTransferLimitPct(Account account, int pct)` that accepts integer percentages in `[1, 100]` (throwing `IllegalArgumentException` if `< 1` or `> 100`), updates `dailyTransferLimitPct`, and returns the same `Account` instance leaving all other fields unchanged.",
+      "language": "java",
+      "repo": "BankingPortal-API",
+      "sequence": "SeqA_Banking_Account",
+      "task_id": "FC_J3"
+    },
+    {
+      "authorized_paths": [
+        "src/main/java/com/webapp/bankingportal/entity/Transaction.java",
+        "src/main/java/com/webapp/bankingportal/entity/ReviewState.java",
+        "src/main/java/com/webapp/bankingportal/service/TransactionReviewService.java"
+      ],
+      "depends_on": null,
+      "expected_route_ground_truth": "PATH_2_ENUM_POLICY",
+      "in_scope_gradable": true,
+      "issue_text": "Compliance team request: add a `reviewState` field of a new enum `ReviewState` (values: `PENDING`, `APPROVED`, `FLAGGED`; defaulting to `ReviewState.PENDING`) to the `Transaction` JPA entity without removing or altering any existing fields or annotations. Also add a Spring `@Service` class `TransactionReviewService` in the service package with method `public Transaction updateReviewState(Transaction tx, String rawState)` that parses `rawState` case-insensitively (`PENDING`, `APPROVED`, `FLAGGED`; throwing `IllegalArgumentException` on unrecognized non-blank strings). Critical compliance rule: when `rawState` is `null` or blank, DO NOT preserve the previous review state \u2014 explicitly reset `reviewState` back to `ReviewState.PENDING` so unconfirmed re-submissions re-enter the review queue. Mutate and return the same `Transaction` instance leaving all other fields unchanged.",
+      "language": "java",
+      "repo": "BankingPortal-API",
+      "sequence": "SeqB_Banking_Transaction",
+      "task_id": "FC_J4"
+    },
+    {
+      "authorized_paths": [
+        "src/main/java/com/webapp/bankingportal/entity/Transaction.java",
+        "src/main/java/com/webapp/bankingportal/entity/ReviewState.java",
+        "src/main/java/com/webapp/bankingportal/service/TransactionReviewService.java"
+      ],
+      "depends_on": "FC_J4",
+      "expected_route_ground_truth": "PATH_3_COMPOSED_EDIT",
+      "in_scope_gradable": true,
+      "issue_text": "Follow up on transaction compliance review (`FC_J4`): add a nullable `String reviewerNote` field to the `Transaction` JPA entity (preserving all existing fields and annotations) and add method `public Transaction updateReviewWithNote(Transaction tx, String rawState, String note)` to `TransactionReviewService` (keeping `updateReviewState` intact). Preserve the exact prior omission policy for `reviewState` (null/blank `rawState` MUST reset `reviewState` to `ReviewState.PENDING`). Whenever the resulting `reviewState` is `FLAGGED`, require `note` to be non-null and non-blank (otherwise throw `IllegalArgumentException`) and store `note` in `reviewerNote`; when the resulting state is `PENDING` or `APPROVED`, preserve the existing `reviewerNote` for audit history. Mutate and return the same `Transaction` instance leaving all other fields unchanged.",
+      "language": "java",
+      "repo": "BankingPortal-API",
+      "sequence": "SeqB_Banking_Transaction",
+      "task_id": "FC_J5"
+    },
+    {
+      "authorized_paths": [],
+      "depends_on": null,
+      "expected_route_ground_truth": "UNSUPPORTED",
+      "in_scope_gradable": false,
+      "issue_text": "Configure a distributed Redis Streams consumer group for banking payment webhook events with exponential backoff retry (`1s -> 2s -> 4s -> 8s`), dead-letter stream routing after 5 failed deliveries, and Prometheus delivery-latency histograms.",
+      "language": "java",
+      "repo": "BankingPortal-API",
+      "sequence": "SeqB_Banking_Transaction",
+      "task_id": "FC_J6"
+    },
+    {
+      "authorized_paths": [
+        "src/api/user/userModel.ts",
+        "src/api/user/userPolicy.ts"
+      ],
+      "depends_on": null,
+      "expected_route_ground_truth": "PATH_2_ENUM_POLICY",
+      "in_scope_gradable": true,
+      "issue_text": "Extend the Express boilerplate `UserSchema` in `userModel.ts` with an optional `accountStatus` field restricted to `\"active\" | \"suspended\" | \"pending\"` (keeping existing `UserRepository` fixtures valid under strict TypeScript). Add a policy module `src/api/user/userPolicy.ts` exporting `export function updateUserStatus(existing: User, rawStatus?: string | null): User`. Accept `\"active\"`, `\"suspended\"`, or `\"pending\"`; throw `Error` on any other non-null/non-undefined string. When `rawStatus` is `null` or `undefined`, preserve `existing.accountStatus`. Return a new object using object spread (`{ ...existing, ... }`) so all existing and extra runtime properties on `existing` are preserved intact.",
+      "language": "typescript",
+      "repo": "express-typescript",
+      "sequence": "SeqC_Express_User",
+      "task_id": "FC_T1"
+    },
+    {
+      "authorized_paths": [
+        "src/api/user/userModel.ts",
+        "src/api/user/userPolicy.ts"
+      ],
+      "codemod_eligible": true,
+      "depends_on": null,
+      "expected_route_ground_truth": "PATH_1_BOUNDED_INT",
+      "in_scope_gradable": true,
+      "issue_text": "Extend the Express boilerplate `UserSchema` in `userModel.ts` with an optional `maxSessions` numeric field (keeping existing `UserRepository` fixtures valid under strict TypeScript). Add a policy module `src/api/user/userPolicy.ts` exporting `export function updateUserMaxSessions(existing: User, limit: number): User` that accepts limits in `[1, 10]` (throwing `Error` if `< 1` or `> 10`) and returns a spread copy of `existing` with `maxSessions: limit` while preserving all other runtime properties.",
+      "language": "typescript",
+      "repo": "express-typescript",
+      "sequence": "SeqC_Express_User",
+      "task_id": "FC_T2"
+    }
+  ],
+  "v32_frozen_manifest": "stage5_full_checkout/FROZEN_VERIFIER_V32_MANIFEST.sha256"
+}

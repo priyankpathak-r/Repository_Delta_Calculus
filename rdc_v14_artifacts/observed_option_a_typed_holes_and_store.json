@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_checks": 10,
-    "passed_checks": 10,
+    "total_checks": 13,
+    "passed_checks": 13,
     "pass_rate_pct": 100.0
   },
   "checks": [
@@ -12,7 +12,7 @@
         "path": "PATH_1_ZERO_MODEL_CALLS",
         "llm_tokens": 0,
         "z3_outcome": "accept",
-        "ms": 0.003
+        "ms": 0.004
       }
     },
     {
@@ -95,6 +95,43 @@
         "reset_on_reset": "accept",
         "pres_on_reset": "reject",
         "reset_on_pres": "reject"
+      }
+    },
+    {
+      "check": "roundtrip_3val_enum_compose_by_ref_preserve",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "good": "accept",
+        "wrong_omission_rejected": "reject"
+      }
+    },
+    {
+      "check": "roundtrip_3val_enum_compose_by_ref_literal_pending",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "good": "accept",
+        "preserve_mutant_rejected": "reject"
+      }
+    },
+    {
+      "check": "roundtrip_3val_rbac_3role_enum",
+      "pass": true,
+      "detail": {
+        "rbac_3val_3role": "accept",
+        "enum_values": {
+          "ModerationState": [
+            "OPEN",
+            "ESCALATED",
+            "DISMISSED"
+          ],
+          "Role": [
+            "USER",
+            "MODERATOR",
+            "ADMIN"
+          ]
+        }
       }
     },
     {

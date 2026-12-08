@@ -161,7 +161,7 @@ def synthesize_partial_delta(
                 reason=f'Unresolved required binding `{key}` for operator `{op}`.',
             ))
 
-    for opt_key in ('parent_on_missing', 'enum_values', 'role_values'):
+    for opt_key in ('parent_on_missing', 'enum', 'enum_values', 'role_values', 'require_reason_on_any_trigger'):
         if opt_key in approved_req and approved_req[opt_key] is not None:
             bindings[opt_key] = approved_req[opt_key]
 
@@ -239,23 +239,26 @@ def elaborate_bound_delta_to_java(pd: PartialDelta) -> str:
         )
 
     if pd.op == 'bind_escalation_reason':
+        ename = str(b.get('enum', 'VisitPriority'))
         pfield = str(b['priority_field'])
         rfield = str(b['reason_field'])
         trig = str(b['trigger_value'])
         parent_on_missing = str(b.get('parent_on_missing', 'preserve_existing'))
+        any_trigger = bool(b.get('require_reason_on_any_trigger', False))
         pget = 'get' + pfield[0].upper() + pfield[1:]
         pset = 'set' + pfield[0].upper() + pfield[1:]
         rset = 'set' + rfield[0].upper() + rfield[1:]
-        fallback_p = 'oldP' if parent_on_missing == 'preserve_existing' else f'VisitPriority.{parent_on_missing}'
+        fallback_p = 'oldP' if parent_on_missing == 'preserve_existing' else f'{ename}.{parent_on_missing}'
+        cond_str = f'nextP == {ename}.{trig}' if any_trigger else f'oldP != {ename}.{trig} && nextP == {ename}.{trig}'
         return (
             f'public class {cls} {{\n'
             f'  public {entity} {method}({entity} existing, String rawPriority, String urgencyReason) {{\n'
-            f'    VisitPriority parsed = VisitPriority.parse(rawPriority);\n'
-            f'    VisitPriority oldP = existing.{pget}();\n'
-            f'    VisitPriority nextP = parsed != null ? parsed : {fallback_p};\n'
-            f'    if (oldP != VisitPriority.{trig} && nextP == VisitPriority.{trig}) {{\n'
+            f'    {ename} parsed = {ename}.parse(rawPriority);\n'
+            f'    {ename} oldP = existing.{pget}();\n'
+            f'    {ename} nextP = parsed != null ? parsed : {fallback_p};\n'
+            f'    if ({cond_str}) {{\n'
             f'      if (urgencyReason == null || urgencyReason.isBlank()) {{\n'
-            f'        throw new IllegalArgumentException("Urgency reason required");\n'
+            f'        throw new IllegalArgumentException("Reason required");\n'
             f'      }}\n'
             f'      existing.{rset}(urgencyReason);\n'
             f'    }}\n'
@@ -358,6 +361,13 @@ def contract_from_record(rec: dict) -> DeltaContract:
     name = rec['delta_id']
     preserve_row = bool(b.get('preserve_row', True))
 
+    def _fold_or(clauses: list[dict]) -> dict:
+        assert clauses, 'Cannot fold empty OR clause list'
+        acc = clauses[0]
+        for c in clauses[1:]:
+            acc = s_or(acc, c)
+        return acc
+
     def _resolve_omission_fallback(ename: str, vals: list[str], old_sym: dict) -> dict:
         on_missing = str(b.get('on_missing', ''))
         if on_missing == 'preserve_existing':
@@ -375,7 +385,7 @@ def contract_from_record(rec: dict) -> DeltaContract:
         omitted = s_or(s_is_null(in_f), s_bin('EQ', in_f, s_const('enum', f'{ename}.BLANK')))
         fallback = _resolve_omission_fallback(ename, vals, old_f)
         next_f = s_if(omitted, fallback, in_f)
-        pre = s_or(*[s_bin('EQ', old_f, s_const('enum', f'{ename}.{v}')) for v in vals])
+        pre = _fold_or([s_bin('EQ', old_f, s_const('enum', f'{ename}.{v}')) for v in vals])
         return DeltaContract(
             name=name,
             reads={fname},
@@ -402,8 +412,8 @@ def contract_from_record(rec: dict) -> DeltaContract:
         omitted = s_or(s_is_null(in_f), s_bin('EQ', in_f, s_const('enum', f'{ename}.BLANK')))
         fallback = _resolve_omission_fallback(ename, vals, old_f)
         next_f = s_if(omitted, fallback, in_f)
-        pre_f = s_or(*[s_bin('EQ', old_f, s_const('enum', f'{ename}.{v}')) for v in vals])
-        pre_r = s_or(*[s_bin('EQ', actor, s_const('enum', f'Role.{rv}')) for rv in role_vals])
+        pre_f = _fold_or([s_bin('EQ', old_f, s_const('enum', f'{ename}.{v}')) for v in vals])
+        pre_r = _fold_or([s_bin('EQ', actor, s_const('enum', f'Role.{rv}')) for rv in role_vals])
         unauth = s_and(
             s_bin('EQ', in_f, s_const('enum', f'{ename}.{priv}')),
             s_not(s_bin('EQ', actor, s_const('enum', f'Role.{req_role}'))),
@@ -422,24 +432,30 @@ def contract_from_record(rec: dict) -> DeltaContract:
         )
 
     if op == 'bind_escalation_reason':
+        ename = str(b.get('enum', 'VisitPriority'))
+        evals = list(b.get('enum_values', ['NORMAL', 'URGENT']))
         pfield = str(b['priority_field'])
         rfield = str(b['reason_field'])
         trig = str(b['trigger_value'])
-        old_p = s_sym(f'existing.{pfield}', 'VisitPriority')
-        next_p = s_sym(f'next.{pfield}', 'VisitPriority')
+        any_trigger = bool(b.get('require_reason_on_any_trigger', False))
+        old_p = s_sym(f'existing.{pfield}', ename)
+        next_p = s_sym(f'next.{pfield}', ename)
         old_r = s_sym(f'existing.{rfield}', 'ReasonText')
         in_r = s_sym(rfield, 'ReasonText')
-        became = s_and(
-            s_not(s_bin('EQ', old_p, s_const('enum', f'VisitPriority.{trig}'))),
-            s_bin('EQ', next_p, s_const('enum', f'VisitPriority.{trig}')),
-        )
+        if any_trigger:
+            became = s_bin('EQ', next_p, s_const('enum', f'{ename}.{trig}'))
+        else:
+            became = s_and(
+                s_not(s_bin('EQ', old_p, s_const('enum', f'{ename}.{trig}'))),
+                s_bin('EQ', next_p, s_const('enum', f'{ename}.{trig}')),
+            )
         blank_r = s_or(s_is_null(in_r), s_bin('EQ', in_r, s_const('enum', 'ReasonText.BLANK')))
         return DeltaContract(
             name=name,
             reads={pfield, rfield},
             writes={rfield},
             authorized_paths=auth,
-            enum_defs={'VisitPriority': ['NORMAL', 'URGENT'], 'ReasonText': ['NON_BLANK']},
+            enum_defs={ename: evals, 'ReasonText': ['NON_BLANK']},
             input_vars={rfield: 'ReasonText', f'existing.{rfield}': 'ReasonText'},
             preconditions=[
                 s_not(s_bin('EQ', in_r, s_const('enum', 'ReasonText.INVALID'))),
@@ -843,6 +859,115 @@ def run_self_test() -> None:
             'roundtrip_t2_composed_against_both_t1_policies',
             t2_reset_on_reset == 'accept' and t2_pres_on_reset == 'reject' and t2_reset_on_pres == 'reject',
             {'reset_on_reset': t2_reset_on_reset, 'pres_on_reset': t2_pres_on_reset, 'reset_on_pres': t2_reset_on_pres},
+        )
+
+        # 6e. Multi-value (3-value) Enum Round-Trip + `compose_by_ref()` (v3.2 fix for BankingPortal/alovoa 3-value enums!)
+        (td / 'Account.java').write_text('public class Account { private AccountTier accountTier; private String freezeReason; }\n')
+        (td / 'Transaction.java').write_text('public class Transaction { private ReviewState reviewState; private String reviewerNote; }\n')
+        store.register_accepted(
+            delta_id='S1_T1_3val_preserve',
+            op='bind_enum_update',
+            bindings={'entity': 'Account', 'enum': 'AccountTier', 'field': 'accountTier',
+                      'enum_values': ['STANDARD', 'PREMIUM', 'FROZEN'], 'on_missing': 'preserve_existing', 'preserve_row': True},
+            authorized_paths=['Account.java'], repo_root=td, dep_rel_paths=['Account.java'], repo_rev_sha='HEAD',
+        )
+        store.register_accepted(
+            delta_id='S1_T2_3val_freeze',
+            op='bind_escalation_reason',
+            bindings={'entity': 'Account', 'enum': 'AccountTier', 'enum_values': ['STANDARD', 'PREMIUM', 'FROZEN'],
+                      'priority_field': 'accountTier', 'trigger_value': 'FROZEN', 'reason_field': 'freezeReason', 'preserve_row': True},
+            authorized_paths=['Account.java'], repo_root=td, dep_rel_paths=['Account.java'], repo_rev_sha='HEAD',
+        )
+        store.register_accepted(
+            delta_id='S2_T1_3val_literal_pending',
+            op='bind_enum_update',
+            bindings={'entity': 'Transaction', 'enum': 'ReviewState', 'field': 'reviewState',
+                      'enum_values': ['PENDING', 'APPROVED', 'FLAGGED'], 'on_missing': 'PENDING', 'preserve_row': True},
+            authorized_paths=['Transaction.java'], repo_root=td, dep_rel_paths=['Transaction.java'], repo_rev_sha='HEAD',
+        )
+        store.register_accepted(
+            delta_id='S2_T2_3val_flag_note',
+            op='bind_escalation_reason',
+            bindings={'entity': 'Transaction', 'enum': 'ReviewState', 'enum_values': ['PENDING', 'APPROVED', 'FLAGGED'],
+                      'priority_field': 'reviewState', 'trigger_value': 'FLAGGED', 'reason_field': 'reviewerNote',
+                      'require_reason_on_any_trigger': True, 'preserve_row': True},
+            authorized_paths=['Transaction.java'], repo_root=td, dep_rel_paths=['Transaction.java'], repo_rev_sha='HEAD',
+        )
+        store.register_accepted(
+            delta_id='S3_T1_3val_rbac',
+            op='bind_rbac_enum_update',
+            bindings={'entity': 'UserReport', 'enum': 'ModerationState', 'field': 'moderationState',
+                      'enum_values': ['OPEN', 'ESCALATED', 'DISMISSED'], 'role_values': ['USER', 'MODERATOR', 'ADMIN'],
+                      'privileged_value': 'DISMISSED', 'required_role': 'ADMIN', 'on_missing': 'preserve_existing', 'preserve_row': True},
+            authorized_paths=['Account.java'], repo_root=td, dep_rel_paths=['Account.java'], repo_rev_sha='HEAD',
+        )
+        reloaded3 = DeltaStore(td / 'delta_store.json')
+        comp3_s1 = reloaded3.compose_by_ref('S1_T1_3val_preserve', 'S1_T2_3val_freeze', repo_root=td, mode='layer_transition')
+        comp3_s2 = reloaded3.compose_by_ref('S2_T1_3val_literal_pending', 'S2_T2_3val_flag_note', repo_root=td, mode='layer_transition')
+        dc3_rbac = contract_from_record(reloaded3.records['S3_T1_3val_rbac'])
+
+        code_s1_t2 = dispatch_partial_delta(synthesize_partial_delta(
+            'S1_T2_3val_freeze', 'bind_escalation_reason', 'AccountPolicyService',
+            {'method': 'updateAccountTier', 'entity': 'Account', 'enum': 'AccountTier', 'priority_field': 'accountTier',
+             'trigger_value': 'FROZEN', 'reason_field': 'freezeReason', 'parent_on_missing': 'preserve_existing'},
+        ))['materialized_code']
+        f_s1 = td / 'RT_s1_t2.java'; f_s1.write_text(code_s1_t2)
+        ir_s1 = SymbolicJavaEvaluator(parse_java_files([f_s1])['files'][0]['types'][0]).extract_method_ir(
+            'updateAccountTier',
+            param_roles={0: ('existing', 'Account'), 1: ('input_accountTier', 'AccountTier'), 2: ('freezeReason', 'ReasonText')},
+        )
+        s1_ok = Z3FFIRVerifier(enum_defs=comp3_s1['enum_defs']).verify_contract(ir_s1, comp3_s1['z3_spec'])['outcome']
+        code_s1_t2_bad = code_s1_t2.replace(': oldP;', ': AccountTier.STANDARD;')
+        f_s1b = td / 'RT_s1_t2_bad.java'; f_s1b.write_text(code_s1_t2_bad)
+        ir_s1b = SymbolicJavaEvaluator(parse_java_files([f_s1b])['files'][0]['types'][0]).extract_method_ir(
+            'updateAccountTier',
+            param_roles={0: ('existing', 'Account'), 1: ('input_accountTier', 'AccountTier'), 2: ('freezeReason', 'ReasonText')},
+        )
+        s1_bad = Z3FFIRVerifier(enum_defs=comp3_s1['enum_defs']).verify_contract(ir_s1b, comp3_s1['z3_spec'])['outcome']
+        rec_check(
+            'roundtrip_3val_enum_compose_by_ref_preserve',
+            comp3_s1['ok'] and s1_ok == 'accept' and s1_bad == 'reject',
+            {'ok': comp3_s1['ok'], 'good': s1_ok, 'wrong_omission_rejected': s1_bad},
+        )
+
+        code_s2_t2 = dispatch_partial_delta(synthesize_partial_delta(
+            'S2_T2_3val_flag_note', 'bind_escalation_reason', 'TransactionReviewService',
+            {'method': 'updateReviewState', 'entity': 'Transaction', 'enum': 'ReviewState', 'priority_field': 'reviewState',
+             'trigger_value': 'FLAGGED', 'reason_field': 'reviewerNote', 'parent_on_missing': 'PENDING', 'require_reason_on_any_trigger': True},
+        ))['materialized_code']
+        f_s2 = td / 'RT_s2_t2.java'; f_s2.write_text(code_s2_t2)
+        ir_s2 = SymbolicJavaEvaluator(parse_java_files([f_s2])['files'][0]['types'][0]).extract_method_ir(
+            'updateReviewState',
+            param_roles={0: ('existing', 'Transaction'), 1: ('input_reviewState', 'ReviewState'), 2: ('reviewerNote', 'ReasonText')},
+        )
+        s2_ok = Z3FFIRVerifier(enum_defs=comp3_s2['enum_defs']).verify_contract(ir_s2, comp3_s2['z3_spec'])['outcome']
+        code_s2_t2_bad = code_s2_t2.replace('ReviewState.PENDING', 'oldP')
+        f_s2b = td / 'RT_s2_t2_bad.java'; f_s2b.write_text(code_s2_t2_bad)
+        ir_s2b = SymbolicJavaEvaluator(parse_java_files([f_s2b])['files'][0]['types'][0]).extract_method_ir(
+            'updateReviewState',
+            param_roles={0: ('existing', 'Transaction'), 1: ('input_reviewState', 'ReviewState'), 2: ('reviewerNote', 'ReasonText')},
+        )
+        s2_bad = Z3FFIRVerifier(enum_defs=comp3_s2['enum_defs']).verify_contract(ir_s2b, comp3_s2['z3_spec'])['outcome']
+        rec_check(
+            'roundtrip_3val_enum_compose_by_ref_literal_pending',
+            comp3_s2['ok'] and s2_ok == 'accept' and s2_bad == 'reject',
+            {'ok': comp3_s2['ok'], 'good': s2_ok, 'preserve_mutant_rejected': s2_bad},
+        )
+
+        code_s3 = dispatch_partial_delta(synthesize_partial_delta(
+            'S3_T1_3val_rbac', 'bind_rbac_enum_update', 'ModerationService',
+            {'method': 'updateModeration', 'entity': 'UserReport', 'enum': 'ModerationState', 'field': 'moderationState',
+             'privileged_value': 'DISMISSED', 'required_role': 'ADMIN', 'on_missing': 'preserve_existing'},
+        ))['materialized_code']
+        s3_ok = _verify_java_against_dc(
+            code_s3, 'RT_s3_3val.java', 'updateModeration',
+            {0: ('existing', 'UserReport'), 1: ('actorRole', 'Role'), 2: ('input_moderationState', 'ModerationState')},
+            dc3_rbac, 'moderationState',
+        )
+        rec_check(
+            'roundtrip_3val_rbac_3role_enum',
+            s3_ok == 'accept',
+            {'rbac_3val_3role': s3_ok, 'enum_values': dc3_rbac.enum_defs},
         )
 
         # 7. DeltaStore Staleness Guard: Mutate 1 byte in VisitPriority.java -> compose_by_ref MUST refuse reuse!
