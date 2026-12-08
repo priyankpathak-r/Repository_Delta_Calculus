@@ -7,7 +7,8 @@
 - **Author:** Priyank Pathak (Independent Researcher)
 - **ORCID:** [0009-0000-5488-7514](https://orcid.org/0009-0000-5488-7514)
 - **Zenodo Concept DOI (Always latest version):** [10.5281/zenodo.24895312](https://doi.org/10.5281/zenodo.24895312)
-- **Version 2.1 DOI (7 Dec 2026, preserved):** [10.5281/zenodo.24948151](https://doi.org/10.5281/zenodo.24948151)
+- **Version 3.0.0 DOI (8 Dec 2026):** [10.5281/zenodo.24962902](https://doi.org/10.5281/zenodo.24962902)
+- **Version 2.1.0 DOI (7 Dec 2026, preserved):** [10.5281/zenodo.24948151](https://doi.org/10.5281/zenodo.24948151)
 - **Version 2.0.0 DOI (6 Dec 2026, preserved):** [10.5281/zenodo.24895314](https://doi.org/10.5281/zenodo.24895314)
 - **Latest Main Paper (v3.0):** [Repository_Delta_Calculus_White_Paper_v3_0.pdf](./Repository_Delta_Calculus_White_Paper_v3_0.pdf) (33 pp., 0 Overfull, 0 Missing)
 - **Latest Plain-English 1-to-1 Mirror (v3.0):** [Repository_Delta_Calculus_White_Paper_v3_0_ELI5.pdf](./Repository_Delta_Calculus_White_Paper_v3_0_ELI5.pdf) (21 pp., 0 Overfull, 0 Missing)
@@ -43,7 +44,7 @@ See [`rdc_mcp/README.md`](./rdc_mcp/README.md) for copy-paste stdio MCP config s
   year        = {2026},
   month       = dec,
   publisher   = {Zenodo},
-  doi         = {10.5281/zenodo.24895312},
+  doi         = {10.5281/zenodo.24962902},
   url         = {https://doi.org/10.5281/zenodo.24895312}
 }
 ```
