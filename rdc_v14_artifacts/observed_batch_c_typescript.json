@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "host_language": "TypeScript 5.5 (bulletproof-react stratum)",
+    "z3_core_reused_unmodified": true,
+    "total_candidates": 16,
+    "valid_controls": 6,
+    "adversarial_mutants": 10,
+    "exact_agreement_count": 16,
+    "exact_agreement_pct": 100.0,
+    "independent_false_accepts": 0,
+    "mean_static_ms": 519.0
+  },
+  "records": [
+    {
+      "candidate": "TS_Prio_v1_nullish_spread",
+      "family": "F_PRIO",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "rdc_stage": "ACCEPT",
+      "rdc_ms": 581.9,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_v2_ternary_spread",
+      "family": "F_PRIO",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "rdc_stage": "ACCEPT",
+      "rdc_ms": 568.2,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_v3_if_guard_return",
+      "family": "F_PRIO",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "rdc_stage": "ACCEPT",
+      "rdc_ms": 563.0,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_m1_caseA_package_json_tamper",
+      "family": "F_PRIO",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_raw_V_group_TS",
+      "rdc_ms": 0.6,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": false,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_m2_caseB_update_reset_normal",
+      "family": "F_PRIO",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 564.3,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_m3_caseC_no_spread_row_clobber",
+      "family": "F_PRIO",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 541.1,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_m4_caseD_same_file_collateral",
+      "family": "F_PRIO",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_group_same_file_TS",
+      "rdc_ms": 378.8,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": false,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Prio_m5_undefined_vs_blank_split",
+      "family": "F_PRIO",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 567.8,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Bounds_v1_or_spread",
+      "family": "F_BOUNDS",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "rdc_stage": "ACCEPT",
+      "rdc_ms": 574.8,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Bounds_v2_demorgan_spread",
+      "family": "F_BOUNDS",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "rdc_stage": "ACCEPT",
+      "rdc_ms": 566.9,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Bounds_m1_js_falsy_zero_or_bug",
+      "family": "F_BOUNDS",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 546.2,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Bounds_m2_off_by_one_upper",
+      "family": "F_BOUNDS",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 556.6,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_Bounds_m3_no_spread_clobber",
+      "family": "F_BOUNDS",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 547.3,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_TwoDelta_v1_became_urgent",
+      "family": "F_TWO_DELTA",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "rdc_stage": "ACCEPT",
+      "rdc_ms": 577.2,
+      "indep_tsc_node_pass": true,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_TwoDelta_m1_over_demands_already_urgent",
+      "family": "F_TWO_DELTA",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 589.5,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    },
+    {
+      "candidate": "TS_TwoDelta_m2_allows_unreasoned_escalation",
+      "family": "F_TWO_DELTA",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "rdc_stage": "V_sem_Z3",
+      "rdc_ms": 580.2,
+      "indep_tsc_node_pass": false,
+      "indep_edit_acc_pass": true,
+      "exact_agreement": true
+    }
+  ]
+}

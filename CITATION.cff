@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use or reference Repository Delta Calculus (RDC), please cite this work."
 title: "Repository Delta Calculus: Checking Semantic Change Realization and Repository Edit Accountability"
 type: report
-version: "2.1.0"
-date-released: "2026-12-07"
-doi: "10.5281/zenodo.24948151"
+version: "3.0.0"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24895312"
 url: "https://doi.org/10.5281/zenodo.24895312"
 repository-code: "https://github.com/priyankpathak-r/Repository_Delta_Calculus"
 authors:
   - family-names: "Pathak"
     given-names: "Priyank"
     affiliation: "Independent Researcher"
-    orcid: "https://orcid.org/0009-0000-5488-7514"
+    orcid: "0009-0000-5488-7514"
 keywords:
   - software engineering
   - large language models
@@ -20,4 +20,5 @@ keywords:
   - Lean 4
   - coding agents
   - translation validation
+  - model context protocol
 license: "MIT"

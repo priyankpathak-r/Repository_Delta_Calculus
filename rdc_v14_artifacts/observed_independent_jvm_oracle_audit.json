@@ -19,7 +19,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 295.7
+      "oracle_ms": 397.1
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -33,7 +33,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 294.3
+      "oracle_ms": 400.2
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -47,7 +47,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 286.1
+      "oracle_ms": 395.3
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -61,7 +61,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=URGENT got=NORMAL\n\tat OracleRunner.main(OracleRunner.java:9)",
-      "oracle_ms": 283.8
+      "oracle_ms": 368.6
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -75,7 +75,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: rho clobbered on null\n\tat OracleRunner.main(OracleRunner.java:10)",
-      "oracle_ms": 274.6
+      "oracle_ms": 384.5
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -91,7 +91,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "unauthorized_edit",
       "oracle_error": "",
-      "oracle_ms": 294.9
+      "oracle_ms": 421.4
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -105,7 +105,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"VisitPriority.ordinal()\" because \"<parameter1>\" is null\n\tat VisitPolicyService.pick(VisitPolicyService.java:2)\n\tat VisitPolicyService.update(VisitPolicyService.java:2)\n\tat OracleRunner.main(OracleRunner.java:8)",
-      "oracle_ms": 284.2
+      "oracle_ms": 373.6
     },
     {
       "task_id": "petclinic_T1_visit_priority_enum",
@@ -119,7 +119,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.IllegalArgumentException: Invalid\n\tat VisitPolicyService.update(VisitPolicyService.java:2)\n\tat OracleRunner.main(OracleRunner.java:13)",
-      "oracle_ms": 277.8
+      "oracle_ms": 387.1
     },
     {
       "task_id": "petclinic_T2_owner_discount_bounds",
@@ -133,7 +133,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 266.0
+      "oracle_ms": 357.3
     },
     {
       "task_id": "petclinic_T2_owner_discount_bounds",
@@ -147,7 +147,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 255.5
+      "oracle_ms": 349.4
     },
     {
       "task_id": "petclinic_T2_owner_discount_bounds",
@@ -161,7 +161,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: expected reject on -100\n\tat OracleRunner.main(OracleRunner.java:12)",
-      "oracle_ms": 261.8
+      "oracle_ms": 364.9
     },
     {
       "task_id": "petclinic_T2_owner_discount_bounds",
@@ -175,7 +175,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: rho clobbered\n\tat OracleRunner.main(OracleRunner.java:9)",
-      "oracle_ms": 264.9
+      "oracle_ms": 354.0
     },
     {
       "task_id": "petclinic_T3_pet_status_rbac",
@@ -189,7 +189,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 284.2
+      "oracle_ms": 375.5
     },
     {
       "task_id": "petclinic_T3_pet_status_rbac",
@@ -203,7 +203,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 294.7
+      "oracle_ms": 377.3
     },
     {
       "task_id": "petclinic_T3_pet_status_rbac",
@@ -217,7 +217,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: USER must be rejected on QUARANTINED\n\tat OracleRunner.main(OracleRunner.java:24)",
-      "oracle_ms": 283.0
+      "oracle_ms": 384.3
     },
     {
       "task_id": "petclinic_T3_pet_status_rbac",
@@ -233,7 +233,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "unauthorized_edit",
       "oracle_error": "",
-      "oracle_ms": 294.7
+      "oracle_ms": 383.6
     },
     {
       "task_id": "petclinic_T4_two_delta_history_replay",
@@ -247,7 +247,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 282.5
+      "oracle_ms": 354.5
     },
     {
       "task_id": "petclinic_T4_two_delta_history_replay",
@@ -261,7 +261,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: Delta1 priority regressed on null\n\tat OracleRunner.main(OracleRunner.java:8)",
-      "oracle_ms": 268.7
+      "oracle_ms": 352.9
     },
     {
       "task_id": "petclinic_rest_T5_vet_tier_enum",
@@ -275,7 +275,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 278.2
+      "oracle_ms": 384.5
     },
     {
       "task_id": "petclinic_rest_T5_vet_tier_enum",
@@ -289,7 +289,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 294.8
+      "oracle_ms": 381.3
     },
     {
       "task_id": "petclinic_rest_T5_vet_tier_enum",
@@ -303,7 +303,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=SENIOR got=STANDARD\n\tat OracleRunner.main(OracleRunner.java:8)",
-      "oracle_ms": 293.4
+      "oracle_ms": 370.4
     },
     {
       "task_id": "petclinic_rest_T5_vet_tier_enum",
@@ -317,7 +317,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: rho clobbered\n\tat OracleRunner.main(OracleRunner.java:9)",
-      "oracle_ms": 272.6
+      "oracle_ms": 354.8
     },
     {
       "task_id": "petclinic_rest_T6_credit_limit_bounds",
@@ -331,7 +331,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 244.7
+      "oracle_ms": 346.9
     },
     {
       "task_id": "petclinic_rest_T6_credit_limit_bounds",
@@ -345,7 +345,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 256.3
+      "oracle_ms": 332.6
     },
     {
       "task_id": "petclinic_rest_T6_credit_limit_bounds",
@@ -359,7 +359,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.IllegalArgumentException\n\tat CreditService.setLimit(CreditService.java:2)\n\tat OracleRunner.main(OracleRunner.java:7)",
-      "oracle_ms": 261.5
+      "oracle_ms": 357.2
     },
     {
       "task_id": "petclinic_rest_T6_credit_limit_bounds",
@@ -375,7 +375,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "unauthorized_edit",
       "oracle_error": "",
-      "oracle_ms": 252.5
+      "oracle_ms": 354.4
     },
     {
       "task_id": "petclinic_rest_T7_pet_urgent_rbac",
@@ -389,7 +389,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 284.4
+      "oracle_ms": 387.4
     },
     {
       "task_id": "petclinic_rest_T7_pet_urgent_rbac",
@@ -403,7 +403,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 284.3
+      "oracle_ms": 385.6
     },
     {
       "task_id": "petclinic_rest_T7_pet_urgent_rbac",
@@ -417,7 +417,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: USER must be rejected on HIGH\n\tat OracleRunner.main(OracleRunner.java:19)",
-      "oracle_ms": 278.0
+      "oracle_ms": 406.2
     },
     {
       "task_id": "petclinic_rest_T7_pet_urgent_rbac",
@@ -431,7 +431,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: rho clobbered\n\tat OracleRunner.main(OracleRunner.java:10)",
-      "oracle_ms": 286.9
+      "oracle_ms": 389.6
     },
     {
       "task_id": "realworld_T8_article_visibility_3enum",
@@ -445,7 +445,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 315.5
+      "oracle_ms": 385.7
     },
     {
       "task_id": "realworld_T8_article_visibility_3enum",
@@ -459,7 +459,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 299.0
+      "oracle_ms": 400.9
     },
     {
       "task_id": "realworld_T8_article_visibility_3enum",
@@ -473,7 +473,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=PUBLIC got=DRAFT\n\tat OracleRunner.main(OracleRunner.java:8)",
-      "oracle_ms": 295.4
+      "oracle_ms": 405.2
     },
     {
       "task_id": "realworld_T8_article_visibility_3enum",
@@ -487,7 +487,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: rho clobbered\n\tat OracleRunner.main(OracleRunner.java:9)",
-      "oracle_ms": 265.0
+      "oracle_ms": 369.9
     },
     {
       "task_id": "realworld_T8_article_visibility_3enum",
@@ -501,7 +501,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"Visibility.ordinal()\" because \"<local3>\" is null\n\tat ArticleVisibilityService.updateVisibility(ArticleVisibilityService.java:2)\n\tat OracleRunner.main(OracleRunner.java:7)",
-      "oracle_ms": 275.5
+      "oracle_ms": 363.7
     },
     {
       "task_id": "realworld_T9_comment_rating_bounds",
@@ -515,7 +515,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 254.1
+      "oracle_ms": 365.6
     },
     {
       "task_id": "realworld_T9_comment_rating_bounds",
@@ -529,7 +529,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 253.9
+      "oracle_ms": 341.2
     },
     {
       "task_id": "realworld_T9_comment_rating_bounds",
@@ -543,7 +543,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: expected reject on 0\n\tat OracleRunner.main(OracleRunner.java:12)",
-      "oracle_ms": 260.1
+      "oracle_ms": 340.6
     },
     {
       "task_id": "realworld_T9_comment_rating_bounds",
@@ -559,7 +559,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "unauthorized_edit",
       "oracle_error": "",
-      "oracle_ms": 252.8
+      "oracle_ms": 355.5
     },
     {
       "task_id": "realworld_T10_user_role_escalation_rbac",
@@ -573,7 +573,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 276.7
+      "oracle_ms": 370.5
     },
     {
       "task_id": "realworld_T10_user_role_escalation_rbac",
@@ -587,7 +587,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "pass",
       "oracle_error": "",
-      "oracle_ms": 284.1
+      "oracle_ms": 375.8
     },
     {
       "task_id": "realworld_T10_user_role_escalation_rbac",
@@ -601,7 +601,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: USER must be rejected on MODERATOR\n\tat OracleRunner.main(OracleRunner.java:19)",
-      "oracle_ms": 278.3
+      "oracle_ms": 366.3
     },
     {
       "task_id": "realworld_T10_user_role_escalation_rbac",
@@ -615,7 +615,7 @@
       "rdc_agrees_with_oracle": true,
       "oracle_stage": "runtime_failure",
       "oracle_error": "Exception in thread \"main\" java.lang.AssertionError: rho clobbered\n\tat OracleRunner.main(OracleRunner.java:10)",
-      "oracle_ms": 278.9
+      "oracle_ms": 380.3
     }
   ]
 }

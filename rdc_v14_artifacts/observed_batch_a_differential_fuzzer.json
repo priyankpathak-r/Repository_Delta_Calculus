@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "seed": 20261208,
+    "total_programs": 500,
+    "exact_agreement_count": 500,
+    "exact_agreement_pct": 100.0,
+    "independent_false_accepts": 0,
+    "independent_false_accept_rate_pct": 0.0,
+    "conservative_false_rejects": 0,
+    "conservative_false_reject_rate_pct": 0.0,
+    "rdc_total_ms": 3834.5,
+    "rdc_mean_ms_per_program": 7.67,
+    "jvm_total_ms": 5316.5,
+    "by_family": {
+      "F1": {
+        "total": 150,
+        "jvm_pass": 74,
+        "jvm_fail": 76,
+        "agreed": 150,
+        "false_accepts": 0,
+        "false_rejects": 0
+      },
+      "F2": {
+        "total": 125,
+        "jvm_pass": 61,
+        "jvm_fail": 64,
+        "agreed": 125,
+        "false_accepts": 0,
+        "false_rejects": 0
+      },
+      "F3": {
+        "total": 125,
+        "jvm_pass": 59,
+        "jvm_fail": 66,
+        "agreed": 125,
+        "false_accepts": 0,
+        "false_rejects": 0
+      },
+      "F4": {
+        "total": 100,
+        "jvm_pass": 45,
+        "jvm_fail": 55,
+        "agreed": 100,
+        "false_accepts": 0,
+        "false_rejects": 0
+      }
+    }
+  },
+  "false_accepts": [],
+  "false_rejects": []
+}

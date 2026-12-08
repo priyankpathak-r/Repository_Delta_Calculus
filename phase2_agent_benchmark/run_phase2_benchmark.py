@@ -66,10 +66,11 @@ def extract_java_code(text: str) -> str:
     return '\n'.join(lines).strip()
 
 
-def call_claude(prompt: str) -> dict:
-    """Invoke live Claude Sonnet CLI with minimal overhead and exact provider token reporting."""
+def call_claude(prompt: str, system_prompt: str | None = None) -> dict:
+    """Invoke live Claude Sonnet CLI with minimal overhead and granular provider token breakdown."""
     env = os.environ.copy()
     env.pop('ANTHROPIC_API_KEY', None)
+    sys_p = SYSTEM_PROMPT if system_prompt is None else system_prompt
     t0 = time.perf_counter()
     res = subprocess.run(
         [
@@ -80,7 +81,7 @@ def call_claude(prompt: str) -> dict:
             '--tools', '',
             '--strict-mcp-config',
             '--no-session-persistence',
-            '--system-prompt', SYSTEM_PROMPT,
+            '--system-prompt', sys_p,
         ],
         env=env,
         capture_output=True,
@@ -94,13 +95,18 @@ def call_claude(prompt: str) -> dict:
     if data.get('is_error'):
         raise RuntimeError(f'claude api error: {data.get("result")}')
     u = data.get('usage', {})
-    # Total prompt tokens billed/processed by provider (uncached + cache_create + cache_read)
-    prompt_tokens = int(u.get('input_tokens', 0)) + int(u.get('cache_creation_input_tokens', 0)) + int(u.get('cache_read_input_tokens', 0))
+    uncached_in = int(u.get('input_tokens', 0))
+    cache_create = int(u.get('cache_creation_input_tokens', 0))
+    cache_read = int(u.get('cache_read_input_tokens', 0))
+    prompt_tokens = uncached_in + cache_create + cache_read
     output_tokens = int(u.get('output_tokens', 0))
     model_names = list(data.get('modelUsage', {}).keys())
     return {
         'model_id': model_names[0] if model_names else 'claude-sonnet',
         'text': data.get('result', ''),
+        'uncached_input_tokens': uncached_in,
+        'cache_creation_tokens': cache_create,
+        'cache_read_tokens': cache_read,
         'prompt_tokens': prompt_tokens,
         'output_tokens': output_tokens,
         'total_tokens': prompt_tokens + output_tokens,
@@ -110,16 +116,29 @@ def call_claude(prompt: str) -> dict:
     }
 
 
-def call_codex(prompt: str) -> dict:
-    """Invoke live Codex CLI with JSON output and exact provider token reporting."""
-    full_prompt = f'{SYSTEM_PROMPT}\n\n{prompt}'
+def call_codex(prompt: str, system_prompt: str | None = None, model: str = 'gpt-6.2-sol') -> dict:
+    """Invoke live Codex CLI (default: `gpt-6.2-sol`, Sonnet-tier peer) with granular provider token breakdown."""
+    sys_p = SYSTEM_PROMPT if system_prompt is None else system_prompt
+    full_prompt = f'{sys_p}\n\n{prompt}' if sys_p else prompt
     t0 = time.perf_counter()
-    res = subprocess.run(
-        ['codex', 'exec', '--skip-git-repo-check', '--json', full_prompt],
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
+    res = None
+    for attempt in range(2):
+        try:
+            res = subprocess.run(
+                [
+                    'codex', 'exec', '--skip-git-repo-check', '--json',
+                    '-m', model, '-c', 'model_reasoning_effort="medium"',
+                    full_prompt,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+            break
+        except subprocess.TimeoutExpired:
+            if attempt == 1:
+                raise
+    assert res is not None
     wall_ms = round((time.perf_counter() - t0) * 1000, 1)
     if res.returncode != 0:
         raise RuntimeError(f'codex failed ({res.returncode}): {res.stderr[:300]}')
@@ -137,10 +156,15 @@ def call_codex(prompt: str) -> dict:
         elif ev.get('type') == 'turn.completed':
             usage = ev.get('usage', {})
     prompt_tokens = int(usage.get('input_tokens', 0))
+    cache_read = int(usage.get('cached_input_tokens', 0))
+    uncached_in = max(0, prompt_tokens - cache_read)
     output_tokens = int(usage.get('output_tokens', 0))
     return {
-        'model_id': 'codex',
+        'model_id': model,
         'text': '\n'.join(text_parts),
+        'uncached_input_tokens': uncached_in,
+        'cache_creation_tokens': 0,
+        'cache_read_tokens': cache_read,
         'prompt_tokens': prompt_tokens,
         'output_tokens': output_tokens,
         'total_tokens': prompt_tokens + output_tokens,
@@ -414,13 +438,34 @@ def verify_candidate_code(task: dict, code: str) -> dict:
 
 
 def format_z3_blame(task: dict, ver: dict) -> str:
-    """Option 2A: Compact ~5-line Z3/AST symbolic counterexample blame for CEGIS repair."""
+    """Option 2A (Fixed in v3.0): Forward exact Z3 counterexample witness, AST blame span,
+    or distinct unsupported-idiom / shadow-type repair guidance instead of generic 'contract_mismatch'."""
+    stage = ver.get('rejecting_stage')
     details = ver.get('details', {})
-    blame = {
-        'stage': ver.get('rejecting_stage'),
+    blame: dict = {
+        'stage': stage,
         'target': f"{task['class_name']}.{task['method']}",
-        'violations': details.get('violations', [details.get('reason', 'contract_mismatch')]),
     }
+    if stage == 'V_roles_shadow_type':
+        blame['violations'] = details.get('violations', [])
+        blame['repair_hint'] = 'Remove nested class/enum/interface shadow declarations; reference existing repo types directly.'
+    elif stage == 'V_sem_unsupported':
+        blame['reason'] = details.get('reason', 'unsupported_idiom')
+        blame['repair_hint'] = 'Use supported idioms: Enum.parse(raw), null/ternary/if-guards, mutating existing entity in place.'
+    elif 'z3_counterexample' in details:
+        blame['violated_clause'] = details.get('violated_clause')
+        blame['ast_blame_span'] = details.get('ast_blame_span')
+        blame['z3_counterexample'] = details['z3_counterexample']
+        blame['repair_hint'] = (
+            'Fix the failing branch/guard shown in z3_counterexample so observed_reject/observed_value '
+            'matches expected_reject/expected_value while mutating existing entity in place (no new Entity()).'
+        )
+    elif 'violated_clause' in details:
+        blame['violated_clause'] = details['violated_clause']
+        blame['ast_blame_span'] = details.get('ast_blame_span')
+        blame['reason'] = details.get('reason')
+    else:
+        blame['violations'] = details.get('violations', [details.get('reason', 'contract_mismatch')])
     return json.dumps(blame, indent=2)
 
 

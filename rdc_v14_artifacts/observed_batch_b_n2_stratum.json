@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "total_candidates": 24,
+    "valid_controls": 12,
+    "adversarial_mutants": 12,
+    "exact_agreement_count": 24,
+    "exact_agreement_pct": 100.0,
+    "independent_false_accepts": 0,
+    "conservative_false_rejects": 0,
+    "mean_z3_ms": 4.53
+  },
+  "records": [
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_v1_direct_guards",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 8.3
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_v2_helper_table",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 7.19
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_v3_optional_equals",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 5.42
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_v4_positive_allowlist",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 4.69
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_m1_allows_archived_to_draft",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(state)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 5.17
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_m2_allows_published_to_draft",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(state)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 4.69
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_m3_blocks_valid_draft_to_archived",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(state)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 13.9
+    },
+    {
+      "family": "FSM",
+      "candidate": "N2_FSM_m4_row_clobber",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "ParametricRowPreservation(rho) on state",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 1.25
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_v1_chained_add",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 1.93
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_v2_aliased_local_add",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 1.92
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_v3_copy_constructor_add",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 1.91
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_v4_helper_guard_add",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 1.75
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_m1_clear_before_add",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(tags)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 3.89
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_m2_fresh_hashset_wipes_frame",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(tags)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 3.11
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_m3_wrong_op_remove",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(tags)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 2.78
+    },
+    {
+      "family": "COL",
+      "candidate": "N2_COL_m4_missing_positive_bound",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(tags)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 3.11
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_v1_load_validate_save",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 5.75
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_v2_optional_save_return",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 5.05
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_v3_helper_policy_save",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 4.16
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_v4_early_save_on_omitted",
+      "expected_valid": true,
+      "rdc_outcome": "accept",
+      "violated_clause": null,
+      "jvm_oracle_pass": true,
+      "exact_agreement": true,
+      "rdc_ms": 8.85
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_m1_forgot_repo_save",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RepositoryEffectContract (load/save)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 3.8
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_m2_save_before_parse_dirty",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RepositoryEffectContract (load/save)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 3.74
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_m3_resets_omitted_to_normal",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "RelationalEquivalence(priority)",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 5.29
+    },
+    {
+      "family": "REPO",
+      "candidate": "N2_REPO_m4_saves_new_visit_row_clobber",
+      "expected_valid": false,
+      "rdc_outcome": "reject",
+      "violated_clause": "ParametricRowPreservation(rho) on priority",
+      "jvm_oracle_pass": false,
+      "exact_agreement": true,
+      "rdc_ms": 1.04
+    }
+  ]
+}

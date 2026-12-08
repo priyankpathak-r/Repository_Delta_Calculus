@@ -135,49 +135,64 @@ def elaborate_surface_delta_to_java(task: dict, delta: dict) -> str | None:
     return None
 
 
-DSL_SCHEMA_HINT = """Output ONLY a single JSON object (no Java code, no prose) in ```json ... ``` matching ONE of these compact RDC Delta_surface operators:
-1. Enum update: {"op": "bind_enum_update", "enum": "<EnumName>", "field": "<fieldName>", "on_missing": "preserve_existing", "preserve_row": true}
-2. Numeric bounds: {"op": "bind_numeric_bounds", "field": "<fieldName>", "min": <int>, "max": <int>, "preserve_row": true}
-3. RBAC enum update: {"op": "bind_rbac_enum_update", "enum": "<EnumName>", "field": "<fieldName>", "privileged_value": "<VAL>", "required_role": "ADMIN", "on_missing": "preserve_existing", "preserve_row": true}"""
+DSL_SYSTEM_PROMPT = (
+    'Output ONLY a single JSON object inside ```json ... ``` matching the requested RDC Delta_surface schema. '
+    'No Java code, no prose.'
+)
+
+DSL_SCHEMA_BY_FAMILY = {
+    'enum_update_preserve': (
+        'Schema: {"op": "bind_enum_update", "enum": "<EnumName>", "field": "<fieldName>", '
+        '"on_missing": "preserve_existing", "preserve_row": true}'
+    ),
+    'numeric_bounds': (
+        'Schema: {"op": "bind_numeric_bounds", "field": "<fieldName>", "min": <int>, "max": <int>, "preserve_row": true}'
+    ),
+    'rbac_auth_guard': (
+        'Schema: {"op": "bind_rbac_enum_update", "enum": "<EnumName>", "field": "<fieldName>", '
+        '"privileged_value": "<VAL>", "required_role": "ADMIN", "on_missing": "preserve_existing", "preserve_row": true}'
+    ),
+}
 
 
 def run_option_5a(model_name: str, call_fn, task: dict) -> dict:
+    from independent_jvm_oracle import evaluate_candidate_jvm
+
+    schema_hint = DSL_SCHEMA_BY_FAMILY[task['family']]
     prompt = (
-        f'{DSL_SCHEMA_HINT}\n\n'
+        f'{schema_hint}\n\n'
         f'RDC Role Projection & Approved Contract:\n{task["rdc_role_projection"]}\n\n'
         f'Emit ONLY the compact Delta_surface JSON object for `{task["class_name"]}.{task["method"]}`.'
     )
-    resp = call_fn(prompt)
+    resp = call_fn(prompt, system_prompt=DSL_SYSTEM_PROMPT)
     delta = extract_json_obj(resp['text'])
     code = elaborate_surface_delta_to_java(task, delta) if delta else None
-    if code is None:
-        return {
-            'model': model_name,
-            'task_id': task['id'],
-            'arm': 'Option_5A_surface_delta',
-            'dsl_valid': False,
-            'ground_truth_valid': False,
-            'prompt_tokens': resp['prompt_tokens'],
-            'output_tokens': resp['output_tokens'],
-            'total_tokens': resp['total_tokens'],
-            'wall_ms': resp['wall_ms'],
-            'verifier_ms': 0.0,
-            'parsed_delta': delta,
-        }
-    ver = verify_candidate_code(task, code)
-    gt_valid = ver['outcome'] == 'accept'
-    return {
+    base = {
         'model': model_name,
         'task_id': task['id'],
-        'arm': 'Option_5A_surface_delta',
-        'dsl_valid': True,
-        'ground_truth_valid': gt_valid,
+        'arm': 'Option_5A_surface_delta_clean',
+        'uncached_input_tokens': resp.get('uncached_input_tokens', 0),
+        'cache_creation_tokens': resp.get('cache_creation_tokens', 0),
+        'cache_read_tokens': resp.get('cache_read_tokens', 0),
         'prompt_tokens': resp['prompt_tokens'],
         'output_tokens': resp['output_tokens'],
         'total_tokens': resp['total_tokens'],
+        'cost_usd': resp.get('cost_usd'),
         'wall_ms': resp['wall_ms'],
-        'verifier_ms': ver.get('total_ms', 0.0),
         'parsed_delta': delta,
+        'final_code': code,
+    }
+    if code is None:
+        return {**base, 'dsl_valid': False, 'rdc_accepted': False, 'ground_truth_valid': False, 'verifier_ms': 0.0}
+    ver = verify_candidate_code(task, code)
+    jvm = evaluate_candidate_jvm(task['id'], task['class_name'], task['method'], code, has_tamper=False)
+    return {
+        **base,
+        'dsl_valid': True,
+        'rdc_accepted': ver['outcome'] == 'accept',
+        'ground_truth_valid': bool(jvm['jvm_pass']),
+        'jvm_oracle': jvm,
+        'verifier_ms': ver.get('total_ms', 0.0),
     }
 
 
@@ -200,32 +215,40 @@ def main() -> None:
         n = len(rows)
         valid = sum(1 for r in rows if r['ground_truth_valid'])
         sum_tok = sum(r['total_tokens'] for r in rows)
+        sum_in = sum(r['prompt_tokens'] for r in rows)
+        sum_uncached = sum(r.get('uncached_input_tokens', 0) for r in rows)
+        sum_cache_read = sum(r.get('cache_read_tokens', 0) for r in rows)
         sum_out = sum(r['output_tokens'] for r in rows)
         return {
             'runs': n,
             'ground_truth_valid': valid,
             'valid_rate_pct': round(100.0 * valid / n, 1) if n else 0.0,
-            'sum_total_tokens': sum_tok,
+            'sum_prompt_tokens': sum_in,
+            'sum_uncached_input_tokens': sum_uncached,
+            'sum_cache_read_tokens': sum_cache_read,
             'sum_output_tokens': sum_out,
+            'sum_total_tokens': sum_tok,
             'mean_output_tokens': round(sum_out / n, 1) if n else 0.0,
             'tokens_per_valid': round(sum_tok / valid, 1) if valid else None,
             'mean_wall_ms': round(sum(r['wall_ms'] for r in rows) / n, 1) if n else 0.0,
         }
 
-    # Load Option 5C (G1_rdc_cegis native Java) baseline from Phase 2 3-arm JSON for direct pairing
-    p2 = json.loads(PHASE2_3ARM_JSON.read_text())
-    opt5c_runs = [r for r in p2['runs_3arm'] if r['arm'] == 'G1_rdc_cegis']
+    # Load fresh WP5b matched-spec G1 Native Java runs for direct apples-to-apples pairing
+    ms_path = ROOT / 'rdc_v14_artifacts' / 'observed_phase2_matched_spec_ablation.json'
+    ms = json.loads(ms_path.read_text())
+    opt5c_runs = [r for r in ms['runs'] if 'G1' in r['arm']]
 
     summary = {
-        'Option_5A_surface_delta': {
+        'Option_5A_surface_delta_clean': {
             'overall': summarize(runs),
             'by_model': {m: summarize([r for r in runs if r['model'] == m]) for m, _ in models},
         },
-        'Option_5C_native_java_lifted': {
-            'overall': p2['summary_3arm']['overall']['G1_rdc_cegis'],
-            'by_model': {m: p2['summary_3arm']['by_model'][m]['G1_rdc_cegis'] for m, _ in models},
-            'sum_output_tokens': sum(r['output_tokens'] for r in opt5c_runs),
-            'mean_output_tokens': round(sum(r['output_tokens'] for r in opt5c_runs) / len(opt5c_runs), 1),
+        'Option_5C_native_java_wp5b': {
+            'overall': ms['summary']['overall']['G1_rdc_cegis'],
+            'by_model': {m: ms['summary']['by_model'][m]['G1_rdc_cegis'] for m, _ in models},
+            'sum_prompt_tokens': sum(r.get('prompt_tokens', 0) for r in opt5c_runs),
+            'sum_output_tokens': sum(r.get('output_tokens', 0) for r in opt5c_runs),
+            'mean_output_tokens': round(sum(r.get('output_tokens', 0) for r in opt5c_runs) / len(opt5c_runs), 1),
         },
     }
 

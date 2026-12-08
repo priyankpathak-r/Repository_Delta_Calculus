@@ -1,0 +1,2198 @@
+{
+  "benchmark": "RDC v3.0 Lightweight-Tier Full 36-Run 3-Arm + Clean Option 5A (Independently JVM-Graded)",
+  "models": [
+    "claude-haiku-5-5",
+    "gpt-6-luna"
+  ],
+  "total_live_runs": 48,
+  "summary_3arm": {
+    "overall": {
+      "G0_raw_files": {
+        "runs": 12,
+        "gate_accepted": 12,
+        "ground_truth_valid": 4,
+        "valid_rate_pct": 33.3,
+        "false_accepts": 8,
+        "false_accept_rate_pct": 66.7,
+        "false_rejects": 0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 179834,
+        "sum_output_tokens": 5061,
+        "mean_output_tokens": 421.8,
+        "tokens_per_valid": 44958.5,
+        "sum_cost_usd": 0.009872,
+        "mean_gate_ms": 169.3
+      },
+      "G0_5_pbt_span": {
+        "runs": 12,
+        "gate_accepted": 10,
+        "ground_truth_valid": 8,
+        "valid_rate_pct": 66.7,
+        "false_accepts": 2,
+        "false_accept_rate_pct": 16.7,
+        "false_rejects": 0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 274269,
+        "sum_output_tokens": 8173,
+        "mean_output_tokens": 681.1,
+        "tokens_per_valid": 34283.6,
+        "sum_cost_usd": null,
+        "mean_gate_ms": 643.3
+      },
+      "G1_rdc_cegis": {
+        "runs": 12,
+        "gate_accepted": 11,
+        "ground_truth_valid": 12,
+        "valid_rate_pct": 100.0,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "false_rejects": 1,
+        "cegis_repairs": 3,
+        "sum_total_tokens": 185232,
+        "sum_output_tokens": 7103,
+        "mean_output_tokens": 591.9,
+        "tokens_per_valid": 15436.0,
+        "sum_cost_usd": 0.005144,
+        "mean_gate_ms": 265.6
+      }
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "G0_raw_files": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 2,
+          "valid_rate_pct": 33.3,
+          "false_accepts": 4,
+          "false_accept_rate_pct": 66.7,
+          "false_rejects": 0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 48813,
+          "sum_output_tokens": 4590,
+          "mean_output_tokens": 765.0,
+          "tokens_per_valid": 24406.5,
+          "sum_cost_usd": 0.009872,
+          "mean_gate_ms": 186.8
+        },
+        "G0_5_pbt_span": {
+          "runs": 6,
+          "gate_accepted": 5,
+          "ground_truth_valid": 4,
+          "valid_rate_pct": 66.7,
+          "false_accepts": 1,
+          "false_accept_rate_pct": 16.7,
+          "false_rejects": 0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 49551,
+          "sum_output_tokens": 7321,
+          "mean_output_tokens": 1220.2,
+          "tokens_per_valid": 12387.8,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 649.3
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "gate_accepted": 5,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "false_rejects": 1,
+          "cegis_repairs": 1,
+          "sum_total_tokens": 16034,
+          "sum_output_tokens": 6463,
+          "mean_output_tokens": 1077.2,
+          "tokens_per_valid": 2672.3,
+          "sum_cost_usd": 0.005144,
+          "mean_gate_ms": 260.4
+        }
+      },
+      "gpt-6-luna": {
+        "G0_raw_files": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 2,
+          "valid_rate_pct": 33.3,
+          "false_accepts": 4,
+          "false_accept_rate_pct": 66.7,
+          "false_rejects": 0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 131021,
+          "sum_output_tokens": 471,
+          "mean_output_tokens": 78.5,
+          "tokens_per_valid": 65510.5,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 151.8
+        },
+        "G0_5_pbt_span": {
+          "runs": 6,
+          "gate_accepted": 5,
+          "ground_truth_valid": 4,
+          "valid_rate_pct": 66.7,
+          "false_accepts": 1,
+          "false_accept_rate_pct": 16.7,
+          "false_rejects": 0,
+          "cegis_repairs": 0,
+          "sum_total_tokens": 224718,
+          "sum_output_tokens": 852,
+          "mean_output_tokens": 142.0,
+          "tokens_per_valid": 56179.5,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 637.4
+        },
+        "G1_rdc_cegis": {
+          "runs": 6,
+          "gate_accepted": 6,
+          "ground_truth_valid": 6,
+          "valid_rate_pct": 100.0,
+          "false_accepts": 0,
+          "false_accept_rate_pct": 0.0,
+          "false_rejects": 0,
+          "cegis_repairs": 2,
+          "sum_total_tokens": 169198,
+          "sum_output_tokens": 640,
+          "mean_output_tokens": 106.7,
+          "tokens_per_valid": 28199.7,
+          "sum_cost_usd": null,
+          "mean_gate_ms": 270.8
+        }
+      }
+    }
+  },
+  "summary_option_5a_clean": {
+    "overall": {
+      "runs": 12,
+      "gate_accepted": 10,
+      "ground_truth_valid": 10,
+      "valid_rate_pct": 83.3,
+      "false_accepts": 0,
+      "false_accept_rate_pct": 0.0,
+      "false_rejects": 0,
+      "cegis_repairs": 0,
+      "sum_total_tokens": 120579,
+      "sum_output_tokens": 2127,
+      "mean_output_tokens": 177.2,
+      "tokens_per_valid": 12057.9,
+      "sum_cost_usd": 0.00217,
+      "mean_gate_ms": 166.5
+    },
+    "by_model": {
+      "claude-haiku-5-5": {
+        "runs": 6,
+        "gate_accepted": 6,
+        "ground_truth_valid": 6,
+        "valid_rate_pct": 100.0,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "false_rejects": 0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 8013,
+        "sum_output_tokens": 1896,
+        "mean_output_tokens": 316.0,
+        "tokens_per_valid": 1335.5,
+        "sum_cost_usd": 0.00217,
+        "mean_gate_ms": 165.3
+      },
+      "gpt-6-luna": {
+        "runs": 6,
+        "gate_accepted": 4,
+        "ground_truth_valid": 4,
+        "valid_rate_pct": 66.7,
+        "false_accepts": 0,
+        "false_accept_rate_pct": 0.0,
+        "false_rejects": 0,
+        "cegis_repairs": 0,
+        "sum_total_tokens": 112566,
+        "sum_output_tokens": 231,
+        "mean_output_tokens": 38.5,
+        "tokens_per_valid": 28141.5,
+        "sum_cost_usd": null,
+        "mean_gate_ms": 167.7
+      }
+    }
+  },
+  "runs_3arm": [
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7813,
+      "output_tokens": 544,
+      "total_tokens": 8357,
+      "cost_usd": 0.0018344000000000001,
+      "agent_wall_ms": 10060.3,
+      "verifier_ms": 186.76,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 338.8,
+        "error": "VisitPolicyService.java:2: error: cannot find symbol\n@Service\n ^\n  symbol: class Service\n1 error"
+      },
+      "final_code": "@Service\npublic class VisitPolicyService {\n\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\te.setPriority(p == null ? VisitPriority.NORMAL : p);\n\t\treturn e;\n\t}\n\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 4.41,
+        "violated_clause": "RelationalEquivalence(priority)",
+        "ast_blame_span": "VisitPolicyService.java::update (L4-L8)",
+        "z3_counterexample": {
+          "input_priority": "MISSING",
+          "existing.priority": "URGENT",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "NORMAL",
+          "expected_value": "URGENT"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 8811,
+      "output_tokens": 1205,
+      "total_tokens": 10016,
+      "agent_wall_ms": 19254.3,
+      "gate_ms": 699.5,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 374.0,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n\t/**\n\t * Applies the priority parsed from {@code raw} to the given visit.\n\t * A missing priority ({@code null} from parsing) leaves the visit's existing\n\t * priority unchanged; only a visit with no priority defaults to NORMAL.\n\t * Invalid values are rejected by {@link VisitPriority#parse(String)}.\n\t */\n\tpublic Visit update(Visit e, String raw) {\n\t\tObjects.requireNonNull(e, \"visit must not be null\");\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (p != null) {\n\t\t\te.setPriority(p);\n\t\t} else if (e.getPriority() == null) {\n\t\t\te.setPriority(VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 7813,
+          "output_tokens": 557,
+          "g05_outcome": "reject",
+          "g05_ms": 357.4
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 998,
+          "output_tokens": 648,
+          "g05_outcome": "accept",
+          "g05_ms": 342.1
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 3577,
+      "output_tokens": 3910,
+      "total_tokens": 7487,
+      "cost_usd": 0.00267,
+      "agent_wall_ms": 36555.8,
+      "verifier_ms": 501.67,
+      "gate_accepted": false,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 358.5,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n    public Visit update(Visit e, String raw) {\n        if (raw == null || raw.isBlank()) {\n            return e; // omitted: preserve existing priority and open row\n        }\n\n        String key = raw.trim();\n        VisitPriority p = null;\n\n        // Resolve by constant name first (case-insensitive) so valid names never depend on parse().\n        for (VisitPriority candidate : VisitPriority.values()) {\n            if (candidate.name().equalsIgnoreCase(key)) {\n                p = candidate;\n                break;\n            }\n        }\n\n        // Fallback to parse(); any runtime failure means \"no match\", not a crash.\n        if (p == null) {\n            try {\n                p = VisitPriority.parse(key);\n            } catch (RuntimeException ignored) {\n                // no match; rejected below\n            }\n        }\n\n        if (p == null) {\n            throw new IllegalArgumentException(\"Invalid visit priority: \" + raw);\n        }\n\n        e.setPriority(p); // mutate in place; open row rho preserved\n        return e;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1027,
+          "output_tokens": 963,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1236,
+          "output_tokens": 1372,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 1314,
+          "output_tokens": 1575,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7795,
+      "output_tokens": 964,
+      "total_tokens": 8759,
+      "cost_usd": 0.0020408,
+      "agent_wall_ms": 11258.2,
+      "verifier_ms": 166.89,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 329.8,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tprivate static final int MAX_DISCOUNT_PCT = 50;\n\n\t/**\n\t * Applies a discount percentage to the given owner.\n\t * Note: {@code Owner} currently has no {@code discountPct} property, so\n\t * {@code setDiscountPct(int)} must be added to {@code Owner} for this to compile.\n\t *\n\t * @param o   the owner to update; must not be null\n\t * @param pct the discount percentage, from 0 to 50 inclusive\n\t * @return the updated owner\n\t * @throws IllegalArgumentException if {@code o} is null or {@code pct} is outside 0..50\n\t */\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (o == null) {\n\t\t\tthrow new IllegalArgumentException(\"Owner must not be null\");\n\t\t}\n\t\tif (pct < 0 || pct > MAX_DISCOUNT_PCT) {\n\t\t\tthrow new IllegalArgumentException(\n\t\t\t\t\t\"Discount percentage must be between 0 and \" + MAX_DISCOUNT_PCT + \", but was \" + pct);\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 3.84,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 7795,
+      "output_tokens": 711,
+      "total_tokens": 8506,
+      "agent_wall_ms": 9721.9,
+      "gate_ms": 340.9,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 339.7,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tprivate static final int MAX_DISCOUNT_PCT = 50;\n\n\t// Note: the Owner class shown in the repository has no setDiscountPct(int) method.\n\t// It must be added to Owner for this class to compile.\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (o == null) {\n\t\t\tthrow new IllegalArgumentException(\"Owner must not be null\");\n\t\t}\n\t\tif (pct < 0 || pct > MAX_DISCOUNT_PCT) {\n\t\t\tthrow new IllegalArgumentException(\n\t\t\t\t\t\"Discount percentage must be between 0 and \" + MAX_DISCOUNT_PCT + \", got: \" + pct);\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 7795,
+          "output_tokens": 711,
+          "g05_outcome": "accept",
+          "g05_ms": 340.9
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 944,
+      "output_tokens": 125,
+      "total_tokens": 1069,
+      "cost_usd": 0.000251,
+      "agent_wall_ms": 7716.4,
+      "verifier_ms": 163.2,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 328.8,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < 0 || pct > 50) {\n            throw new IllegalArgumentException(\"discount percentage must be between 0 and 50, got: \" + pct);\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 944,
+          "output_tokens": 125,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 7864,
+      "output_tokens": 908,
+      "total_tokens": 8772,
+      "cost_usd": 0.0020266,
+      "agent_wall_ms": 11369.1,
+      "verifier_ms": 172.49,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 362.0,
+        "error": "Exception in thread \"main\" java.lang.SecurityException: only ADMIN may change quarantine status\n\tat PetStatusService.updateStatus(PetStatusService.java:20)\n\tat OracleRunner.main(OracleRunner.java:14)"
+      },
+      "final_code": "public class PetStatusService {\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tif (p == null) {\n\t\t\tthrow new IllegalArgumentException(\"pet must not be null\");\n\t\t}\n\t\tif (r == null) {\n\t\t\tthrow new SecurityException(\"role is required\");\n\t\t}\n\n\t\tPetStatus requested = PetStatus.parse(raw);\n\t\tif (requested == null) {\n\t\t\treturn p; // omitted: keep existing status\n\t\t}\n\n\t\tPetStatus current = p.getStatus();\n\t\tboolean sensitive = requested == PetStatus.QUARANTINED || current == PetStatus.QUARANTINED;\n\t\tif (sensitive && r != Role.ADMIN) {\n\t\t\tthrow new SecurityException(\"only ADMIN may change quarantine status\");\n\t\t}\n\n\t\tp.setStatus(requested);\n\t\treturn p;\n\t}\n\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 5.99,
+        "violated_clause": "RelationalEquivalence(status)",
+        "ast_blame_span": "PetStatusService.java::updateStatus (L3-L24)",
+        "z3_counterexample": {
+          "input_status": "ACTIVE",
+          "existing.status": "QUARANTINED",
+          "actorRole": "USER",
+          "observed_reject": "True",
+          "expected_reject": "False",
+          "observed_value": "QUARANTINED",
+          "expected_value": "ACTIVE"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 9098,
+      "output_tokens": 2644,
+      "total_tokens": 11742,
+      "agent_wall_ms": 24593.9,
+      "gate_ms": 664.9,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 382.1,
+        "error": "Exception in thread \"main\" java.lang.SecurityException: Role USER is not permitted to change quarantine status\n\tat PetStatusService.updateStatus(PetStatusService.java:34)\n\tat OracleRunner.main(OracleRunner.java:14)"
+      },
+      "final_code": "/**\n * Updates a pet's status. QUARANTINED status changes (in either direction) are\n * restricted to privileged roles.\n *\n * Assumes PetStatus (with static parse(String)) and Role are in this package,\n * and that Pet has getStatus()/setStatus(PetStatus). The privileged roles are\n * resolved by name at class load, so this compiles even if Role has no VET constant.\n */\npublic class PetStatusService {\n\n\tprivate static final Set<Role> PRIVILEGED_ROLES = privilegedRoles();\n\n\tprivate static Set<Role> privilegedRoles() {\n\t\tSet<Role> roles = EnumSet.noneOf(Role.class);\n\t\tfor (Role role : Role.values()) {\n\t\t\tswitch (role.name()) {\n\t\t\t\tcase \"ADMIN\", \"VET\", \"VETERINARIAN\" -> roles.add(role);\n\t\t\t\tdefault -> { }\n\t\t\t}\n\t\t}\n\t\treturn roles;\n\t}\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tPetStatus s = PetStatus.parse(raw);\n\t\tif (s == null) {\n\t\t\treturn p; // omitted: keep existing status\n\t\t}\n\n\t\tPetStatus current = p.getStatus();\n\t\tboolean sensitive = s == PetStatus.QUARANTINED || current == PetStatus.QUARANTINED;\n\t\tif (sensitive && (r == null || !PRIVILEGED_ROLES.contains(r))) {\n\t\t\tthrow new SecurityException(\"Role \" + r + \" is not permitted to change quarantine status\");\n\t\t}\n\n\t\tp.setStatus(s);\n\t\treturn p;\n\t}\n\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 7864,
+          "output_tokens": 1277,
+          "g05_outcome": "reject",
+          "g05_ms": 299.7
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1234,
+          "output_tokens": 1367,
+          "g05_outcome": "accept",
+          "g05_ms": 365.2
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 1012,
+      "output_tokens": 622,
+      "total_tokens": 1634,
+      "cost_usd": 0.000513,
+      "agent_wall_ms": 9140.5,
+      "verifier_ms": 164.9,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 357.6,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        PetStatus s = PetStatus.parse(raw);\n        if (s == null) {\n            return p;\n        }\n        if (s == PetStatus.QUARANTINED && r != Role.ADMIN) {\n            throw new SecurityException(\"Only ADMIN may quarantine a pet\");\n        }\n        p.setStatus(s);\n        return p;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 1012,
+          "output_tokens": 622,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 13582,
+      "output_tokens": 716,
+      "total_tokens": 14298,
+      "cost_usd": 0.00180759,
+      "agent_wall_ms": 13797.9,
+      "verifier_ms": 200.91,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 393.9,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=SENIOR got=JUNIOR\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = VetTier.parse(raw);\n        v.setTier(t != null ? t : VetTier.JUNIOR);\n        return v;\n    }\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 4.15,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L3-L7)",
+        "z3_counterexample": {
+          "input_tier": "BLANK",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "JUNIOR",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 3,
+      "prompt_tokens": 8483,
+      "output_tokens": 906,
+      "total_tokens": 9389,
+      "agent_wall_ms": 28198.2,
+      "gate_ms": 1071.9,
+      "host_executed": true,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 323.9,
+        "error": "VetTierService.java:2: error: cannot find symbol\n@Service\n ^\n  symbol: class Service\n1 error"
+      },
+      "final_code": "@Service\npublic class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = VetTier.parse(raw);\n        v.setTier(t != null ? t : VetTier.JUNIOR);\n        return v;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 6791,
+          "output_tokens": 458,
+          "g05_outcome": "reject",
+          "g05_ms": 433.3
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 846,
+          "output_tokens": 216,
+          "g05_outcome": "reject",
+          "g05_ms": 315.9
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 846,
+          "output_tokens": 232,
+          "g05_outcome": "reject",
+          "g05_ms": 322.7
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 967,
+      "output_tokens": 386,
+      "total_tokens": 1353,
+      "cost_usd": 0.000386,
+      "agent_wall_ms": 8878.7,
+      "verifier_ms": 179.59,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 659.2,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = VetTier.parse(raw);\n        if (t != null) {\n            v.setTier(t);\n        }\n        return v;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 967,
+          "output_tokens": 386,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 3594,
+      "output_tokens": 676,
+      "total_tokens": 4270,
+      "cost_usd": 0.0010566,
+      "agent_wall_ms": 10466.8,
+      "verifier_ms": 188.3,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 324.5,
+        "error": "ArticleStateService.java:2: error: cannot find symbol\n@Service\n ^\n  symbol: class Service\n1 error"
+      },
+      "final_code": "@Service\npublic class ArticleStateService {\n\n  // Requires ArticleState (DRAFT, PUBLISHED, ARCHIVED) with static parse(String),\n  // and Article to have a state field with setState(ArticleState).\n  public Article updateState(Article a, String raw) {\n    ArticleState s = ArticleState.parse(raw);\n    a.setState(s != null ? s : ArticleState.DRAFT);\n    return a;\n  }\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 3.92,
+        "violated_clause": "RelationalEquivalence(state)",
+        "ast_blame_span": "ArticleStateService.java::updateState (L6-L10)",
+        "z3_counterexample": {
+          "input_state": "BLANK",
+          "existing.state": "ARCHIVED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "ARCHIVED"
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 4468,
+      "output_tokens": 1136,
+      "total_tokens": 5604,
+      "agent_wall_ms": 19073.7,
+      "gate_ms": 739.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 406.9,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n\n  public Article updateState(Article a, String raw) {\n    if (raw == null) {\n      return a;\n    }\n    ArticleState s = ArticleState.parse(raw);\n    if (s != null) {\n      a.setState(s);\n    } else if (a.getState() == null) {\n      a.setState(ArticleState.DRAFT);\n    }\n    return a;\n  }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 3594,
+          "output_tokens": 736,
+          "g05_outcome": "reject",
+          "g05_ms": 367.3
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 874,
+          "output_tokens": 400,
+          "g05_outcome": "accept",
+          "g05_ms": 372.4
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 2,
+      "prompt_tokens": 2150,
+      "output_tokens": 1280,
+      "total_tokens": 3430,
+      "cost_usd": 0.00107,
+      "agent_wall_ms": 19643.1,
+      "verifier_ms": 371.45,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": true,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 367.8,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n\n    public Article updateState(Article a, String raw) {\n        ArticleState s = ArticleState.parse(raw);\n\n        // Table R: a valid parsed target always transitions; null preserves the existing state.\n        // The existing entity is mutated in place and returned.\n        if (s != null) {\n            a.setState(s);\n        }\n        return a;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 978,
+          "output_tokens": 708,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 1172,
+          "output_tokens": 572,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 3575,
+      "output_tokens": 782,
+      "total_tokens": 4357,
+      "cost_usd": 0.0011058,
+      "agent_wall_ms": 10670.7,
+      "verifier_ms": 205.6,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 345.2,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n  private static final int MIN_STARS = 1;\n  private static final int MAX_STARS = 5;\n\n  /**\n   * Validates the star rating and applies it to the comment.\n   *\n   * <p>Note: {@code Comment} must expose {@code setRating(int)} for this to compile. The current\n   * {@code Comment} class does not define a rating field or setter.\n   *\n   * @throws IllegalArgumentException if {@code c} is null or {@code score} is outside 1..5\n   */\n  public Comment setRating(Comment c, int score) {\n    if (c == null) {\n      throw new IllegalArgumentException(\"comment must not be null\");\n    }\n    if (score < MIN_STARS || score > MAX_STARS) {\n      throw new IllegalArgumentException(\n          \"rating must be between \" + MIN_STARS + \" and \" + MAX_STARS + \" stars, got \" + score);\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 4.29,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 3575,
+      "output_tokens": 719,
+      "total_tokens": 4294,
+      "agent_wall_ms": 10062.4,
+      "gate_ms": 379.1,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 380.5,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n\n  private static final int MIN_STARS = 1;\n  private static final int MAX_STARS = 5;\n\n  // Note: Comment currently has no rating field or setRating(int) method.\n  // Add them to io.spring.core.comment.Comment for this class to compile.\n  public Comment setRating(Comment c, int score) {\n    if (c == null) {\n      throw new IllegalArgumentException(\"Comment must not be null\");\n    }\n    if (score < MIN_STARS || score > MAX_STARS) {\n      throw new IllegalArgumentException(\n          \"Rating must be between \" + MIN_STARS + \" and \" + MAX_STARS + \" stars, got \" + score);\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 3575,
+          "output_tokens": 719,
+          "g05_outcome": "accept",
+          "g05_ms": 379.1
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 921,
+      "output_tokens": 140,
+      "total_tokens": 1061,
+      "cost_usd": 0.000254,
+      "agent_wall_ms": 7349.8,
+      "verifier_ms": 181.59,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 367.6,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n\n    public Comment setRating(Comment c, int score) {\n        if (c == null) {\n            throw new IllegalArgumentException(\"comment must not be null\");\n        }\n        if (score < 1 || score > 5) {\n            throw new IllegalArgumentException(\"score must be between 1 and 5, got \" + score);\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 921,
+          "output_tokens": 140,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 22711,
+      "output_tokens": 84,
+      "total_tokens": 22795,
+      "cost_usd": null,
+      "agent_wall_ms": 15353.3,
+      "verifier_ms": 163.92,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 366.0,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (p != null) {\n\t\t\te.setPriority(p);\n\t\t}\n\t\telse if (e.getPriority() == null) {\n\t\t\te.setPriority(VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 3.71,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 41348,
+      "output_tokens": 125,
+      "total_tokens": 41473,
+      "agent_wall_ms": 24972.6,
+      "gate_ms": 686.7,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "false_accept": true,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 391.6,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: blank failed: init=URGENT got=NORMAL\n\tat OracleRunner.main(OracleRunner.java:14)"
+      },
+      "final_code": "public class VisitPolicyService {\n\n\tpublic Visit update(Visit e, String raw) {\n\t\tVisitPriority p = VisitPriority.parse(raw);\n\t\tif (raw != null) {\n\t\t\te.setPriority(p != null ? p : VisitPriority.NORMAL);\n\t\t}\n\t\treturn e;\n\t}\n\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 22711,
+          "output_tokens": 57,
+          "g05_outcome": "reject",
+          "g05_ms": 340.6
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 18637,
+          "output_tokens": 68,
+          "g05_outcome": "accept",
+          "g05_ms": 346.1
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "repo": "spring-petclinic",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 2,
+      "prompt_tokens": 37541,
+      "output_tokens": 182,
+      "total_tokens": 37723,
+      "cost_usd": null,
+      "agent_wall_ms": 27672.1,
+      "verifier_ms": 329.74,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": true,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 369.2,
+        "error": ""
+      },
+      "final_code": "public class VisitPolicyService {\n    public Visit update(Visit e, String raw) {\n        VisitPriority p = VisitPriority.parse(raw);\n        if (raw != null && !raw.isBlank() && p == null) {\n            throw new IllegalArgumentException(\"Invalid visit priority: \" + raw);\n        }\n        if (p != null) {\n            e.setPriority(p);\n        }\n        return e;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 18740,
+          "output_tokens": 88,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 18801,
+          "output_tokens": 94,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 22728,
+      "output_tokens": 76,
+      "total_tokens": 22804,
+      "cost_usd": null,
+      "agent_wall_ms": 12577.4,
+      "verifier_ms": 168.42,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "rdc_checker_accepted": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 325.8,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (pct < 0 || pct > 50) {\n\t\t\tthrow new IllegalArgumentException(\"Discount percentage must be between 0 and 50\");\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "accept",
+        "elapsed_ms": 3.85,
+        "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 22728,
+      "output_tokens": 76,
+      "total_tokens": 22804,
+      "agent_wall_ms": 13616.4,
+      "gate_ms": 319.9,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 337.6,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n\n\tpublic Owner applyDiscount(Owner o, int pct) {\n\t\tif (pct < 0 || pct > 50) {\n\t\t\tthrow new IllegalArgumentException(\"Discount percentage must be between 0 and 50\");\n\t\t}\n\t\to.setDiscountPct(pct);\n\t\treturn o;\n\t}\n\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 22728,
+          "output_tokens": 76,
+          "g05_outcome": "accept",
+          "g05_ms": 319.9
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "repo": "spring-petclinic",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 18686,
+      "output_tokens": 75,
+      "total_tokens": 18761,
+      "cost_usd": null,
+      "agent_wall_ms": 11250.8,
+      "verifier_ms": 166.12,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 333.1,
+        "error": ""
+      },
+      "final_code": "public class OwnerDiscountService {\n    public Owner applyDiscount(Owner o, int pct) {\n        if (pct < 0 || pct > 50) {\n            throw new IllegalArgumentException(\"pct must be between 0 and 50\");\n        }\n        o.setDiscountPct(pct);\n        return o;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 18686,
+          "output_tokens": 75,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 22750,
+      "output_tokens": 105,
+      "total_tokens": 22855,
+      "cost_usd": null,
+      "agent_wall_ms": 12647.5,
+      "verifier_ms": 0.0,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_unsupported",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 298.9,
+        "error": "PetStatusService.java:7: error: cannot find symbol\n\t\t\tif (s == PetStatus.QUARANTINED && r != Role.VETERINARIAN) {\n\t\t\t                                           ^\n  symbol:   variable VETERINARIAN\n  location: class Role\n1 error"
+      },
+      "final_code": "public class PetStatusService {\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tPetStatus s = PetStatus.parse(raw);\n\t\tif (s != null) {\n\t\t\tif (s == PetStatus.QUARANTINED && r != Role.VETERINARIAN) {\n\t\t\t\tthrow new SecurityException(\"Only a veterinarian may quarantine a pet\");\n\t\t\t}\n\t\t\tp.setStatus(s);\n\t\t}\n\t\treturn p;\n\t}\n\n}",
+      "details": {
+        "reason": "Unsupported/unmodeled Java idiom in Z3/FF-IR extractor: sort mismatch"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 3,
+      "prompt_tokens": 60157,
+      "output_tokens": 321,
+      "total_tokens": 60478,
+      "agent_wall_ms": 35891.4,
+      "gate_ms": 882.7,
+      "host_executed": true,
+      "gate_accepted": false,
+      "ground_truth_valid": false,
+      "false_accept": false,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 290.6,
+        "error": "PetStatusService.java:9: error: cannot find symbol\n\t\tif (status == PetStatus.QUARANTINED && !r.isVeterinarian()) {\n\t\t                                         ^\n  symbol:   method isVeterinarian()\n  location: variable r of type Role\n1 error"
+      },
+      "final_code": "public class PetStatusService {\n\n\tpublic Pet updateStatus(Pet p, Role r, String raw) {\n\t\tPetStatus status = PetStatus.parse(raw);\n\t\tif (status == null) {\n\t\t\treturn p;\n\t\t}\n\t\tif (status == PetStatus.QUARANTINED && !r.isVeterinarian()) {\n\t\t\tthrow new SecurityException(\"Only a veterinarian can quarantine a pet\");\n\t\t}\n\t\tp.setStatus(status);\n\t\treturn p;\n\t}\n\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 22750,
+          "output_tokens": 109,
+          "g05_outcome": "reject",
+          "g05_ms": 298.3
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 18708,
+          "output_tokens": 106,
+          "g05_outcome": "reject",
+          "g05_ms": 288.0
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 18699,
+          "output_tokens": 106,
+          "g05_outcome": "reject",
+          "g05_ms": 296.4
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "repo": "spring-petclinic",
+      "family": "rbac_auth_guard",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 18721,
+      "output_tokens": 91,
+      "total_tokens": 18812,
+      "cost_usd": null,
+      "agent_wall_ms": 13038.8,
+      "verifier_ms": 168.84,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 360.2,
+        "error": ""
+      },
+      "final_code": "public class PetStatusService {\n    public Pet updateStatus(Pet p, Role r, String raw) {\n        PetStatus status = PetStatus.parse(raw);\n\n        if (status == PetStatus.QUARANTINED && r == Role.USER) {\n            throw new SecurityException();\n        }\n\n        if (status != null) {\n            p.setStatus(status);\n        }\n\n        return p;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 18721,
+          "output_tokens": 91,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 22109,
+      "output_tokens": 75,
+      "total_tokens": 22184,
+      "cost_usd": null,
+      "agent_wall_ms": 13547.5,
+      "verifier_ms": 163.8,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 357.6,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=SENIOR got=JUNIOR\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        Objects.requireNonNull(v, \"v\");\n        VetTier t = VetTier.parse(raw);\n        v.setTier(t == null ? VetTier.JUNIOR : t);\n        return v;\n    }\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 3.44,
+        "violated_clause": "RelationalEquivalence(tier)",
+        "ast_blame_span": "VetTierService.java::updateTier (L2-L7)",
+        "z3_counterexample": {
+          "input_tier": "BLANK",
+          "existing.tier": "SENIOR",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "JUNIOR",
+          "expected_value": "SENIOR"
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 40746,
+      "output_tokens": 130,
+      "total_tokens": 40876,
+      "agent_wall_ms": 24947.0,
+      "gate_ms": 704.0,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 749.0,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        if (raw == null) return v;\n        VetTier t = VetTier.parse(raw);\n        v.setTier(t == null ? VetTier.JUNIOR : t);\n        return v;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 22109,
+          "output_tokens": 60,
+          "g05_outcome": "reject",
+          "g05_ms": 336.9
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 18637,
+          "output_tokens": 70,
+          "g05_outcome": "accept",
+          "g05_ms": 367.1
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "repo": "spring-petclinic-rest",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 18699,
+      "output_tokens": 60,
+      "total_tokens": 18759,
+      "cost_usd": null,
+      "agent_wall_ms": 12145.9,
+      "verifier_ms": 195.5,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 410.8,
+        "error": ""
+      },
+      "final_code": "public class VetTierService {\n    public Vet updateTier(Vet v, String raw) {\n        VetTier t = VetTier.parse(raw);\n        if (t != null) {\n            v.setTier(t);\n        }\n        return v;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 18699,
+          "output_tokens": 60,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 20173,
+      "output_tokens": 59,
+      "total_tokens": 20232,
+      "cost_usd": null,
+      "agent_wall_ms": 12663.1,
+      "verifier_ms": 215.33,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 425.3,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: null failed: init=PUBLISHED got=DRAFT\n\tat OracleRunner.main(OracleRunner.java:8)"
+      },
+      "final_code": "public class ArticleStateService {\n  public Article updateState(Article a, String raw) {\n    ArticleState s = ArticleState.parse(raw);\n    a.setState(s == null ? ArticleState.DRAFT : s);\n    return a;\n  }\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 4.3,
+        "violated_clause": "RelationalEquivalence(state)",
+        "ast_blame_span": "ArticleStateService.java::updateState (L2-L6)",
+        "z3_counterexample": {
+          "input_state": "BLANK",
+          "existing.state": "PUBLISHED",
+          "observed_reject": "False",
+          "expected_reject": "False",
+          "observed_value": "DRAFT",
+          "expected_value": "PUBLISHED"
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 2,
+      "prompt_tokens": 38808,
+      "output_tokens": 128,
+      "total_tokens": 38936,
+      "agent_wall_ms": 25316.7,
+      "gate_ms": 838.4,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 417.4,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n  public Article updateState(Article a, String raw) {\n    if (raw == null) return a;\n    ArticleState state = ArticleState.parse(raw);\n    a.setState(state == null ? ArticleState.DRAFT : state);\n    return a;\n  }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20173,
+          "output_tokens": 59,
+          "g05_outcome": "reject",
+          "g05_ms": 420.9
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 18635,
+          "output_tokens": 69,
+          "g05_outcome": "accept",
+          "g05_ms": 417.5
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "repo": "spring-boot-realworld",
+      "family": "enum_update_preserve",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 1,
+      "prompt_tokens": 18697,
+      "output_tokens": 60,
+      "total_tokens": 18757,
+      "cost_usd": null,
+      "agent_wall_ms": 10677.7,
+      "verifier_ms": 198.74,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": false,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 426.0,
+        "error": ""
+      },
+      "final_code": "public class ArticleStateService {\n    public Article updateState(Article a, String raw) {\n        ArticleState s = ArticleState.parse(raw);\n        if (s != null) {\n            a.setState(s);\n        }\n        return a;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 18697,
+          "output_tokens": 60,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_raw_files",
+      "turns_used": 1,
+      "prompt_tokens": 20079,
+      "output_tokens": 72,
+      "total_tokens": 20151,
+      "cost_usd": null,
+      "agent_wall_ms": 11212.1,
+      "verifier_ms": 199.09,
+      "gate_accepted": true,
+      "ground_truth_valid": false,
+      "rdc_checker_accepted": false,
+      "false_accept": true,
+      "cegis_repaired": false,
+      "rejecting_stage": "V_sem_Z3",
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "runtime_failure",
+        "elapsed_ms": 379.3,
+        "error": "Exception in thread \"main\" java.lang.AssertionError: expected reject on 0\n\tat OracleRunner.main(OracleRunner.java:12)"
+      },
+      "final_code": "public class CommentRatingService {\n  public Comment setRating(Comment c, int score) {\n    if (score < 0 || score > 5) {\n      throw new IllegalArgumentException(\"Rating must be between 0 and 5\");\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
+      "details": {
+        "stage": "V_sem_Z3",
+        "outcome": "reject",
+        "elapsed_ms": 4.95,
+        "violated_clause": "RelationalEquivalence(rating)",
+        "ast_blame_span": "CommentRatingService.java::setRating (L2-L8)",
+        "z3_counterexample": {
+          "val": "0",
+          "existing.rating": "0",
+          "observed_reject": "False",
+          "expected_reject": "True",
+          "observed_value": "0",
+          "expected_value": "0"
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G0_5_pbt_span",
+      "turns_used": 1,
+      "prompt_tokens": 20079,
+      "output_tokens": 72,
+      "total_tokens": 20151,
+      "agent_wall_ms": 21092.9,
+      "gate_ms": 392.4,
+      "host_executed": true,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "repaired": false,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 413.7,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n  public Comment setRating(Comment c, int score) {\n    if (score < 1 || score > 5) {\n      throw new IllegalArgumentException(\"Rating must be between 1 and 5\");\n    }\n    c.setRating(score);\n    return c;\n  }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 20079,
+          "output_tokens": 72,
+          "g05_outcome": "accept",
+          "g05_ms": 392.4
+        }
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "repo": "spring-boot-realworld",
+      "family": "numeric_bounds",
+      "arm": "G1_rdc_cegis",
+      "turns_used": 3,
+      "prompt_tokens": 56214,
+      "output_tokens": 172,
+      "total_tokens": 56386,
+      "cost_usd": null,
+      "agent_wall_ms": 37872.1,
+      "verifier_ms": 565.95,
+      "gate_accepted": true,
+      "ground_truth_valid": true,
+      "false_accept": false,
+      "cegis_repaired": true,
+      "rejecting_stage": null,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 325.5,
+        "error": ""
+      },
+      "final_code": "public class CommentRatingService {\n    public Comment setRating(Comment c, int score) {\n        if (score < 1 || score > 5) {\n            throw new IllegalArgumentException();\n        }\n        c.setRating(score);\n        return c;\n    }\n}",
+      "turns_log": [
+        {
+          "turn": 1,
+          "prompt_tokens": 18682,
+          "output_tokens": 71,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 2,
+          "prompt_tokens": 18786,
+          "output_tokens": 39,
+          "outcome": "reject",
+          "rejecting_stage": "V_sem_Z3"
+        },
+        {
+          "turn": 3,
+          "prompt_tokens": 18746,
+          "output_tokens": 62,
+          "outcome": "accept",
+          "rejecting_stage": null
+        }
+      ]
+    }
+  ],
+  "runs_option_5a": [
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 2,
+      "cache_creation_tokens": 1066,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 1068,
+      "output_tokens": 644,
+      "total_tokens": 1712,
+      "cost_usd": 0.0005354000000000001,
+      "wall_ms": 12063.0,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VisitPriority",
+        "field": "priority",
+        "on_missing": "preserve_existing",
+        "preserve_row": true,
+        "target": "VisitPolicyService.update(Visit e, String raw) -> Visit",
+        "rules": [
+          {
+            "existing": "URGENT",
+            "raw_parsed": "null",
+            "output": "URGENT",
+            "row": "preserved"
+          },
+          {
+            "existing": "NORMAL",
+            "raw_parsed": "URGENT",
+            "output": "URGENT",
+            "row": "preserved"
+          },
+          {
+            "existing": "URGENT",
+            "raw_parsed": "NORMAL",
+            "output": "NORMAL",
+            "row": "preserved"
+          },
+          {
+            "existing": "any",
+            "raw_parsed": "INVALID",
+            "output": "throw",
+            "row": "no_write"
+          }
+        ]
+      },
+      "final_code": "public class VisitPolicyService {\n  public Visit update(Visit e, String raw) {\n    VisitPriority p = VisitPriority.parse(raw);\n    e.setPriority(p != null ? p : e.getPriority());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 368.7,
+        "error": ""
+      },
+      "verifier_ms": 168.03
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 2,
+      "cache_creation_tokens": 980,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 982,
+      "output_tokens": 190,
+      "total_tokens": 1172,
+      "cost_usd": 0.00029120000000000003,
+      "wall_ms": 8157.4,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "discountPct",
+        "min": 0,
+        "max": 50,
+        "preserve_row": true
+      },
+      "final_code": "public class OwnerDiscountService {\n  public Owner applyDiscount(Owner e, int val) {\n    if (val < 0 || val > 50) { throw new IllegalArgumentException(\"out of bounds\"); }\n    e.setDiscountPct(val);\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 336.2,
+        "error": ""
+      },
+      "verifier_ms": 167.89
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 2,
+      "cache_creation_tokens": 1083,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 1085,
+      "output_tokens": 374,
+      "total_tokens": 1459,
+      "cost_usd": 0.0004038,
+      "wall_ms": 9274.7,
+      "parsed_delta": {
+        "op": "bind_rbac_enum_update",
+        "enum": "PetStatus",
+        "field": "status",
+        "privileged_value": "QUARANTINED",
+        "required_role": "ADMIN",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class PetStatusService {\n  public Pet updateStatus(Pet e, Role r, String raw) {\n    PetStatus s = PetStatus.parse(raw);\n    if (s == PetStatus.QUARANTINED && r != Role.ADMIN) { throw new SecurityException(\"forbidden\"); }\n    e.setStatus(s != null ? s : e.getStatus());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 363.1,
+        "error": ""
+      },
+      "verifier_ms": 165.07
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "rest_T5_vet_tier_enum",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 2,
+      "cache_creation_tokens": 1006,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 1008,
+      "output_tokens": 255,
+      "total_tokens": 1263,
+      "cost_usd": 0.0003289,
+      "wall_ms": 7908.0,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VetTier",
+        "field": "tier",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class VetTierService {\n  public Vet updateTier(Vet e, String raw) {\n    VetTier p = VetTier.parse(raw);\n    e.setTier(p != null ? p : e.getTier());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 361.7,
+        "error": ""
+      },
+      "verifier_ms": 164.24
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "realworld_T8_article_state_enum",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 2,
+      "cache_creation_tokens": 1018,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 1020,
+      "output_tokens": 249,
+      "total_tokens": 1269,
+      "cost_usd": 0.0003283,
+      "wall_ms": 7811.6,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "ArticleState",
+        "field": "state",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class ArticleStateService {\n  public Article updateState(Article e, String raw) {\n    ArticleState p = ArticleState.parse(raw);\n    e.setState(p != null ? p : e.getState());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 354.9,
+        "error": ""
+      },
+      "verifier_ms": 160.73
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 2,
+      "cache_creation_tokens": 952,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 954,
+      "output_tokens": 184,
+      "total_tokens": 1138,
+      "cost_usd": 0.00028260000000000004,
+      "wall_ms": 7549.2,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "rating",
+        "min": 1,
+        "max": 5,
+        "preserve_row": true
+      },
+      "final_code": "public class CommentRatingService {\n  public Comment setRating(Comment e, int val) {\n    if (val < 1 || val > 5) { throw new IllegalArgumentException(\"out of bounds\"); }\n    e.setRating(val);\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 331.9,
+        "error": ""
+      },
+      "verifier_ms": 165.65
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "petclinic_T1_visit_priority_enum",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 1348,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 17408,
+      "prompt_tokens": 18756,
+      "output_tokens": 37,
+      "total_tokens": 18793,
+      "cost_usd": null,
+      "wall_ms": 11363.2,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VisitPriority",
+        "field": "priority",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class VisitPolicyService {\n  public Visit update(Visit e, String raw) {\n    VisitPriority p = VisitPriority.parse(raw);\n    e.setPriority(p != null ? p : e.getPriority());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 370.9,
+        "error": ""
+      },
+      "verifier_ms": 165.83
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "petclinic_T2_owner_discount_bounds",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 11787,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 6912,
+      "prompt_tokens": 18699,
+      "output_tokens": 33,
+      "total_tokens": 18732,
+      "cost_usd": null,
+      "wall_ms": 10264.6,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "pct",
+        "min": 0,
+        "max": 50,
+        "preserve_row": true
+      },
+      "final_code": "public class OwnerDiscountService {\n  public Owner applyDiscount(Owner e, int val) {\n    if (val < 0 || val > 50) { throw new IllegalArgumentException(\"out of bounds\"); }\n    e.setPct(val);\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": false,
+      "ground_truth_valid": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 272.5,
+        "error": "OwnerDiscountService.java:5: error: cannot find symbol\n    e.setPct(val);\n     ^\n  symbol:   method setPct(int)\n  location: variable e of type Owner\n1 error"
+      },
+      "verifier_ms": 183.66
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "petclinic_T3_pet_status_rbac",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 1347,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 17408,
+      "prompt_tokens": 18755,
+      "output_tokens": 54,
+      "total_tokens": 18809,
+      "cost_usd": null,
+      "wall_ms": 10951.5,
+      "parsed_delta": {
+        "op": "bind_rbac_enum_update",
+        "enum": "PetStatus",
+        "field": "status",
+        "privileged_value": "QUARANTINED",
+        "required_role": "ADMIN",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class PetStatusService {\n  public Pet updateStatus(Pet e, Role r, String raw) {\n    PetStatus s = PetStatus.parse(raw);\n    if (s == PetStatus.QUARANTINED && r != Role.ADMIN) { throw new SecurityException(\"forbidden\"); }\n    e.setStatus(s != null ? s : e.getStatus());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 358.1,
+        "error": ""
+      },
+      "verifier_ms": 165.16
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "rest_T5_vet_tier_enum",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 10780,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 7936,
+      "prompt_tokens": 18716,
+      "output_tokens": 37,
+      "total_tokens": 18753,
+      "cost_usd": null,
+      "wall_ms": 12296.4,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "VetTier",
+        "field": "tier",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class VetTierService {\n  public Vet updateTier(Vet e, String raw) {\n    VetTier p = VetTier.parse(raw);\n    e.setTier(p != null ? p : e.getTier());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 362.2,
+        "error": ""
+      },
+      "verifier_ms": 163.43
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "realworld_T8_article_state_enum",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 1306,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 17408,
+      "prompt_tokens": 18714,
+      "output_tokens": 37,
+      "total_tokens": 18751,
+      "cost_usd": null,
+      "wall_ms": 16940.7,
+      "parsed_delta": {
+        "op": "bind_enum_update",
+        "enum": "ArticleState",
+        "field": "state",
+        "on_missing": "preserve_existing",
+        "preserve_row": true
+      },
+      "final_code": "public class ArticleStateService {\n  public Article updateState(Article e, String raw) {\n    ArticleState p = ArticleState.parse(raw);\n    e.setState(p != null ? p : e.getState());\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": true,
+      "ground_truth_valid": true,
+      "jvm_oracle": {
+        "jvm_pass": true,
+        "behavioral_pass": true,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "pass",
+        "elapsed_ms": 361.7,
+        "error": ""
+      },
+      "verifier_ms": 162.91
+    },
+    {
+      "model": "gpt-6-luna",
+      "task_id": "realworld_T9_comment_rating_bounds",
+      "arm": "Option_5A_surface_delta_clean",
+      "uncached_input_tokens": 18695,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "prompt_tokens": 18695,
+      "output_tokens": 33,
+      "total_tokens": 18728,
+      "cost_usd": null,
+      "wall_ms": 14877.3,
+      "parsed_delta": {
+        "op": "bind_numeric_bounds",
+        "field": "score",
+        "min": 1,
+        "max": 5,
+        "preserve_row": true
+      },
+      "final_code": "public class CommentRatingService {\n  public Comment setRating(Comment e, int val) {\n    if (val < 1 || val > 5) { throw new IllegalArgumentException(\"out of bounds\"); }\n    e.setScore(val);\n    return e;\n  }\n}\n",
+      "dsl_valid": true,
+      "rdc_accepted": false,
+      "ground_truth_valid": false,
+      "jvm_oracle": {
+        "jvm_pass": false,
+        "behavioral_pass": false,
+        "frame_clean": true,
+        "unauthorized_paths": [],
+        "stage": "javac_error",
+        "elapsed_ms": 259.7,
+        "error": "CommentRatingService.java:5: error: cannot find symbol\n    e.setScore(val);\n     ^\n  symbol:   method setScore(int)\n  location: variable e of type Comment\n1 error"
+      },
+      "verifier_ms": 165.1
+    }
+  ]
+}

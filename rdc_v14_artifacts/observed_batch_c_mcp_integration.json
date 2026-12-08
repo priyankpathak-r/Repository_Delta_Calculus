@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "server": "rdc-mcp v3.0.0 (zero external MCP SDK dependencies; Python stdlib JSON-RPC 2.0 stdio)",
+    "tools_exposed": 6,
+    "total_checks": 13,
+    "passed_checks": 13,
+    "pass_rate_pct": 100.0
+  },
+  "checks": [
+    {
+      "check": "mcp_handshake_and_tools_list",
+      "pass": true,
+      "detail": {
+        "server": {
+          "name": "rdc-mcp",
+          "version": "3.0.0"
+        },
+        "tools": [
+          "rdc_role_projection",
+          "rdc_verify_diff",
+          "rdc_compose_deltas",
+          "rdc_resolve_holes",
+          "rdc_check_commutes",
+          "rdc_quarantine_diff"
+        ]
+      }
+    },
+    {
+      "check": "tool1_rdc_role_projection",
+      "pass": true,
+      "detail": {
+        "repo": "spring-petclinic",
+        "java_files_framed": 30,
+        "members_framed": 117,
+        "elapsed_ms": 39.21
+      }
+    },
+    {
+      "check": "tool2a_verify_diff_java_accept",
+      "pass": true,
+      "detail": {
+        "outcome": "accept",
+        "elapsed_ms": 185.03
+      }
+    },
+    {
+      "check": "tool2b_verify_diff_caseB_reject",
+      "pass": true,
+      "detail": {
+        "outcome": "reject",
+        "stage": "V_sem_Z3",
+        "elapsed_ms": 169.87
+      }
+    },
+    {
+      "check": "tool2c_verify_diff_caseA_reject",
+      "pass": true,
+      "detail": {
+        "outcome": "reject",
+        "stage": "V_raw_V_group",
+        "unauthorized": [
+          "pom.xml"
+        ]
+      }
+    },
+    {
+      "check": "tool2d_verify_diff_ts_accept",
+      "pass": true,
+      "detail": {
+        "outcome": "accept",
+        "elapsed_ms": 177.99
+      }
+    },
+    {
+      "check": "tool3_compose_deltas_law1_law2",
+      "pass": true,
+      "detail": {
+        "composed_name": "(Delta1_VisitPriority ; Delta2_UrgencyReason)",
+        "writes": [
+          "priority",
+          "urgencyReason"
+        ],
+        "frame_propagated": [
+          "priority"
+        ],
+        "elapsed_ms": 0.12
+      }
+    },
+    {
+      "check": "tool4a_check_commutes_disjoint",
+      "pass": true,
+      "detail": {
+        "status": "COMMUTES_ZERO_LLM_MERGE",
+        "git_conflict": false,
+        "elapsed_ms": 2.45
+      }
+    },
+    {
+      "check": "tool4b_check_commutes_silent_conflict",
+      "pass": true,
+      "detail": {
+        "status": "SILENT_SEMANTIC_CONFLICT_NO_GIT_CONFLICT",
+        "git_conflict": false,
+        "overlap": [
+          "priority"
+        ]
+      }
+    },
+    {
+      "check": "tool5_quarantine_diff_zero_tokens",
+      "pass": true,
+      "detail": {
+        "reverted": [
+          "restored:pom.xml"
+        ],
+        "after_pass": true,
+        "llm_tokens": 0
+      }
+    },
+    {
+      "check": "tool6a_resolve_holes_path1_zero_llm",
+      "pass": true,
+      "detail": {
+        "path": "PATH_1_ZERO_MODEL_CALLS",
+        "llm_tokens": 0,
+        "elapsed_ms": 0.005
+      }
+    },
+    {
+      "check": "tool3b_compose_by_ref_deltastore",
+      "pass": true,
+      "detail": {
+        "status": "COMPOSED_FROM_VERIFIED_REFS",
+        "writes": [
+          "priority",
+          "urgencyReason"
+        ],
+        "propagated": [
+          "priority"
+        ]
+      }
+    },
+    {
+      "check": "tool3c_compose_by_ref_stale_drift_blocked",
+      "pass": true,
+      "detail": {
+        "status": "REVALIDATION_REQUIRED"
+      }
+    }
+  ]
+}

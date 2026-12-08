@@ -14,3 +14,6 @@ import Realization
 #print axioms RDC.Realization.TwoDeltaCaseStudy.valid_idioms_accepted
 #print axioms RDC.Realization.TwoDeltaCaseStudy.all_six_mutants_rejected
 #print axioms RDC.Realization.TwoDeltaCaseStudy.joint_two_delta_sound
+#print axioms RDC.Realization.DeltaAlgebra.seq_frame_propagation
+#print axioms RDC.Realization.DeltaAlgebra.disjoint_deltas_commute
+#print axioms RDC.Realization.DeltaAlgebra.read_write_overlap_breaks_commutativity

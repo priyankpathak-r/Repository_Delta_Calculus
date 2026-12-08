@@ -81,6 +81,28 @@ def s_not(a: dict) -> dict:
     return s_un('NOT', a)
 
 
+COLLECTION_CLASSES = {'ArrayList', 'LinkedList', 'HashSet', 'LinkedHashSet', 'TreeSet', 'List', 'Set', 'Collection'}
+
+
+def _base_class_name(raw_cls: str) -> str:
+    s = raw_cls.split('<', 1)[0].strip()
+    if '.' in s:
+        s = s.rsplit('.', 1)[-1]
+    return s
+
+
+def s_set_empty() -> dict:
+    return {'ir': 'set_empty'}
+
+
+def s_set_add(s_ir: dict, elem: dict) -> dict:
+    return {'ir': 'set_add', 'set': s_ir, 'elem': elem}
+
+
+def s_set_remove(s_ir: dict, elem: dict) -> dict:
+    return {'ir': 'set_remove', 'set': s_ir, 'elem': elem}
+
+
 def getter_to_field(mname: str) -> str | None:
     if mname.startswith('get') and len(mname) > 3 and mname[3].isupper():
         return mname[3].lower() + mname[4:]
@@ -132,6 +154,13 @@ class SymbolicJavaEvaluator:
             'objects': objects,
             'reject_cond': s_const('bool', False),
             'returned_cond': s_const('bool', False),
+            'crash_cond': s_const('bool', False),
+            'effects': {
+                'loaded': s_const('bool', False),
+                'saved': s_const('bool', False),
+            },
+            'set_aliases': {},
+            'saved_obj': None,
             'return_expr': None,
             'return_obj': None,
         }
@@ -146,7 +175,7 @@ class SymbolicJavaEvaluator:
                     pass
         self._exec_stmt(m['body'], state, path_cond=s_const('bool', True), inline_depth=0)
 
-        ret_obj = state['return_obj']
+        ret_obj = state['return_obj'] or state['saved_obj']
         if ret_obj is None and state['return_expr'] and state['return_expr'].get('ir') == 'sym':
             # Returned a parameter or local directly
             for vname, sym in state['env'].items():
@@ -160,6 +189,8 @@ class SymbolicJavaEvaluator:
             'start_line': m['start_line'],
             'end_line': m['end_line'],
             'reject_cond': state['reject_cond'],
+            'crash_cond': state['crash_cond'],
+            'effects': state['effects'],
             'row_origin': ret_obj['origin'] if ret_obj else 'scalar',
             'fields': ret_obj['fields'] if ret_obj else {},
             'return_expr': state['return_expr'],
@@ -171,22 +202,45 @@ class SymbolicJavaEvaluator:
         node = st['node']
         if node == 'block':
             for sub in st['stmts']:
-                term = s_or(state['reject_cond'], state.get('returned_cond', s_const('bool', False)))
+                term = s_or(s_or(state['reject_cond'], state['crash_cond']), state.get('returned_cond', s_const('bool', False)))
                 live = s_and(path_cond, s_not(term))
                 self._exec_stmt(sub, state, live, inline_depth)
         elif node == 'var_decl':
             vname = st['name']
             init = st.get('init')
             if init and init.get('node') == 'new':
-                obj_sym = s_sym(f'new_{init["class"]}', init['class'])
-                state['env'][vname] = obj_sym
-                state['objects'][vname] = {'origin': 'new', 'base': obj_sym, 'fields': {}}
+                bcls = _base_class_name(init['class'])
+                if bcls in COLLECTION_CLASSES:
+                    cargs = init.get('args', [])
+                    if len(cargs) == 1:
+                        src_set = self._eval_expr(cargs[0], state, path_cond, inline_depth)
+                        state['env'][vname] = src_set
+                    else:
+                        state['env'][vname] = s_set_empty()
+                    state['set_aliases'][vname] = None
+                else:
+                    obj_sym = s_sym(f'new_{init["class"]}', init['class'])
+                    state['env'][vname] = obj_sym
+                    state['objects'][vname] = {'origin': 'new', 'base': obj_sym, 'fields': {}}
             else:
                 val = self._eval_expr(init, state, path_cond, inline_depth)
-                state['env'][vname] = val
-                # Alias tracking if local aliases an existing object
-                if init and init.get('node') == 'ident' and init['name'] in state['objects']:
-                    state['objects'][vname] = state['objects'][init['name']]
+                if val.get('ir') == 'loaded_existing':
+                    obj_sym = s_sym('existing', 'Entity')
+                    state['env'][vname] = obj_sym
+                    state['objects'][vname] = {'origin': 'existing', 'base': obj_sym, 'fields': {}}
+                else:
+                    state['env'][vname] = val
+                    # Alias tracking if local aliases an existing object
+                    if init and init.get('node') == 'ident' and init['name'] in state['objects']:
+                        state['objects'][vname] = state['objects'][init['name']]
+                    # Collection getter alias: e.g., Set<Integer> tags = existing.getTags();
+                    if init and init.get('node') == 'call':
+                        isel = init.get('select', {})
+                        if isel.get('node') == 'member' and len(init.get('args', [])) == 0:
+                            gf = getter_to_field(isel['member'])
+                            tgt = isel.get('target', {})
+                            if gf and tgt.get('node') == 'ident' and tgt['name'] in state['objects']:
+                                state['set_aliases'][vname] = (tgt['name'], gf)
         elif node == 'expr_stmt':
             self._eval_expr(st['expr'], state, path_cond, inline_depth)
         elif node == 'if':
@@ -204,7 +258,7 @@ class SymbolicJavaEvaluator:
             )
             if not sw_is_primitive:
                 npe_cond = s_and(path_cond, {'ir': 'is_null', 'expr': sw_val})
-                state['reject_cond'] = s_or(state['reject_cond'], npe_cond)
+                state['crash_cond'] = s_or(state['crash_cond'], npe_cond)
                 sw_path = s_and(path_cond, s_not({'ir': 'is_null', 'expr': sw_val}))
             else:
                 sw_path = path_cond
@@ -235,6 +289,11 @@ class SymbolicJavaEvaluator:
                 state['return_expr'] = s_if(path_cond, val, state['return_expr'])
             if ex and ex.get('node') == 'ident' and ex['name'] in state['objects']:
                 state['return_obj'] = state['objects'][ex['name']]
+            elif ex and ex.get('node') == 'call' and state.get('saved_obj') is not None:
+                # Handles `return repo.save(entity);`
+                csel = ex.get('select', {})
+                if csel.get('node') == 'member' and csel.get('member') == 'save':
+                    state['return_obj'] = state['saved_obj']
             state['returned_cond'] = s_or(state.get('returned_cond', s_const('bool', False)), path_cond)
 
     def _eval_expr(self, ex: dict | None, state: dict, path_cond: dict, inline_depth: int) -> dict:
@@ -338,7 +397,7 @@ class SymbolicJavaEvaluator:
             )
             if not sw_is_primitive:
                 npe_cond = s_and(path_cond, {'ir': 'is_null', 'expr': sw_val})
-                state['reject_cond'] = s_or(state['reject_cond'], npe_cond)
+                state['crash_cond'] = s_or(state['crash_cond'], npe_cond)
                 sw_path = s_and(path_cond, s_not({'ir': 'is_null', 'expr': sw_val}))
             else:
                 sw_path = path_cond
@@ -363,6 +422,12 @@ class SymbolicJavaEvaluator:
         if node == 'call':
             return self._eval_call(ex, state, path_cond, inline_depth)
         if node == 'new':
+            bcls = _base_class_name(ex['class'])
+            if bcls in COLLECTION_CLASSES:
+                cargs = ex.get('args', [])
+                if len(cargs) == 1:
+                    return self._eval_expr(cargs[0], state, path_cond, inline_depth)
+                return s_set_empty()
             return s_sym(f'new_{ex["class"]}', ex['class'])
         return s_sym('unknown_expr')
 
@@ -402,33 +467,128 @@ class SymbolicJavaEvaluator:
                             fallback = self._eval_expr(fn_arg, state, path_cond, inline_depth)
                     return s_if(s_is_null(inner_arg), fallback, inner_arg)
 
-            # Case 3b: Objects.requireNonNull(x [, msg])
+            # Case 3b: Objects.requireNonNull(x [, msg]) & Objects.equals(a, b)
             if mname == 'requireNonNull' and len(args) >= 1:
                 a0 = self._eval_expr(args[0], state, path_cond, inline_depth)
                 if not (a0.get('ir') == 'sym' and a0.get('name') in ('existing', 'actorRole')):
                     state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_is_null(a0)))
                 return a0
+            if mname == 'equals' and target.get('node') == 'ident' and target['name'] == 'Objects' and len(args) == 2:
+                a0 = self._eval_expr(args[0], state, path_cond, inline_depth)
+                a1 = self._eval_expr(args[1], state, path_cond, inline_depth)
+                return s_bin('EQ', a0, a1)
 
-            # Case 4: Enum parser call like VisitPriority.parse(raw)
+            # Case 4: Enum parser call like VisitPriority.parse(raw) or Enum.valueOf(raw)
             if mname == 'parse' and len(args) == 1:
                 raw_e = self._eval_expr(args[0], state, path_cond, inline_depth)
                 # Parsing rejects on INVALID, and collapses BLANK -> MISSING (null) while preserving MISSING
                 state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_bin('EQ', raw_e, s_const('enum', 'INVALID'))))
                 return s_if(s_bin('EQ', raw_e, s_const('enum', 'BLANK')), s_const('enum', 'MISSING'), raw_e)
+            if mname == 'valueOf' and len(args) == 1:
+                raw_e = self._eval_expr(args[0], state, path_cond, inline_depth)
+                # Enum.valueOf(s) throws NPE on null (crash_cond) and IAE on BLANK or INVALID (reject_cond)
+                state['crash_cond'] = s_or(state['crash_cond'], s_and(path_cond, s_is_null(raw_e)))
+                iae = s_or(
+                    s_bin('EQ', raw_e, s_const('enum', 'BLANK')),
+                    s_bin('EQ', raw_e, s_const('enum', 'INVALID')),
+                )
+                state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, iae))
+                return raw_e
 
-            # Case 5: String.isBlank() / .isEmpty() / .trim() / .length()
+            # Case 4b: Instance .equals(arg) / .equalsIgnoreCase(arg)
+            if mname in ('equals', 'equalsIgnoreCase') and len(args) == 1:
+                t_e = self._eval_expr(target, state, path_cond, inline_depth)
+                a0 = self._eval_expr(args[0], state, path_cond, inline_depth)
+                # Calling .equals() on a non-constant nullable receiver throws NPE when null
+                is_known_nonnull = (
+                    (t_e.get('ir') == 'const' and t_e.get('kind') in ('enum', 'string', 'int', 'bool'))
+                    or (t_e.get('ir') == 'sym' and t_e.get('name') in ('existing', 'actorRole'))
+                )
+                if not is_known_nonnull:
+                    state['crash_cond'] = s_or(state['crash_cond'], s_and(path_cond, s_is_null(t_e)))
+                return s_bin('EQ', t_e, a0)
+
+            # Case 5: String.isBlank() / .isEmpty() / .trim() / .toUpperCase() / .toLowerCase() / .length()
             if mname in ('isBlank', 'isEmpty') and len(args) == 0:
                 t_e = self._eval_expr(target, state, path_cond, inline_depth)
-                # Calling .isBlank()/.isEmpty() on a null reference throws NullPointerException
-                state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_is_null(t_e)))
+                # Calling .isBlank()/.isEmpty() on a null reference throws NullPointerException (crash_cond!)
+                state['crash_cond'] = s_or(state['crash_cond'], s_and(path_cond, s_is_null(t_e)))
                 return s_un('IS_BLANK', t_e)
-            if mname == 'trim' and len(args) == 0:
+            if mname in ('trim', 'toUpperCase', 'toLowerCase') and len(args) <= 1:
                 t_e = self._eval_expr(target, state, path_cond, inline_depth)
-                state['reject_cond'] = s_or(state['reject_cond'], s_and(path_cond, s_is_null(t_e)))
+                state['crash_cond'] = s_or(state['crash_cond'], s_and(path_cond, s_is_null(t_e)))
                 return t_e
             if mname == 'length' and len(args) == 0:
                 t_e = self._eval_expr(target, state, path_cond, inline_depth)
                 return s_un('STR_LEN', t_e)
+
+            # Case 5b (Level N2): Spring Repository Effect Summaries
+            # - repo.findById(id).orElseThrow(...) -> loads existing entity; rejects iff !entity_exists
+            if mname == 'orElseThrow' and target.get('node') == 'call':
+                inner_sel = target.get('select', {})
+                if inner_sel.get('node') == 'member' and inner_sel.get('member') == 'findById':
+                    state['effects']['loaded'] = s_or(state['effects']['loaded'], path_cond)
+                    state['reject_cond'] = s_or(
+                        state['reject_cond'],
+                        s_and(path_cond, s_not(s_sym('entity_exists', 'bool'))),
+                    )
+                    return {'ir': 'loaded_existing'}
+            # - repo.save(entity) -> Java call-by-value: evaluate argument first, then record persisted effect!
+            if mname == 'save' and len(args) == 1:
+                a0 = args[0]
+                arg_val = self._eval_expr(a0, state, path_cond, inline_depth)
+                live_after_arg = s_and(path_cond, s_not(s_or(state['reject_cond'], state['crash_cond'])))
+                state['effects']['saved'] = s_or(state['effects']['saved'], live_after_arg)
+                if a0.get('node') == 'ident' and a0['name'] in state['objects']:
+                    state['saved_obj'] = state['objects'][a0['name']]
+                return arg_val
+
+            # Case 5c (Level N2): Collection Frame Operations (.add / .remove / .clear / .addAll)
+            if mname in ('add', 'remove', 'clear'):
+                def _apply_set_op(prev_ir: dict) -> dict:
+                    if mname == 'add' and len(args) == 1:
+                        el = self._eval_expr(args[0], state, path_cond, inline_depth)
+                        return s_if(path_cond, s_set_add(prev_ir, el), prev_ir)
+                    if mname == 'remove' and len(args) == 1:
+                        el = self._eval_expr(args[0], state, path_cond, inline_depth)
+                        return s_if(path_cond, s_set_remove(prev_ir, el), prev_ir)
+                    if mname == 'clear' and len(args) == 0:
+                        return s_if(path_cond, s_set_empty(), prev_ir)
+                    return prev_ir
+
+                # Subcase i: chained `existing.getTags().add(item)`
+                if target.get('node') == 'call':
+                    tsel = target.get('select', {})
+                    if tsel.get('node') == 'member' and len(target.get('args', [])) == 0:
+                        gf_t = getter_to_field(tsel['member'])
+                        tobj_ast = tsel.get('target', {})
+                        if gf_t and tobj_ast.get('node') == 'ident' and tobj_ast['name'] in state['objects']:
+                            obj = state['objects'][tobj_ast['name']]
+                            prev_s = obj['fields'].get(
+                                gf_t,
+                                s_field(obj['base'], gf_t) if obj['origin'] == 'existing' else s_set_empty(),
+                            )
+                            obj['fields'][gf_t] = _apply_set_op(prev_s)
+                            return s_const('bool', True)
+
+                # Subcase ii: local variable (`tags.add(item)` — either entity-field alias or standalone copy)
+                if target.get('node') == 'ident' and target['name'] in state.get('set_aliases', {}):
+                    vname = target['name']
+                    alias = state['set_aliases'][vname]
+                    if alias is not None:
+                        obj_name, gf_t = alias
+                        obj = state['objects'][obj_name]
+                        prev_s = obj['fields'].get(
+                            gf_t,
+                            s_field(obj['base'], gf_t) if obj['origin'] == 'existing' else s_set_empty(),
+                        )
+                        new_s = _apply_set_op(prev_s)
+                        obj['fields'][gf_t] = new_s
+                        state['env'][vname] = new_s
+                    else:
+                        prev_s = state['env'].get(vname, s_set_empty())
+                        state['env'][vname] = _apply_set_op(prev_s)
+                    return s_const('bool', True)
 
             # Case 6: Entity setter: existing.setPriority(val)
             sf = setter_to_field(mname)
@@ -464,12 +624,21 @@ class SymbolicJavaEvaluator:
             'env': h_env,
             'objects': h_objs,
             'reject_cond': s_const('bool', False),
+            'crash_cond': s_const('bool', False),
+            'effects': {'loaded': s_const('bool', False), 'saved': s_const('bool', False)},
+            'set_aliases': {},
+            'saved_obj': None,
             'returned_cond': s_const('bool', False),
             'return_expr': None,
             'return_obj': None,
         }
         self._exec_stmt(helper['body'], h_state, path_cond=s_const('bool', True), inline_depth=depth)
         caller_state['reject_cond'] = s_or(caller_state['reject_cond'], s_and(path_cond, h_state['reject_cond']))
+        caller_state['crash_cond'] = s_or(caller_state['crash_cond'], s_and(path_cond, h_state['crash_cond']))
+        caller_state['effects']['loaded'] = s_or(caller_state['effects']['loaded'], s_and(path_cond, h_state['effects']['loaded']))
+        caller_state['effects']['saved'] = s_or(caller_state['effects']['saved'], s_and(path_cond, h_state['effects']['saved']))
+        if h_state['saved_obj'] is not None:
+            caller_state['saved_obj'] = h_state['saved_obj']
         return h_state['return_expr'] if h_state['return_expr'] is not None else s_const('null', None)
 
 

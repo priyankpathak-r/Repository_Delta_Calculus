@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "total_checks": 6,
+    "passed_checks": 6,
+    "pass_rate_pct": 100.0
+  },
+  "checks": [
+    {
+      "check": "path1_zero_llm_materialized_and_z3_verified",
+      "pass": true,
+      "detail": {
+        "path": "PATH_1_ZERO_MODEL_CALLS",
+        "llm_tokens": 0,
+        "z3_outcome": "accept",
+        "ms": 0.004
+      }
+    },
+    {
+      "check": "path2_ambiguous_handler_hole_and_fill",
+      "pass": true,
+      "detail": {
+        "initial_path": "PATH_2_SINGLE_BINDING_CALL",
+        "candidates": [
+          "updateVisit",
+          "updateVisitUrgent"
+        ],
+        "after_fill": "PATH_1_ZERO_MODEL_CALLS"
+      }
+    },
+    {
+      "check": "path2_undecided_omission_policy_surfaced",
+      "pass": true,
+      "detail": {
+        "human_approval_needed": true,
+        "hole": "on_missing"
+      }
+    },
+    {
+      "check": "path3_local_brownfield_scoped_edit",
+      "pass": true,
+      "detail": {
+        "path": "PATH_3_LOCAL_METHOD_EDIT",
+        "parent_refs": [
+          "D1_priority"
+        ]
+      }
+    },
+    {
+      "check": "deltastore_compose_by_ref_and_z3_verify",
+      "pass": true,
+      "detail": {
+        "status": "COMPOSED_FROM_VERIFIED_REFS",
+        "writes": [
+          "priority",
+          "urgencyReason"
+        ],
+        "propagated": [
+          "priority"
+        ],
+        "z3": "accept"
+      }
+    },
+    {
+      "check": "deltastore_dependency_drift_invalidates_reuse",
+      "pass": true,
+      "detail": {
+        "status": "REVALIDATION_REQUIRED",
+        "d1_status": "STALE_DEPENDENCY_DRIFT"
+      }
+    }
+  ]
+}

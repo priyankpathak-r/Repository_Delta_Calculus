@@ -1,0 +1,109 @@
+{
+  "benchmark": "RDC Batch A1 Executable Delta Algebra (Laws 1-3)",
+  "wp2_mechanical_composition": {
+    "composed_name": "(Delta_1_PriorityUpdate ; Delta_2_UrgencyReasonOnEscalation)",
+    "writes_propagated": [
+      "priority",
+      "urgencyReason"
+    ],
+    "matched": 5,
+    "total": 5,
+    "results": [
+      {
+        "case": "D2_valid_direct_transition",
+        "expected_accept": true,
+        "actual": "accept",
+        "matched": true,
+        "ms": 7.23
+      },
+      {
+        "case": "D2_valid_helper_optional_idiom",
+        "expected_accept": true,
+        "actual": "accept",
+        "matched": true,
+        "ms": 7.27
+      },
+      {
+        "case": "D2_mutant_over_demands_already_urgent",
+        "expected_accept": false,
+        "actual": "reject",
+        "matched": true,
+        "ms": 6.6
+      },
+      {
+        "case": "D2_mutant_allows_unreasoned_escalation",
+        "expected_accept": false,
+        "actual": "reject",
+        "matched": true,
+        "ms": 4.65
+      },
+      {
+        "case": "D2_mutant_regresses_D1_reset",
+        "expected_accept": false,
+        "actual": "reject",
+        "matched": true,
+        "ms": 7.27
+      }
+    ]
+  },
+  "law3_multi_agent_scenarios": [
+    {
+      "scenario": "S1_disjoint_commuting_merge",
+      "status": "COMMUTES_ZERO_LLM_MERGE",
+      "commutes_extensionally": true,
+      "git_text_conflict": false,
+      "byte_overlap_paths": [],
+      "footprint_overlap_fields": [],
+      "z3_proof": "UNSAT(apply(Delta_A ; Delta_B) != apply(Delta_B ; Delta_A))",
+      "witness": null,
+      "elapsed_ms": 2.28,
+      "independent_jvm_confirmation": true
+    },
+    {
+      "scenario": "S2_silent_semantic_conflict_zero_git_conflict",
+      "status": "SILENT_SEMANTIC_CONFLICT_NO_GIT_CONFLICT",
+      "commutes_extensionally": false,
+      "git_text_conflict": false,
+      "byte_overlap_paths": [],
+      "footprint_overlap_fields": [
+        "priority"
+      ],
+      "z3_proof": null,
+      "witness": {
+        "existing.priority": "NORMAL",
+        "in_priority": "URGENT",
+        "existing.urgencyReason": "MISSING",
+        "in_reason": "BLANK",
+        "order_AB_reject": "True",
+        "order_BA_reject": "False",
+        "order_AB_priority": "URGENT",
+        "order_BA_priority": "URGENT",
+        "order_AB_urgencyReason": "MISSING",
+        "order_BA_urgencyReason": "MISSING"
+      },
+      "elapsed_ms": 4.02,
+      "independent_jvm_confirmation": true
+    },
+    {
+      "scenario": "S3_write_write_cap_conflict_zero_git_conflict",
+      "status": "SILENT_SEMANTIC_CONFLICT_NO_GIT_CONFLICT",
+      "commutes_extensionally": false,
+      "git_text_conflict": false,
+      "byte_overlap_paths": [],
+      "footprint_overlap_fields": [
+        "discountPct"
+      ],
+      "z3_proof": null,
+      "witness": {
+        "existing.discountPct": "0",
+        "pct": "31",
+        "order_AB_reject": "False",
+        "order_BA_reject": "False",
+        "order_AB_discountPct": "30",
+        "order_BA_discountPct": "31"
+      },
+      "elapsed_ms": 7.32,
+      "independent_jvm_confirmation": true
+    }
+  ]
+}

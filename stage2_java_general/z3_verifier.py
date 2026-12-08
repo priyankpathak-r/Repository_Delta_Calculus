@@ -41,6 +41,8 @@ class Z3FFIRVerifier:
             return z3.Bool(name)
         if vtype in ('String', 'string'):
             return z3.String(name)
+        if vtype in ('Set', 'List', 'Collection'):
+            return z3.Array(name, z3.IntSort(), z3.BoolSort())
         return z3.Int(name)
 
     def _compile_expr(self, expr: dict, z3_env: dict, expected_type: str | None = None):
@@ -111,13 +113,21 @@ class Z3FFIRVerifier:
                 return z3.Or(self._compile_expr(expr['left'], z3_env), self._compile_expr(expr['right'], z3_env))
             l = self._compile_expr(expr['left'], z3_env, expected_type)
             r = self._compile_expr(expr['right'], z3_env, expected_type)
-            # Align enum sort if one side is an enum and other is INVALID/MISSING
+            # Align enum sort if one side is an enum and other is INVALID/MISSING/BLANK or matching string literal
             if l.sort() != r.sort():
                 for ename, (sort, consts) in self.enum_sorts.items():
-                    if l.sort() == sort and str(expr['right'].get('val')) in consts:
-                        r = consts[str(expr['right']['val'])]
-                    elif r.sort() == sort and str(expr['left'].get('val')) in consts:
-                        l = consts[str(expr['left']['val'])]
+                    rval = str(expr['right'].get('val', ''))
+                    lval = str(expr['left'].get('val', ''))
+                    if l.sort() == sort:
+                        if rval in consts:
+                            r = consts[rval]
+                        elif rval.upper() in consts:
+                            r = consts[rval.upper()]
+                    elif r.sort() == sort:
+                        if lval in consts:
+                            l = consts[lval]
+                        elif lval.upper() in consts:
+                            l = consts[lval.upper()]
             if op == 'EQ':
                 return l == r
             if op == 'LT':
@@ -134,6 +144,16 @@ class Z3FFIRVerifier:
                 return l - r
             if op == 'MUL':
                 return l * r
+        if ir == 'set_empty':
+            return z3.K(z3.IntSort(), False)
+        if ir == 'set_add':
+            base_s = self._compile_expr(expr['set'], z3_env, expected_type='Set')
+            elem_z = self._compile_expr(expr['elem'], z3_env, expected_type='int')
+            return z3.Store(base_s, elem_z, True)
+        if ir == 'set_remove':
+            base_s = self._compile_expr(expr['set'], z3_env, expected_type='Set')
+            elem_z = self._compile_expr(expr['elem'], z3_env, expected_type='int')
+            return z3.Store(base_s, elem_z, False)
         if ir == 'if':
             c = self._compile_expr(expr['cond'], z3_env)
             t = self._compile_expr(expr['then'], z3_env, expected_type)
@@ -212,6 +232,64 @@ class Z3FFIRVerifier:
 
         spec_rej = self._compile_expr(spec['expected_reject_cond'], z3_env)
         cand_rej = self._compile_expr(cand_ir['reject_cond'], z3_env)
+        cand_crash = self._compile_expr(
+            cand_ir.get('crash_cond', {'ir': 'const', 'kind': 'bool', 'val': False}), z3_env
+        )
+
+        # 2a. Explicit NPE / Crash-Freedom Check: an unhandled NullPointerException is NEVER a valid domain reject!
+        s_crash = z3.Solver()
+        for pre in spec.get('preconditions', []):
+            s_crash.add(self._compile_expr(pre, z3_env))
+        s_crash.add(cand_crash)
+        if s_crash.check() == z3.sat:
+            m = s_crash.model()
+            ms = round((time.perf_counter() - t0) * 1000, 2)
+            cex = {vname: str(m.eval(var, model_completion=True)) for vname, var in z3_env.items()}
+            cex['crash_kind'] = 'NullPointerException (unguarded null dereference / switch(null))'
+            return {
+                'stage': 'V_sem_Z3',
+                'outcome': 'reject',
+                'elapsed_ms': ms,
+                'violated_clause': 'NoNullPointerCrash (NPE)',
+                'ast_blame_span': f'{cand_ir["class"]}.java::{cand_ir["method"]} (L{cand_ir["start_line"]}-L{cand_ir["end_line"]})',
+                'z3_counterexample': cex,
+            }
+
+        # 2b (Level N2): Repository Effect Contract (require_repo_save / require_repo_load)
+        if spec.get('require_repo_save') or spec.get('require_repo_load'):
+            effects = cand_ir.get('effects', {})
+            cand_saved = self._compile_expr(
+                effects.get('saved', {'ir': 'const', 'kind': 'bool', 'val': False}), z3_env
+            )
+            cand_loaded = self._compile_expr(
+                effects.get('loaded', {'ir': 'const', 'kind': 'bool', 'val': False}), z3_env
+            )
+            eff_violations = []
+            if spec.get('require_repo_save'):
+                # Must save on every accepted path AND must NOT save on any rejected path!
+                eff_violations.append(z3.And(z3.Not(spec_rej), z3.Not(cand_saved)))
+                eff_violations.append(z3.And(spec_rej, cand_saved))
+            if spec.get('require_repo_load'):
+                eff_violations.append(z3.Not(cand_loaded))
+            s_eff = z3.Solver()
+            for pre in spec.get('preconditions', []):
+                s_eff.add(self._compile_expr(pre, z3_env))
+            s_eff.add(z3.Or(*eff_violations))
+            if s_eff.check() == z3.sat:
+                m = s_eff.model()
+                ms = round((time.perf_counter() - t0) * 1000, 2)
+                cex = {vname: str(m.eval(var, model_completion=True)) for vname, var in z3_env.items()}
+                cex['observed_saved'] = str(m.eval(cand_saved, model_completion=True))
+                cex['observed_loaded'] = str(m.eval(cand_loaded, model_completion=True))
+                cex['expected_reject'] = str(m.eval(spec_rej, model_completion=True))
+                return {
+                    'stage': 'V_sem_Z3',
+                    'outcome': 'reject',
+                    'elapsed_ms': ms,
+                    'violated_clause': 'RepositoryEffectContract (load/save)',
+                    'ast_blame_span': f'{cand_ir["class"]}.java::{cand_ir["method"]} (L{cand_ir["start_line"]}-L{cand_ir["end_line"]})',
+                    'z3_counterexample': cex,
+                }
 
         # If target_field was never written on existing, its value is existing.<target_field>
         cand_field_ir = cand_ir['fields'].get(target_field)
