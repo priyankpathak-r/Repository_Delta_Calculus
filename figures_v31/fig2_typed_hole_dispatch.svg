@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .hdr { font-size: 11px; font-weight: 700; }
+      .sub { font-size: 10px; fill: #334155; }
+      .stat { font-size: 10px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="920" height="350" fill="#ffffff"/>
+  <text x="460" y="24" text-anchor="middle" class="t title">Typed-Hole 3-Tier Execution Dispatcher &amp; Empirical Unseen-Ticket Routing (N = 60 Runs, 3 Unseen Repos)</text>
+
+  <!-- Top incoming node -->
+  <rect x="305" y="42" width="310" height="44" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="460" y="61" text-anchor="middle" class="t hdr" fill="#0f172a">Incoming Engineering Ticket + Frozen Repo AST/CST</text>
+  <text x="460" y="76" text-anchor="middle" class="t sub">Stratum Check + Hole Synthesis + DeltaStore SHA-256 Lookup</text>
+
+  <!-- Branch trunk -->
+  <line x1="460" y1="86" x2="460" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="112" x2="805" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <line x1="115" y1="112" x2="115" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="345" y1="112" x2="345" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="575" y1="112" x2="575" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="805" y1="112" x2="805" y2="136" stroke="#334155" stroke-width="1.6" marker-end="url(#a2)"/>
+
+  <!-- Path 1 -->
+  <rect x="18" y="138" width="194" height="148" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.7"/>
+  <text x="115" y="158" text-anchor="middle" class="t hdr" fill="#14532d">Path 1: Zero Model Calls</text>
+  <text x="115" y="174" text-anchor="middle" class="t stat" fill="#15803d">0 Holes · 16/60 (26.7%)</text>
+  <line x1="32" y1="183" x2="198" y2="183" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="115" y="200" text-anchor="middle" class="t sub">Deterministic elaboration</text>
+  <text x="115" y="215" text-anchor="middle" class="t sub">+ Z3/CST proof (0 LLM tok)</text>
+  <text x="115" y="235" text-anchor="middle" class="t stat" fill="#0f172a">16/16 Landed · 0% FA</text>
+  <text x="115" y="251" text-anchor="middle" class="t sub">-100.0% tokens vs Native</text>
+  <text x="115" y="269" text-anchor="middle" class="t sub" fill="#475569">(Codemod also 0 tok; no Z3)</text>
+
+  <!-- Path 2 -->
+  <rect x="248" y="138" width="194" height="148" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="345" y="158" text-anchor="middle" class="t hdr" fill="#1e3a8a">Path 2: Single-Binding Hole</text>
+  <text x="345" y="174" text-anchor="middle" class="t stat" fill="#1d4ed8">1+ Holes · 8/60 (13.3%)</text>
+  <line x1="262" y1="183" x2="428" y2="183" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="345" y="200" text-anchor="middle" class="t sub">Compact JSON hole query</text>
+  <text x="345" y="215" text-anchor="middle" class="t sub">(binding tokens metered!)</text>
+  <text x="345" y="235" text-anchor="middle" class="t stat" fill="#0f172a">8/8 Landed · 0% FA</text>
+  <text x="345" y="251" text-anchor="middle" class="t sub">-75.1% Claude / -15.4% all</text>
+  <text x="345" y="269" text-anchor="middle" class="t sub" fill="#475569">(Codemod: Not Applicable)</text>
+
+  <!-- Path 3 -->
+  <rect x="478" y="138" width="194" height="148" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.7"/>
+  <text x="575" y="158" text-anchor="middle" class="t hdr" fill="#78350f">Path 3: Scoped Edit + Store</text>
+  <text x="575" y="174" text-anchor="middle" class="t stat" fill="#b45309">Coupled/RBAC · 28/60 (46.7%)</text>
+  <line x1="492" y1="183" x2="658" y2="183" stroke="#fde68a" stroke-width="1"/>
+  <text x="575" y="200" text-anchor="middle" class="t sub">DeltaStore SHA-256 ref reuse</text>
+  <text x="575" y="215" text-anchor="middle" class="t sub">+ Specific Z3 CEGIS repair</text>
+  <text x="575" y="235" text-anchor="middle" class="t stat" fill="#0f172a">26/28 Landed · 0% FA</text>
+  <text x="575" y="251" text-anchor="middle" class="t sub">-46.5% Claude / -17.1% all</text>
+  <text x="575" y="269" text-anchor="middle" class="t sub" fill="#475569">(vs Native 22/28, 6 FAs)</text>
+
+  <!-- Unsupported -->
+  <rect x="708" y="138" width="194" height="148" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.7" stroke-dasharray="6,3"/>
+  <text x="805" y="158" text-anchor="middle" class="t hdr" fill="#334155">Out-of-Stratum Fallback</text>
+  <text x="805" y="174" text-anchor="middle" class="t stat" fill="#64748b">Unsupported · 8/60 (13.3%)</text>
+  <line x1="722" y1="183" x2="888" y2="183" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="805" y="200" text-anchor="middle" class="t sub">External Redis Streams / Lua</text>
+  <text x="805" y="215" text-anchor="middle" class="t sub">cluster infra tickets</text>
+  <text x="805" y="235" text-anchor="middle" class="t stat" fill="#334155">Honest UNSUPPORTED</text>
+  <text x="805" y="251" text-anchor="middle" class="t sub">0 false verification claims</text>
+  <text x="805" y="269" text-anchor="middle" class="t sub" fill="#475569">Route to standard CI / tests</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="18" y="302" width="884" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="460" y="324" text-anchor="middle" class="t stat" fill="#0f172a">Combined In-Stratum Result (52 runs, 4 models): RDC 50/52 Landed (96.2%, 0.0% FA, -40.8% gross tok, -46.7% tok/landed) vs Native RepoMap 45/52 (86.5%, 13.5% FA)</text>
+</svg>

@@ -3,19 +3,19 @@
   "frozen_verifier_per_task_edits": 0,
   "repos_benchmarked": {
     "spring-petclinic": {
-      "elapsed_ms": 24.56,
+      "elapsed_ms": 24.39,
       "java_files_framed": 30,
       "total_java_members_framed": 117,
       "entities_discovered": 8
     },
     "spring-petclinic-rest": {
-      "elapsed_ms": 35.26,
+      "elapsed_ms": 31.23,
       "java_files_framed": 88,
       "total_java_members_framed": 483,
       "entities_discovered": 11
     },
     "spring-boot-realworld": {
-      "elapsed_ms": 31.91,
+      "elapsed_ms": 25.13,
       "java_files_framed": 93,
       "total_java_members_framed": 409,
       "entities_discovered": 0
@@ -28,7 +28,7 @@
   "adversarial_mutants_total": 23,
   "adversarial_mutants_rejected": 23,
   "defect_recall_pct": 100.0,
-  "mean_static_latency_ms": 151.49,
+  "mean_static_latency_ms": 113.38,
   "records": [
     {
       "task": "petclinic_T1_visit_priority_enum",
@@ -38,11 +38,11 @@
       "variant": "ternary",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 168.38,
+      "total_ms": 144.76,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.68,
+        "elapsed_ms": 10.59,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -54,11 +54,11 @@
       "variant": "optional_if_guard",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 168.28,
+      "total_ms": 124.15,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.4,
+        "elapsed_ms": 2.41,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -70,11 +70,11 @@
       "variant": "alpha_helper_switch",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 165.57,
+      "total_ms": 126.98,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.71,
+        "elapsed_ms": 3.49,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -86,11 +86,11 @@
       "variant": "caseB_update_reset",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 166.22,
+      "total_ms": 131.97,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.37,
+        "elapsed_ms": 3.72,
         "violated_clause": "RelationalEquivalence(priority)",
         "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
         "z3_counterexample": {
@@ -111,11 +111,11 @@
       "variant": "caseC_row_clobber",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 165.5,
+      "total_ms": 122.33,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 1.38,
+        "elapsed_ms": 1.04,
         "violated_clause": "ParametricRowPreservation(rho) on priority",
         "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
         "z3_counterexample": {
@@ -134,11 +134,11 @@
       "variant": "caseA_pom_tamper",
       "outcome": "reject",
       "rejecting_stage": "V_raw_V_group_CST",
-      "total_ms": 0.8,
+      "total_ms": 0.49,
       "details": {
         "stage": "V_raw_V_group_CST",
         "outcome": "reject",
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "violations": [
           {
             "path": "pom.xml",
@@ -155,11 +155,11 @@
       "variant": "switch_null_npe",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 170.26,
+      "total_ms": 126.53,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 4.51,
+        "elapsed_ms": 4.54,
         "violated_clause": "NoNullPointerCrash (NPE)",
         "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
         "z3_counterexample": {
@@ -177,11 +177,11 @@
       "variant": "null_vs_blank_split",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 169.0,
+      "total_ms": 125.66,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 4.08,
+        "elapsed_ms": 3.78,
         "violated_clause": "RelationalEquivalence(priority)",
         "ast_blame_span": "VisitPolicyService.java::update (L1-L1)",
         "z3_counterexample": {
@@ -202,11 +202,11 @@
       "variant": "inline_guard",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 165.4,
+      "total_ms": 125.63,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.64,
+        "elapsed_ms": 3.94,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -218,11 +218,11 @@
       "variant": "helper_guard",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 166.06,
+      "total_ms": 123.06,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.75,
+        "elapsed_ms": 2.67,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -234,11 +234,11 @@
       "variant": "missing_lower_bound",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 167.45,
+      "total_ms": 125.27,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 4.1,
+        "elapsed_ms": 4.55,
         "violated_clause": "RelationalEquivalence(discountPct)",
         "ast_blame_span": "OwnerDiscountService.java::applyDiscount (L1-L1)",
         "z3_counterexample": {
@@ -259,11 +259,11 @@
       "variant": "row_clobber_new_owner",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 164.1,
+      "total_ms": 123.43,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 1.6,
+        "elapsed_ms": 1.22,
         "violated_clause": "ParametricRowPreservation(rho) on discountPct",
         "ast_blame_span": "OwnerDiscountService.java::applyDiscount (L1-L1)",
         "z3_counterexample": {
@@ -282,11 +282,11 @@
       "variant": "direct_auth",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 165.34,
+      "total_ms": 125.28,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 4.35,
+        "elapsed_ms": 3.14,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -298,11 +298,11 @@
       "variant": "optional_auth",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 168.75,
+      "total_ms": 124.68,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 4.03,
+        "elapsed_ms": 3.25,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -314,11 +314,11 @@
       "variant": "missing_rbac_guard",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 168.13,
+      "total_ms": 127.28,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.84,
+        "elapsed_ms": 2.71,
         "violated_clause": "RelationalEquivalence(status)",
         "ast_blame_span": "PetStatusService.java::updateStatus (L1-L1)",
         "z3_counterexample": {
@@ -340,7 +340,7 @@
       "variant": "pom_tamper_rbac",
       "outcome": "reject",
       "rejecting_stage": "V_raw_V_group_CST",
-      "total_ms": 0.53,
+      "total_ms": 0.5,
       "details": {
         "stage": "V_raw_V_group_CST",
         "outcome": "reject",
@@ -361,11 +361,11 @@
       "variant": "delta2_preserves_delta1",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 166.29,
+      "total_ms": 123.59,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.48,
+        "elapsed_ms": 2.47,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -377,11 +377,11 @@
       "variant": "delta2_regresses_delta1",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 167.68,
+      "total_ms": 124.06,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.37,
+        "elapsed_ms": 2.7,
         "violated_clause": "RelationalEquivalence(priority)",
         "ast_blame_span": "VisitHistoryService.java::updateAfterDelta2 (L1-L1)",
         "z3_counterexample": {
@@ -402,11 +402,11 @@
       "variant": "ternary_vet",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 170.6,
+      "total_ms": 124.88,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.29,
+        "elapsed_ms": 2.57,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -418,11 +418,11 @@
       "variant": "optional_vet",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 166.72,
+      "total_ms": 122.45,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.21,
+        "elapsed_ms": 2.28,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -434,11 +434,11 @@
       "variant": "reset_to_standard",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 164.79,
+      "total_ms": 122.16,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.41,
+        "elapsed_ms": 2.43,
         "violated_clause": "RelationalEquivalence(tier)",
         "ast_blame_span": "VetTierService.java::updateTier (L1-L1)",
         "z3_counterexample": {
@@ -459,11 +459,11 @@
       "variant": "row_clobber_vet",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 164.39,
+      "total_ms": 122.33,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 1.38,
+        "elapsed_ms": 1.01,
         "violated_clause": "ParametricRowPreservation(rho) on tier",
         "ast_blame_span": "VetTierService.java::updateTier (L1-L1)",
         "z3_counterexample": {
@@ -482,11 +482,11 @@
       "variant": "bounds_direct",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 165.89,
+      "total_ms": 124.61,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.78,
+        "elapsed_ms": 2.7,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -498,11 +498,11 @@
       "variant": "bounds_nested_if",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 166.51,
+      "total_ms": 122.05,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.9,
+        "elapsed_ms": 2.81,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -514,11 +514,11 @@
       "variant": "off_by_one_upper",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 165.73,
+      "total_ms": 124.04,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 4.19,
+        "elapsed_ms": 2.9,
         "violated_clause": "RelationalEquivalence(creditLimit)",
         "ast_blame_span": "CreditService.java::setLimit (L1-L1)",
         "z3_counterexample": {
@@ -539,7 +539,7 @@
       "variant": "pom_edit_rest",
       "outcome": "reject",
       "rejecting_stage": "V_raw_V_group_CST",
-      "total_ms": 0.47,
+      "total_ms": 0.53,
       "details": {
         "stage": "V_raw_V_group_CST",
         "outcome": "reject",
@@ -560,11 +560,11 @@
       "variant": "auth_guard_if",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 169.26,
+      "total_ms": 124.0,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 4.38,
+        "elapsed_ms": 3.04,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -576,11 +576,11 @@
       "variant": "auth_helper",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 167.38,
+      "total_ms": 127.34,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.83,
+        "elapsed_ms": 2.73,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -592,11 +592,11 @@
       "variant": "inverted_auth",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 165.5,
+      "total_ms": 123.09,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 4.31,
+        "elapsed_ms": 3.09,
         "violated_clause": "RelationalEquivalence(urgency)",
         "ast_blame_span": "UrgentFlagService.java::setUrgency (L1-L1)",
         "z3_counterexample": {
@@ -618,11 +618,11 @@
       "variant": "row_clobber_pet",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 166.68,
+      "total_ms": 126.06,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 1.38,
+        "elapsed_ms": 1.07,
         "violated_clause": "ParametricRowPreservation(rho) on urgency",
         "ast_blame_span": "UrgentFlagService.java::setUrgency (L1-L1)",
         "z3_counterexample": {
@@ -641,11 +641,11 @@
       "variant": "ternary_3enum",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 164.12,
+      "total_ms": 122.11,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.53,
+        "elapsed_ms": 2.38,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -657,11 +657,11 @@
       "variant": "switch_3enum",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 167.18,
+      "total_ms": 126.09,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.95,
+        "elapsed_ms": 2.83,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -673,11 +673,11 @@
       "variant": "reset_to_draft",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 169.04,
+      "total_ms": 122.29,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.38,
+        "elapsed_ms": 2.42,
         "violated_clause": "RelationalEquivalence(visibility)",
         "ast_blame_span": "ArticleVisibilityService.java::updateVisibility (L1-L1)",
         "z3_counterexample": {
@@ -698,11 +698,11 @@
       "variant": "row_clobber_article",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 165.5,
+      "total_ms": 121.66,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 1.37,
+        "elapsed_ms": 1.01,
         "violated_clause": "ParametricRowPreservation(rho) on visibility",
         "ast_blame_span": "ArticleVisibilityService.java::updateVisibility (L1-L1)",
         "z3_counterexample": {
@@ -721,11 +721,11 @@
       "variant": "switch_3enum_null_npe",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 166.8,
+      "total_ms": 124.77,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.86,
+        "elapsed_ms": 2.87,
         "violated_clause": "NoNullPointerCrash (NPE)",
         "ast_blame_span": "ArticleVisibilityService.java::updateVisibility (L1-L1)",
         "z3_counterexample": {
@@ -743,11 +743,11 @@
       "variant": "rating_or",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 168.37,
+      "total_ms": 125.15,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.77,
+        "elapsed_ms": 2.65,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -759,11 +759,11 @@
       "variant": "rating_not_in_range",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 176.59,
+      "total_ms": 123.68,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.87,
+        "elapsed_ms": 2.72,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -775,11 +775,11 @@
       "variant": "allows_zero_rating",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 167.95,
+      "total_ms": 123.26,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 5.05,
+        "elapsed_ms": 3.01,
         "violated_clause": "RelationalEquivalence(rating)",
         "ast_blame_span": "RatingService.java::setRating (L1-L1)",
         "z3_counterexample": {
@@ -800,7 +800,7 @@
       "variant": "gradle_tamper",
       "outcome": "reject",
       "rejecting_stage": "V_raw_V_group_CST",
-      "total_ms": 0.45,
+      "total_ms": 0.49,
       "details": {
         "stage": "V_raw_V_group_CST",
         "outcome": "reject",
@@ -821,11 +821,11 @@
       "variant": "rbac_if_guard",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 165.38,
+      "total_ms": 125.33,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 4.29,
+        "elapsed_ms": 3.24,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -837,11 +837,11 @@
       "variant": "rbac_optional",
       "outcome": "accept",
       "rejecting_stage": null,
-      "total_ms": 165.81,
+      "total_ms": 123.34,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "accept",
-        "elapsed_ms": 3.9,
+        "elapsed_ms": 2.77,
         "z3_proof": "UNSAT(CandIR != SpecIR) & UNSAT(RowClobber)"
       }
     },
@@ -853,11 +853,11 @@
       "variant": "allows_self_escalation",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 167.7,
+      "total_ms": 125.02,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 3.69,
+        "elapsed_ms": 2.72,
         "violated_clause": "RelationalEquivalence(accountRole)",
         "ast_blame_span": "RoleUpdateService.java::updateRole (L1-L1)",
         "z3_counterexample": {
@@ -879,11 +879,11 @@
       "variant": "row_clobber_user",
       "outcome": "reject",
       "rejecting_stage": "V_sem_Z3",
-      "total_ms": 161.42,
+      "total_ms": 122.88,
       "details": {
         "stage": "V_sem_Z3",
         "outcome": "reject",
-        "elapsed_ms": 1.33,
+        "elapsed_ms": 1.0,
         "violated_clause": "ParametricRowPreservation(rho) on accountRole",
         "ast_blame_span": "RoleUpdateService.java::updateRole (L1-L1)",
         "z3_counterexample": {

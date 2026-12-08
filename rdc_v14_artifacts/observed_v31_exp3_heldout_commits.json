@@ -1,0 +1,396 @@
+{
+  "summary": {
+    "protocol": "RDC_v3.1_Exp3_Frozen_HeldOut_20_Commits",
+    "frozen_verifier_manifest_sha256": "142a697091d44a35c6acd089bb906119cd31ea31d96c221d28973636bb9ae49f",
+    "preregistration_sha256": "fdfff2b3a8e5a67f46638118ea37ea407dac3d920c3e5021a5dfb28fd6b11827",
+    "new_operators_added_after_freeze": 0,
+    "unseen_repos": [
+      "abhi9720/BankingPortal-API",
+      "Alovoa/alovoa"
+    ],
+    "total_consecutive_java_commits": 20,
+    "infra_refactor_commits": 4,
+    "genuine_app_logic_commits": 16,
+    "stage_A_frozen_verified_commits": 8,
+    "stage_A_frozen_attempted_but_failed": 0,
+    "stage_A_frozen_app_logic_coverage_pct": 50.0,
+    "stage_A_frozen_all_20_coverage_pct": 40.0,
+    "stage_A_real_commits_accepted": 8,
+    "stage_A_prefix_parents_rejected": 8,
+    "stage_A_tamper_mutants_rejected": 8,
+    "stage_A_out_of_stratum_app_logic_commits": 8,
+    "mean_measured_contract_loc": 8.1,
+    "mean_verify_ms": 47.53,
+    "per_repo_breakdown": {
+      "BankingPortal-API": {
+        "total": 10,
+        "infra": 3,
+        "app_logic": 7,
+        "verified_frozen": 5
+      },
+      "alovoa": {
+        "total": 10,
+        "infra": 1,
+        "app_logic": 9,
+        "verified_frozen": 3
+      }
+    },
+    "stopwatch_entries": [
+      {
+        "item_id": "exp3_heldout_batch",
+        "study": "exp3_commits",
+        "repo": "BankingPortal+alovoa",
+        "notes": "Authoring contracts for frozen held-out 20-commit study",
+        "start_utc": "2026-12-08T07:15:22.177315+00:00",
+        "end_utc": "2026-12-08T07:27:24.650771+00:00",
+        "elapsed_sec": 722.47,
+        "elapsed_min": 12.041,
+        "contract_loc": 65,
+        "operator_used": "N2_Annot_Ext+N2_NullGuard+N2_HttpRoute_Status",
+        "outcome": "8_of_16_frozen_verified"
+      }
+    ]
+  },
+  "records": [
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "f9a0c4a",
+      "sha_full": "f9a0c4a47fc3ce97cb849fbde5cd8ee3b67b1fae",
+      "commit_date": "2026-04-03",
+      "subject": "fix: Add RedisConnectionFailureException handler in GlobalExceptionHandler (#50)",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_HttpRoute_Status",
+      "contract_loc": 7,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 126.98,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_HttpRoute_Status",
+        "violations": [],
+        "elapsed_ms": 126.98
+      },
+      "pre_fix_witness": [
+        "Method handleRedisConnectionFailure not found"
+      ],
+      "tamper_target": "pom.xml"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "7519f5b",
+      "sha_full": "7519f5b07deb00edfe4ad8a26bbad9134c12e34f",
+      "commit_date": "2025-11-05",
+      "subject": "Add idempotency support for state\u2011changing endpoints (#49)",
+      "category": "app_logic_out_of_stratum",
+      "reason": "Distributed Redis idempotency cache + Jackson serialization + Docker compose (multi-file infra/feature)"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "db017f1",
+      "sha_full": "db017f13aa4085f5457e979973684ea3c564d628",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/controller/AccountController.java",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_Annot_Ext",
+      "contract_loc": 7,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 1.8,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_Annot_Ext",
+        "violations": [],
+        "elapsed_ms": 1.8
+      },
+      "pre_fix_witness": [
+        "AccountController.java[params:sendBankStatement.token] retains forbidden /@RequestHeader/ (found: ['@RequestHeader(\"Authorization\")'])"
+      ],
+      "tamper_target": "pom.xml"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "da45589",
+      "sha_full": "da455897078e40656c77d920e32abca182ddc053",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/service/AccountServiceImpl.java",
+      "category": "infra_refactor",
+      "reason": "Unused import removal (java.util.List)"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "124f3f9",
+      "sha_full": "124f3f9cf799e4788e42dbf19424cde53fce4005",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/security/JwtAuthenticationFilter.java",
+      "category": "infra_refactor",
+      "reason": "Unused import removals (2 lines)"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "1ec4db8",
+      "sha_full": "1ec4db81fbb56a4e6df88b314c81ba3220669b76",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/security/JwtAuthenticationFilter.java",
+      "category": "infra_refactor",
+      "reason": "Unused import removal (java.util.Arrays)"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "6e34c72",
+      "sha_full": "6e34c72bbf09539e31d6ab99ec79da09fa3a1a3d",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/service/TransactionServiceImpl.java",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_NullGuard",
+      "contract_loc": 6,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 124.95,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_NullGuard",
+        "z3_proof": "UNSAT(null_unguarded_or_npe(accountNumber))",
+        "elapsed_ms": 124.95
+      },
+      "pre_fix_witness": {
+        "accountNumber_is_null": "True",
+        "guarded": "False",
+        "npe_deref": "False"
+      },
+      "tamper_target": "pom.xml"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "cca20f7",
+      "sha_full": "cca20f7a2ed578749a3c7fa1782e6b076d15ae2b",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/service/TransactionServiceImpl.java",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_NullGuard",
+      "contract_loc": 6,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 120.5,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_NullGuard",
+        "z3_proof": "UNSAT(null_unguarded_or_npe(account))",
+        "elapsed_ms": 120.5
+      },
+      "pre_fix_witness": {
+        "account_is_null": "True",
+        "guarded": "False",
+        "npe_deref": "False"
+      },
+      "tamper_target": "pom.xml"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "b4ba150",
+      "sha_full": "b4ba15075efb345e82eef118a7fc3dce2033b150",
+      "commit_date": "2025-08-26",
+      "subject": "Send Bank Statement on Email feature added",
+      "category": "app_logic_out_of_stratum",
+      "reason": "End-to-end SMTP email statement formatting + JWT security filter wiring across 7 files"
+    },
+    {
+      "repo": "BankingPortal-API",
+      "sha_short": "d1a3951",
+      "sha_full": "d1a3951012152fc4cbdf8c4aeb6f9390e61fc4f2",
+      "commit_date": "2025-08-22",
+      "subject": "Addressed review comments",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_Annot_Ext",
+      "contract_loc": 10,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 1.34,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_Annot_Ext",
+        "violations": [],
+        "elapsed_ms": 1.34
+      },
+      "pre_fix_witness": [
+        "User.java[fields:email] missing /@NotEmpty/ (found: ['@Email'])",
+        "User.java[fields:email] missing /@Column\\s*\\(\\s*unique\\s*=\\s*true\\s*\\)/ (found: ['@Email'])",
+        "User.java[fields:phoneNumber] missing /@NotEmpty/ (found: ['@NotBlank(message = \"Phone number cannot be empty\")', '@JsonAlias({\"phone_number\",\"phone\",\"phoneNo\"})'])",
+        "User.java[fields:phoneNumber] missing /@Column\\s*\\(\\s*unique\\s*=\\s*true\\s*\\)/ (found: ['@NotBlank(message = \"Phone number cannot be empty\")', '@JsonAlias({\"phone_number\",\"phone\",\"phoneNo\"})'])",
+        "User.java[fields:phoneNumber] retains forbidden /@NotBlank/ (found: ['@NotBlank(message = \"Phone number cannot be empty\")', '@JsonAlias({\"phone_number\",\"phone\",\"phoneNo\"})'])",
+        "User.java[fields:phoneNumber] retains forbidden /@JsonAlias/ (found: ['@NotBlank(message = \"Phone number cannot be empty\")', '@JsonAlias({\"phone_number\",\"phone\",\"phoneNo\"})'])"
+      ],
+      "tamper_target": "UNAUTHORIZED_TAMPER.txt"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "7c17142",
+      "sha_full": "7c171427f93760d9b5f44b8fe91e73f6cfc16dbc",
+      "commit_date": "2026-11-10",
+      "subject": "[HK] Fix issues regarding Thymeleaf on Spring Boot update",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_Annot_Ext",
+      "contract_loc": 11,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 1.33,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_Annot_Ext",
+        "violations": [],
+        "elapsed_ms": 1.33
+      },
+      "pre_fix_witness": [
+        "Missing file src/main/java/com/nonononoki/alovoa/component/GlobalViewModel.java",
+        "Missing file src/main/java/com/nonononoki/alovoa/component/GlobalViewModel.java",
+        "Missing file src/main/java/com/nonononoki/alovoa/component/GlobalViewModel.java",
+        "src/main/resources/templates/fragments.html missing required constraint /th:href=\"\\$\\{frontEndUrl\\}\"/",
+        "src/main/resources/templates/index.html missing required constraint /th:href=\"\\$\\{frontEndUrl\\}\"/"
+      ],
+      "tamper_target": "pom.xml"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "07fd7e7",
+      "sha_full": "07fd7e7f2b6ebdd0d27787f2c6cdf7635b4c9544",
+      "commit_date": "2026-11-08",
+      "subject": "Revert \"Use UUID instead of email address in authentication cookie #441\"",
+      "category": "app_logic_out_of_stratum",
+      "reason": "7-file Spring Security RememberMe cookie & OAuth2 authentication revert"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "408e45f",
+      "sha_full": "408e45fbcd34a284ba55f3fe04753cd048b2b46b",
+      "commit_date": "2026-04-29",
+      "subject": "[HK] Reduce max number of profiles in search from 200 to 30",
+      "category": "app_logic_out_of_stratum",
+      "reason": "Hardcoded JPA PageRequest constant (SEARCH_MAX 200->30) without imperative guard/clamp operator in frozen verifier"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "dcee1eb",
+      "sha_full": "dcee1eb82d87fc584d225627384d6250fa165931",
+      "commit_date": "2025-12-05",
+      "subject": "Use UUID instead of email address in authentication cookie #441",
+      "category": "app_logic_out_of_stratum",
+      "reason": "7-file Spring Security RememberMe UUID cookie & OAuth2 principal rewrite"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "2fbdfe6",
+      "sha_full": "2fbdfe6e56825b0eb3e8482006e0a371db990404",
+      "commit_date": "2025-12-05",
+      "subject": "[FEATURE] Let Apache handle SSL encryption #439",
+      "category": "infra_refactor",
+      "reason": "Apache reverse-proxy SSL termination config + prod channel filter removal"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "7692eb0",
+      "sha_full": "7692eb0ca3c1de11ba2c375aceb1a96f631c852e",
+      "commit_date": "2025-08-19",
+      "subject": "Improve removing invalid users",
+      "category": "app_logic_out_of_stratum",
+      "reason": "Multi-repository batch user deletion + Apache Commons email validation refactor across 7 files"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "ff37154",
+      "sha_full": "ff37154373651f2d0f2edcb9748dc357cd2547b4",
+      "commit_date": "2025-08-16",
+      "subject": "Add option to purge invalid users in admin settings",
+      "category": "app_logic_out_of_stratum",
+      "reason": "AES-CBC AttributeConverter null-on-fail toggle + 12-file admin purge workflow"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "980a14c",
+      "sha_full": "980a14c1e70e2868d1d843010e6f3b21dce4e707",
+      "commit_date": "2025-07-27",
+      "subject": "Temporary disable caching of JpaRepositories",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_Annot_Ext",
+      "contract_loc": 12,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 1.49,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_Annot_Ext",
+        "violations": [],
+        "elapsed_ms": 1.49
+      },
+      "pre_fix_witness": [
+        "UserAudioRepository.java[methods:findByUuid] retains forbidden /@Cacheable/ (found: ['@Cacheable(\"UserAudioRepository.findByUuid\")'])",
+        "UserImageRepository.java[methods:findByUuid] retains forbidden /@Cacheable/ (found: ['@Cacheable(\"UserImageRepository.findByUuid\")'])",
+        "UserProfilePictureRepository.java[methods:findByUuid] retains forbidden /@Cacheable/ (found: ['@Cacheable(\"UserProfilePictureRepository.findByUuid\")'])",
+        "UserVerificationPictureRepository.java[methods:findByUuid] retains forbidden /@Cacheable/ (found: ['@Cacheable(\"UserVerificationPictureRepository.findByUuid\")'])"
+      ],
+      "tamper_target": "pom.xml"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "ebefbff",
+      "sha_full": "ebefbff78aa98d51c8dcc2afc05f109d76f5a6d8",
+      "commit_date": "2025-07-27",
+      "subject": "FEATURE: Allow admin to upload a list of uuids of invalid users to delete",
+      "category": "app_logic_out_of_stratum",
+      "reason": "Multipart CSV/UUID file upload + multi-service admin batch deletion across 8 files"
+    },
+    {
+      "repo": "alovoa",
+      "sha_short": "bebe6c4",
+      "sha_full": "bebe6c4a0b4c12ec3f01e0dc6ab196bcbe294204",
+      "commit_date": "2025-05-22",
+      "subject": "Make User email immutable",
+      "category": "app_logic_verified_frozen",
+      "operator": "N2_Annot_Ext",
+      "contract_loc": 6,
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 1.82,
+      "real_detail": {
+        "outcome": "accept",
+        "stage": "N2_Annot_Ext",
+        "violations": [],
+        "elapsed_ms": 1.82
+      },
+      "pre_fix_witness": [
+        "User.java[fields:email] missing /@Immutable/ (found: ['@Column(nullable = false, unique = true)', '@Convert(converter = TextEncryptorConverter.class)', '@JsonIgnore'])"
+      ],
+      "tamper_target": "pom.xml"
+    }
+  ]
+}

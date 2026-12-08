@@ -87,6 +87,11 @@ def main() -> None:
             'review_min': {'G0': 15.0, 'G0.5': 8.0, 'G1': 2.25},
             'escape_remediation_hrs': 4.0,
         },
+        'wp6_stopwatch': {
+            # Charges REAL wall-clock stopwatch contract-authoring time from Exp #3 (`stopwatch_authoring_log.json`: 722.47s / 8 verified held-out contracts = 1.51 min/task)
+            'review_min': {'G0': 15.0, 'G0.5': 8.0, 'G1': 1.51},
+            'escape_remediation_hrs': 4.0,
+        },
     }
 
     results = {}

@@ -1,0 +1,433 @@
+{
+  "protocol": "RDC_v3.1_Blinded_Preregistration",
+  "preregistered_at_utc": "2026-12-08T07:13:01.989338+00:00",
+  "frozen_verifier_manifest_sha256": "142a697091d44a35c6acd089bb906119cd31ea31d96c221d28973636bb9ae49f",
+  "frozen_verifier_at_utc": "2026-12-08T07:09:20.221482+00:00",
+  "excluded_training_repos": [
+    "bulletproof-react",
+    "spring-boot-realworld",
+    "spring-petclinic",
+    "spring-petclinic-rest"
+  ],
+  "unseen_repos": [
+    {
+      "name": "BankingPortal-API",
+      "url": "https://github.com/abhi9720/BankingPortal-API",
+      "language": "Java 17 (Spring Boot Maven)",
+      "role": "Exp3_Commits_10 + Exp1_Seq1_Seq2",
+      "head_commit_sha": "f9a0c4a47fc3ce97cb849fbde5cd8ee3b67b1fae"
+    },
+    {
+      "name": "alovoa",
+      "url": "https://github.com/Alovoa/alovoa",
+      "language": "Java 17 (Spring Boot Maven)",
+      "role": "Exp3_Commits_10 + Exp1_Seq3",
+      "head_commit_sha": "7c171427f93760d9b5f44b8fe91e73f6cfc16dbc"
+    },
+    {
+      "name": "express-typescript",
+      "url": "https://github.com/edwinhern/express-typescript",
+      "language": "TypeScript 5.5 (Express + Zod)",
+      "role": "Exp1_Seq4_Seq5",
+      "head_commit_sha": "983fa0413659cd921c5754b00f7817903eb91364"
+    }
+  ],
+  "exp3_heldout_20_java_commits": [
+    {
+      "index": 1,
+      "repo": "BankingPortal-API",
+      "sha_full": "f9a0c4a47fc3ce97cb849fbde5cd8ee3b67b1fae",
+      "sha_short": "f9a0c4a",
+      "commit_date": "2026-04-03",
+      "subject": "fix: Add RedisConnectionFailureException handler in GlobalExceptionHandler (#50)",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 2,
+      "repo": "BankingPortal-API",
+      "sha_full": "7519f5b07deb00edfe4ad8a26bbad9134c12e34f",
+      "sha_short": "7519f5b",
+      "commit_date": "2025-11-05",
+      "subject": "Add idempotency support for state\u2011changing endpoints (#49)",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 3,
+      "repo": "BankingPortal-API",
+      "sha_full": "db017f13aa4085f5457e979973684ea3c564d628",
+      "sha_short": "db017f1",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/controller/AccountController.java",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 4,
+      "repo": "BankingPortal-API",
+      "sha_full": "da455897078e40656c77d920e32abca182ddc053",
+      "sha_short": "da45589",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/service/AccountServiceImpl.java",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 5,
+      "repo": "BankingPortal-API",
+      "sha_full": "124f3f9cf799e4788e42dbf19424cde53fce4005",
+      "sha_short": "124f3f9",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/security/JwtAuthenticationFilter.java",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 6,
+      "repo": "BankingPortal-API",
+      "sha_full": "1ec4db81fbb56a4e6df88b314c81ba3220669b76",
+      "sha_short": "1ec4db8",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/security/JwtAuthenticationFilter.java",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 7,
+      "repo": "BankingPortal-API",
+      "sha_full": "6e34c72bbf09539e31d6ab99ec79da09fa3a1a3d",
+      "sha_short": "6e34c72",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/service/TransactionServiceImpl.java",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 8,
+      "repo": "BankingPortal-API",
+      "sha_full": "cca20f7a2ed578749a3c7fa1782e6b076d15ae2b",
+      "sha_short": "cca20f7",
+      "commit_date": "2025-10-06",
+      "subject": "Update src/main/java/com/webapp/bankingportal/service/TransactionServiceImpl.java",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 9,
+      "repo": "BankingPortal-API",
+      "sha_full": "b4ba15075efb345e82eef118a7fc3dce2033b150",
+      "sha_short": "b4ba150",
+      "commit_date": "2025-08-26",
+      "subject": "Send Bank Statement on Email feature added",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 10,
+      "repo": "BankingPortal-API",
+      "sha_full": "d1a3951012152fc4cbdf8c4aeb6f9390e61fc4f2",
+      "sha_short": "d1a3951",
+      "commit_date": "2025-08-22",
+      "subject": "Addressed review comments",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 1,
+      "repo": "alovoa",
+      "sha_full": "7c171427f93760d9b5f44b8fe91e73f6cfc16dbc",
+      "sha_short": "7c17142",
+      "commit_date": "2026-11-10",
+      "subject": "[HK] Fix issues regarding Thymeleaf on Spring Boot update",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 2,
+      "repo": "alovoa",
+      "sha_full": "07fd7e7f2b6ebdd0d27787f2c6cdf7635b4c9544",
+      "sha_short": "07fd7e7",
+      "commit_date": "2026-11-08",
+      "subject": "Revert \"Use UUID instead of email address in authentication cookie #441\"",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 3,
+      "repo": "alovoa",
+      "sha_full": "408e45fbcd34a284ba55f3fe04753cd048b2b46b",
+      "sha_short": "408e45f",
+      "commit_date": "2026-04-29",
+      "subject": "[HK] Reduce max number of profiles in search from 200 to 30",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 4,
+      "repo": "alovoa",
+      "sha_full": "dcee1eb82d87fc584d225627384d6250fa165931",
+      "sha_short": "dcee1eb",
+      "commit_date": "2025-12-05",
+      "subject": "Use UUID instead of email address in authentication cookie #441",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 5,
+      "repo": "alovoa",
+      "sha_full": "2fbdfe6e56825b0eb3e8482006e0a371db990404",
+      "sha_short": "2fbdfe6",
+      "commit_date": "2025-12-05",
+      "subject": "[FEATURE] Let Apache handle SSL encryption #439",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 6,
+      "repo": "alovoa",
+      "sha_full": "7692eb0ca3c1de11ba2c375aceb1a96f631c852e",
+      "sha_short": "7692eb0",
+      "commit_date": "2025-08-19",
+      "subject": "Improve removing invalid users",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 7,
+      "repo": "alovoa",
+      "sha_full": "ff37154373651f2d0f2edcb9748dc357cd2547b4",
+      "sha_short": "ff37154",
+      "commit_date": "2025-08-16",
+      "subject": "Add option to purge invalid users in admin settings",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 8,
+      "repo": "alovoa",
+      "sha_full": "980a14c1e70e2868d1d843010e6f3b21dce4e707",
+      "sha_short": "980a14c",
+      "commit_date": "2025-07-27",
+      "subject": "Temporary disable caching of JpaRepositories",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 9,
+      "repo": "alovoa",
+      "sha_full": "ebefbff78aa98d51c8dcc2afc05f109d76f5a6d8",
+      "sha_short": "ebefbff",
+      "commit_date": "2025-07-27",
+      "subject": "FEATURE: Allow admin to upload a list of uuids of invalid users to delete",
+      "diff_inspected_at_preregistration": false
+    },
+    {
+      "index": 10,
+      "repo": "alovoa",
+      "sha_full": "bebe6c4a0b4c12ec3f01e0dc6ab196bcbe294204",
+      "sha_short": "bebe6c4",
+      "commit_date": "2025-05-22",
+      "subject": "Make User email immutable",
+      "diff_inspected_at_preregistration": false
+    }
+  ],
+  "exp1_unseen_5_sequences_15_tickets": [
+    {
+      "sequence_id": "Seq1_Banking_Account",
+      "repo": "BankingPortal-API",
+      "language": "java",
+      "entity": "Account",
+      "entity_file": "src/main/java/com/webapp/bankingportal/entity/Account.java",
+      "tickets": [
+        {
+          "ticket_id": "S1_T1",
+          "order": 1,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": null,
+          "issue_title": "Add Account.accountTier (STANDARD | PREMIUM | FROZEN) with preserve-on-omit update policy",
+          "issue_description": "Add an `accountTier` enum field (`STANDARD`, `PREMIUM`, `FROZEN`, default `STANDARD`) to `Account` and implement `updateAccountTier(Account account, String requestedTier)` on `AccountPolicyService`: if `requestedTier` is null/omitted, preserve the existing `account.getAccountTier()`; if valid (`STANDARD`, `PREMIUM`, `FROZEN`), set it; if invalid, reject with `IllegalArgumentException` without mutating `account`. Preserve all other `Account` fields (`accountNumber`, `balance`, `branch`, `ifscCode`, etc.)."
+        },
+        {
+          "ticket_id": "S1_T2",
+          "order": 2,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": "S1_T1",
+          "issue_title": "Require non-blank freezeReason when transitioning Account to FROZEN (depends on S1_T1)",
+          "issue_description": "Building on S1_T1 (`Account.accountTier`), add a `freezeReason` field to `Account` and extend `updateAccountTier(Account account, String requestedTier, String freezeReason)`: preserve S1_T1 omission semantics (null `requestedTier` keeps prior tier), AND require non-blank `freezeReason` ONLY when the account transitions from a non-FROZEN tier to `FROZEN` (an already-FROZEN account with omitted `requestedTier` must succeed without demanding a new `freezeReason`). Preserve all other `Account` fields."
+        },
+        {
+          "ticket_id": "S1_T3",
+          "order": 3,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_1_ZERO_MODEL_CALLS",
+          "codemod_eligible": true,
+          "depends_on": null,
+          "issue_title": "Add Account.dailyTransferLimitPct bounded integer [1, 100]",
+          "issue_description": "Add integer field `dailyTransferLimitPct` to `Account` and handler `updateDailyTransferLimitPct(Account account, Integer pct)`: if `pct == null` or `pct < 1` or `pct > 100`, throw `IllegalArgumentException` without mutating `account`; otherwise set `dailyTransferLimitPct = pct` while preserving all other fields on `Account`."
+        }
+      ]
+    },
+    {
+      "sequence_id": "Seq2_Banking_Transaction",
+      "repo": "BankingPortal-API",
+      "language": "java",
+      "entity": "Transaction",
+      "entity_file": "src/main/java/com/webapp/bankingportal/entity/Transaction.java",
+      "tickets": [
+        {
+          "ticket_id": "S2_T1",
+          "order": 1,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_2_SINGLE_BINDING_CALL",
+          "codemod_eligible": false,
+          "depends_on": null,
+          "issue_title": "Add Transaction.reviewState (PENDING | APPROVED | FLAGGED) resetting omitted updates to PENDING",
+          "issue_description": "Unstructured compliance request: transactions now need a review workflow state (`PENDING`, `APPROVED`, `FLAGGED`) stored on `Transaction` (`reviewState`). Implement `updateReviewState(Transaction tx, String requestedState)` on `TransactionReviewService`: unlike S1_T1, whenever `requestedState` is null/omitted during an update, reset `reviewState` to `PENDING` (explicit literal fallback); reject unknown state values with `IllegalArgumentException` without mutating `tx`; preserve `amount`, `transactionType`, `transactionDate`, and all other fields."
+        },
+        {
+          "ticket_id": "S2_T2",
+          "order": 2,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": "S2_T1",
+          "issue_title": "Require reviewerNote when flagging a Transaction (reusing S2_T1 literal-PENDING policy)",
+          "issue_description": "Building on S2_T1 (`Transaction.reviewState`), add `reviewerNote` to `Transaction` and extend `updateReviewState(Transaction tx, String requestedState, String reviewerNote)`: retain S2_T1 literal-PENDING reset on null `requestedState` (so omitting `requestedState` resets even a `FLAGGED` transaction back to `PENDING` without requiring `reviewerNote`), AND whenever `requestedState` is `FLAGGED`, require non-blank `reviewerNote` (rejecting blank/null notes with `IllegalArgumentException` without mutating `tx`)."
+        },
+        {
+          "ticket_id": "S2_T3",
+          "order": 3,
+          "expected_stratum": "out_of_stratum",
+          "expected_rdc_path": "UNSUPPORTED_OUT_OF_STRATUM",
+          "codemod_eligible": false,
+          "depends_on": "S2_T2",
+          "issue_title": "Async exponential-backoff fraud webhook dispatcher for flagged transactions",
+          "issue_description": "Implement a non-blocking scheduled retry queue using Redis Streams and CompletableFuture with jittered exponential backoff (5 retries, dead-letter topic) to POST signed HMAC-SHA256 webhooks to an external fraud-scoring endpoint whenever a transaction is flagged."
+        }
+      ]
+    },
+    {
+      "sequence_id": "Seq3_Alovoa_Moderation",
+      "repo": "alovoa",
+      "language": "java",
+      "entity": "UserReport",
+      "entity_file": "src/main/java/com/nonononoki/alovoa/entity/user/UserReport.java",
+      "tickets": [
+        {
+          "ticket_id": "S3_T1",
+          "order": 1,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": null,
+          "issue_title": "RBAC-guarded UserReport.moderationState (OPEN | ESCALATED | DISMISSED)",
+          "issue_description": "Add `moderationState` (`OPEN`, `ESCALATED`, `DISMISSED`) to `UserReport` and implement `updateModerationState(UserReport report, String actorRole, String requestedState)` on `ModerationService`: ONLY callers with `actorRole` equal to `ADMIN` or `MODERATOR` may update (otherwise throw `SecurityException` without mutation); if `requestedState` is null, preserve existing `moderationState`; reject invalid values with `IllegalArgumentException`; preserve `comment`, `date`, `userFrom`, `userTo`, and all other fields."
+        },
+        {
+          "ticket_id": "S3_T2",
+          "order": 2,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": "S3_T1",
+          "issue_title": "Require resolutionNote when dismissing a UserReport (retaining S3_T1 RBAC guard)",
+          "issue_description": "Building on S3_T1 (`UserReport.moderationState`), add `resolutionNote` to `UserReport` and extend `updateModerationState(UserReport report, String actorRole, String requestedState, String resolutionNote)`: keep S3_T1 RBAC (`ADMIN` or `MODERATOR` only) and preserve-on-omit behavior, AND require non-blank `resolutionNote` when transitioning from a non-DISMISSED state to `DISMISSED`."
+        },
+        {
+          "ticket_id": "S3_T3",
+          "order": 3,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_1_ZERO_MODEL_CALLS",
+          "codemod_eligible": true,
+          "depends_on": null,
+          "issue_title": "Add UserSettings.maxSearchRadiusKm bounded integer [5, 200]",
+          "issue_description": "Add integer field `maxSearchRadiusKm` to `UserSettings` and handler `updateMaxSearchRadiusKm(UserSettings settings, Integer radiusKm)`: reject null, `< 5`, or `> 200` with `IllegalArgumentException` without mutating `settings`; otherwise set `maxSearchRadiusKm = radiusKm` while preserving `emailLike`, `emailChat`, `user`, and all other fields."
+        }
+      ]
+    },
+    {
+      "sequence_id": "Seq4_ExpressTS_UserLifecycle",
+      "repo": "express-typescript",
+      "language": "typescript",
+      "entity": "User",
+      "entity_file": "src/api/user/userModel.ts",
+      "tickets": [
+        {
+          "ticket_id": "S4_T1",
+          "order": 1,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_2_SINGLE_BINDING_CALL",
+          "codemod_eligible": false,
+          "depends_on": null,
+          "issue_title": "Add User.accountStatus (\"active\" | \"suspended\" | \"pending\") with preserve-on-omit",
+          "issue_description": "Unstructured product ticket: add `accountStatus` (`\"active\" | \"suspended\" | \"pending\"`) to the `User` update handler `updateUserStatus(existing, input)` in `express-typescript`: when `input.accountStatus` is undefined, preserve `existing.accountStatus`; reject unknown status strings by throwing `Error`; return a new object preserving all existing properties (`id`, `name`, `email`, `age`, `createdAt`, `updatedAt`, and any additional unknown row properties via object spread)."
+        },
+        {
+          "ticket_id": "S4_T2",
+          "order": 2,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": "S4_T1",
+          "issue_title": "Require suspensionReason when transitioning User to \"suspended\" (depends on S4_T1)",
+          "issue_description": "Building on S4_T1 (`User.accountStatus`), extend `updateUserStatus(existing, input)` to accept optional `suspensionReason`: preserve S4_T1 omission semantics, AND require non-blank `suspensionReason` ONLY when transitioning from a non-suspended status into `\"suspended\"` (an already-suspended user with omitted `accountStatus` must succeed without demanding a new reason). Preserve all other open-row properties."
+        },
+        {
+          "ticket_id": "S4_T3",
+          "order": 3,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_1_ZERO_MODEL_CALLS",
+          "codemod_eligible": true,
+          "depends_on": null,
+          "issue_title": "Add User.maxSessions bounded integer [1, 10]",
+          "issue_description": "Implement `updateUserMaxSessions(existing, input)` enforcing integer `maxSessions` in `[1, 10]` (reject undefined, non-integer, `< 1`, or `> 10` by throwing `Error`); preserve all other existing properties on `User` via open-row spread."
+        }
+      ]
+    },
+    {
+      "sequence_id": "Seq5_ExpressTS_RBAC_RateLimit",
+      "repo": "express-typescript",
+      "language": "typescript",
+      "entity": "User",
+      "entity_file": "src/api/user/userModel.ts",
+      "tickets": [
+        {
+          "ticket_id": "S5_T1",
+          "order": 1,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_3_LOCAL_METHOD_EDIT",
+          "codemod_eligible": false,
+          "depends_on": null,
+          "issue_title": "Admin-only User.verificationLevel (\"unverified\" | \"email\" | \"kyc\") resetting omitted to \"unverified\"",
+          "issue_description": "Implement `updateUserVerification(existing, input, actorRole)` in `express-typescript`: ONLY callers with `actorRole === \"admin\"` may update (otherwise throw `Error(\"Forbidden\")`); if `input.verificationLevel` is undefined, reset to `\"unverified\"` (literal fallback); reject invalid values; preserve all other properties."
+        },
+        {
+          "ticket_id": "S5_T2",
+          "order": 2,
+          "expected_stratum": "in_stratum",
+          "expected_rdc_path": "PATH_1_ZERO_MODEL_CALLS",
+          "codemod_eligible": true,
+          "depends_on": null,
+          "issue_title": "Add User.rateLimitQuota bounded integer [10, 1000]",
+          "issue_description": "Implement `updateUserRateLimitQuota(existing, input)` enforcing integer `rateLimitQuota` in `[10, 1000]` (reject undefined, non-integer, `< 10`, or `> 1000` by throwing `Error`); preserve all other existing properties via open-row spread."
+        },
+        {
+          "ticket_id": "S5_T3",
+          "order": 3,
+          "expected_stratum": "out_of_stratum",
+          "expected_rdc_path": "UNSUPPORTED_OUT_OF_STRATUM",
+          "codemod_eligible": false,
+          "depends_on": "S5_T2",
+          "issue_title": "Distributed Redis Lua sliding-window token-bucket rate limiter across cluster workers",
+          "issue_description": "Replace in-memory `rateLimiter.ts` with a distributed Redis Lua atomic script implementing sliding-window token-bucket bursts across multi-process Node cluster workers with graceful degradation on Redis failover."
+        }
+      ]
+    }
+  ],
+  "exp1_model_tiers": {
+    "frontier_mid_tier": [
+      "claude-sonnet-5-5",
+      "gpt-6.2-sol"
+    ],
+    "lightweight_tier": [
+      "claude-haiku-5-5",
+      "gpt-6-luna"
+    ]
+  },
+  "summary_counts": {
+    "unseen_repos": 3,
+    "exp3_consecutive_java_commits": 20,
+    "exp1_sequences": 5,
+    "exp1_tickets_total": 15,
+    "exp1_tickets_in_stratum": 13,
+    "exp1_tickets_out_of_stratum": 2,
+    "exp1_codemod_eligible_tickets": 4
+  }
+}

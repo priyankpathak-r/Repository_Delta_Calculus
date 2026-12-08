@@ -1,0 +1,18 @@
+{
+  "protocol": "RDC_v3.1_WallClock_Authoring_Stopwatch",
+  "entries": [
+    {
+      "item_id": "exp3_heldout_batch",
+      "study": "exp3_commits",
+      "repo": "BankingPortal+alovoa",
+      "notes": "Authoring contracts for frozen held-out 20-commit study",
+      "start_utc": "2026-12-08T07:15:22.177315+00:00",
+      "end_utc": "2026-12-08T07:27:24.650771+00:00",
+      "elapsed_sec": 722.47,
+      "elapsed_min": 12.041,
+      "contract_loc": 65,
+      "operator_used": "N2_Annot_Ext+N2_NullGuard+N2_HttpRoute_Status",
+      "outcome": "8_of_16_frozen_verified"
+    }
+  ]
+}

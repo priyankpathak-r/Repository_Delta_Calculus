@@ -12,7 +12,7 @@
         "path": "PATH_1_ZERO_MODEL_CALLS",
         "llm_tokens": 0,
         "z3_outcome": "accept",
-        "ms": 0.004
+        "ms": 0.003
       }
     },
     {

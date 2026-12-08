@@ -39,6 +39,14 @@ sys.path.insert(0, str(HERE))
 
 from cst_span_guard import JAVA_LANG, capture_snapshot, verify_raw_and_spans
 from independent_jvm_oracle import inspect_independent_snapshot_diff
+from n2_general_operators import (
+    verify_n2_bounded_collection_add,
+    verify_n2_http_bounds_redirect,
+    verify_n2_http_context_location,
+    verify_n2_string_norm,
+    verify_n2_validator_length,
+    verify_with_raw_accountability,
+)
 from run_m5_benchmark import REPOS
 from tree_sitter import Parser
 
@@ -232,10 +240,47 @@ def run_real_commit_check(repo_name: str, sha: str, kind: str, cfg: dict) -> dic
             v_real = verify_n2_annot_commit(p_dir, c_dir, auth, cfg['obligations'], cfg.get('sql_checks'))
             v_parent_bug = verify_n2_annot_commit(p_dir, p_dir, auth, cfg['obligations'], cfg.get('sql_checks'))
             v_tamper = verify_n2_annot_commit(p_dir, t_dir, auth, cfg['obligations'], cfg.get('sql_checks'))
-        else:
+        elif kind == 'Z3_BV32_Clamp':
             v_real = verify_page_clamp_z3(p_dir, c_dir, auth, cfg['java_rel'], cfg['method'])
             v_parent_bug = verify_page_clamp_z3(p_dir, p_dir, auth, cfg['java_rel'], cfg['method'])
             v_tamper = verify_page_clamp_z3(p_dir, t_dir, auth, cfg['java_rel'], cfg['method'])
+        elif kind == 'N2_LoopString_Norm':
+            def _chk(root_d: Path) -> dict:
+                return verify_n2_string_norm(root_d / cfg['java_rel'], cfg['method'], cfg['var_name'], cfg['sink_call'])
+            v_real = verify_with_raw_accountability(p_dir, c_dir, auth, lambda: _chk(c_dir))
+            v_parent_bug = verify_with_raw_accountability(p_dir, p_dir, auth, lambda: _chk(p_dir))
+            v_tamper = verify_with_raw_accountability(p_dir, t_dir, auth, lambda: _chk(t_dir))
+        elif kind == 'N2_LoopString_ColLen':
+            def _chk_cl(root_d: Path) -> dict:
+                r1 = verify_n2_bounded_collection_add(root_d / cfg['owner_rel'], cfg['add_method'], cfg['coll_getter'])
+                r2 = verify_n2_validator_length(root_d / cfg['val_rel'], cfg['val_method'], cfg['val_field'], cfg['max_len'])
+                if r1['outcome'] == 'accept' and r2['outcome'] == 'accept':
+                    return {'outcome': 'accept', 'stage': 'N2_LoopString_ColLen', 'z3_proof': f"{r1['z3_proof']} AND {r2['z3_proof']}"}
+                return {'outcome': 'reject', 'stage': 'N2_LoopString_ColLen', 'z3_counterexample': {'add': r1.get('z3_counterexample'), 'val': r2.get('z3_counterexample')}}
+            v_real = verify_with_raw_accountability(p_dir, c_dir, auth, lambda: _chk_cl(c_dir))
+            v_parent_bug = verify_with_raw_accountability(p_dir, p_dir, auth, lambda: _chk_cl(p_dir))
+            v_tamper = verify_with_raw_accountability(p_dir, t_dir, auth, lambda: _chk_cl(t_dir))
+        elif kind == 'N2_HttpRoute_Redirect':
+            def _chk_rd(root_d: Path) -> dict:
+                cexs = {}
+                for sub in cfg['checks']:
+                    r = verify_n2_http_bounds_redirect(root_d / sub['java_rel'], sub['method'], sub['page_param'], sub['expected_redirect'])
+                    if r['outcome'] != 'accept':
+                        cexs[sub['method']] = r.get('z3_counterexample') or r.get('violations')
+                if not cexs:
+                    return {'outcome': 'accept', 'stage': 'N2_HttpRoute_Redirect'}
+                return {'outcome': 'reject', 'stage': 'N2_HttpRoute_Redirect', 'z3_counterexample': cexs}
+            v_real = verify_with_raw_accountability(p_dir, c_dir, auth, lambda: _chk_rd(c_dir))
+            v_parent_bug = verify_with_raw_accountability(p_dir, p_dir, auth, lambda: _chk_rd(p_dir))
+            v_tamper = verify_with_raw_accountability(p_dir, t_dir, auth, lambda: _chk_rd(t_dir))
+        elif kind == 'N2_HttpRoute_Loc':
+            def _chk_loc(root_d: Path) -> dict:
+                return verify_n2_http_context_location(root_d, cfg['controllers'], cfg['helpers'])
+            v_real = verify_with_raw_accountability(p_dir, c_dir, auth, lambda: _chk_loc(c_dir))
+            v_parent_bug = verify_with_raw_accountability(p_dir, p_dir, auth, lambda: _chk_loc(p_dir))
+            v_tamper = verify_with_raw_accountability(p_dir, t_dir, auth, lambda: _chk_loc(t_dir))
+        else:
+            raise ValueError(f'Unknown operator kind: {kind}')
 
         # Independent raw-byte snapshot diffs
         ind_real_diff = inspect_independent_snapshot_diff(p_dir, c_dir, auth)
@@ -271,7 +316,13 @@ def main() -> None:
     sampled_20 = [
         # --- spring-petclinic (8 consecutive) ---
         ('spring-petclinic', '6b2ad3e', 'infra_refactor', 'Upgrade Java 17 build, native, and container dependencies', None, None),
-        ('spring-petclinic', '500158f', 'app_logic_out_of_stratum', 'added redirection to page when user types out-of-bounds page (Spring MVC redirect)', None, None),
+        ('spring-petclinic', '500158f', 'app_logic_verified_stageC', 'added redirection to page when user types out-of-bounds page (Spring MVC redirect)', 'N2_HttpRoute_Redirect', {
+            'checks': [
+                {'java_rel': 'src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java', 'method': 'processFindForm', 'page_param': 'page', 'expected_redirect': 'redirect:/owners'},
+                {'java_rel': 'src/main/java/org/springframework/samples/petclinic/vet/VetController.java', 'method': 'showVetList', 'page_param': 'page', 'expected_redirect': 'redirect:/vets.html'},
+            ],
+            'authoring_loc': 10, 'est_authoring_min': 2.5,
+        }),
         ('spring-petclinic', '0d064b0', 'app_logic_verified_stageB', 'adding integer overflow mitigations from user controlled input (OwnerController)', 'Z3_BV32_Clamp', {
             'java_rel': 'src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java',
             'method': 'findPaginatedForOwnersLastName',
@@ -293,10 +344,37 @@ def main() -> None:
             ],
             'authoring_loc': 8, 'est_authoring_min': 2.0,
         }),
-        ('spring-petclinic', '676db04', 'app_logic_out_of_stratum', 'Fix persisted pet association (for-each loop dedup) and pet name length', None, None),
-        ('spring-petclinic', 'bb37aad', 'app_logic_out_of_stratum', 'fix: normalize whitespace in owner search (String.strip in MVC controller)', None, None),
+        ('spring-petclinic', '676db04', 'app_logic_verified_stageC', 'Fix persisted pet association (for-each loop dedup) and pet name length', 'N2_LoopString_ColLen', {
+            'owner_rel': 'src/main/java/org/springframework/samples/petclinic/owner/Owner.java',
+            'add_method': 'addPet',
+            'coll_getter': 'getPets',
+            'val_rel': 'src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java',
+            'val_method': 'validate',
+            'val_field': 'name',
+            'max_len': 30,
+            'authoring_loc': 12, 'est_authoring_min': 3.0,
+        }),
+        ('spring-petclinic', 'bb37aad', 'app_logic_verified_stageC', 'fix: normalize whitespace in owner search (String.strip in MVC controller)', 'N2_LoopString_Norm', {
+            'java_rel': 'src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java',
+            'method': 'processFindForm',
+            'var_name': 'lastName',
+            'sink_call': 'findPaginatedForOwnersLastName',
+            'authoring_loc': 7, 'est_authoring_min': 2.0,
+        }),
         # --- spring-petclinic-rest (6 consecutive) ---
-        ('spring-petclinic-rest', '3131f6d', 'app_logic_out_of_stratum', 'Include servlet context path in created resource locations (HTTP URI routing)', None, None),
+        ('spring-petclinic-rest', '3131f6d', 'app_logic_verified_stageC', 'Include servlet context path in created resource locations (HTTP URI routing)', 'N2_HttpRoute_Loc', {
+            'controllers': [
+                'src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java',
+                'src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java',
+                'src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java',
+                'src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java',
+                'src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java',
+            ],
+            'helpers': [
+                'src/main/java/org/springframework/samples/petclinic/rest/controller/v1/ResourceLocation.java',
+            ],
+            'authoring_loc': 10, 'est_authoring_min': 2.5,
+        }),
         ('spring-petclinic-rest', '220f4ba', 'app_logic_verified_stageB', 'Reject blank values in model and API validation (@NotEmpty -> @NotBlank across 4 entities)', 'N2_Annot', {
             'obligations': [
                 {'file': 'src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java', 'field': 'name', 'require': [r'@NotBlank'], 'forbid': [r'@NotEmpty']},
@@ -350,10 +428,13 @@ def main() -> None:
     total = len(records)
     infra = sum(1 for r in records if r['category'] == 'infra_refactor')
     app_logic = total - infra
-    verified_b = [r for r in records if r.get('all_checks_passed')]
-    out_app = app_logic - len(verified_b)
+    verified_b = [r for r in records if r['category'] == 'app_logic_verified_stageB' and r.get('all_checks_passed')]
+    verified_c = [r for r in records if r['category'] in ('app_logic_verified_stageB', 'app_logic_verified_stageC') and r.get('all_checks_passed')]
+    out_app_b = app_logic - len(verified_b)
+    out_app_c = app_logic - len(verified_c)
     mean_loc = round(sum(r['authoring_loc'] for r in verified_b) / len(verified_b), 1)
     mean_min = round(sum(r['est_authoring_min'] for r in verified_b) / len(verified_b), 2)
+    mean_loc_c = round(sum(r['authoring_loc'] for r in verified_c) / len(verified_c), 1)
 
     funnel = {
         'total_consecutive_java_commits_sampled': total,
@@ -374,16 +455,27 @@ def main() -> None:
         'stage_B_real_commits_accepted': sum(1 for r in verified_b if r['real_commit_accepted']),
         'stage_B_real_prefix_parents_rejected': sum(1 for r in verified_b if r['pre_fix_parent_rejected']),
         'stage_B_tamper_mutants_rejected': sum(1 for r in verified_b if r['tamper_mutant_rejected']),
-        'still_out_of_stratum_app_logic_commits': out_app,
+        'still_out_of_stratum_app_logic_commits': out_app_b,
+        'stage_C_pre_freeze_training_operators_added': [
+            'N2_LoopString (symbolic string normalization, bounded collection dedup, validator length)',
+            'N2_HttpRoute (pagination bounds redirect, context-path-safe Location URI)',
+        ],
+        'stage_C_pre_freeze_training_verified': len(verified_c),
+        'stage_C_training_app_logic_coverage_pct': round(100.0 * len(verified_c) / app_logic, 1),
+        'stage_C_real_commits_accepted': sum(1 for r in verified_c if r['real_commit_accepted']),
+        'stage_C_real_prefix_parents_rejected': sum(1 for r in verified_c if r['pre_fix_parent_rejected']),
+        'stage_C_tamper_mutants_rejected': sum(1 for r in verified_c if r['tamper_mutant_rejected']),
+        'stage_C_still_out_of_stratum_training_commits': out_app_c,
+        'stage_C_mean_measured_contract_loc': mean_loc_c,
         'mean_measured_contract_loc': mean_loc,
         'mean_estimated_authoring_min': mean_min,
         'authoring_time_source': 'author_configured_estimate_not_stopwatch_timed',
     }
-    print('\n=== WP6 HONEST TWO-STAGE FUNNEL SUMMARY ===')
+    print('\n=== WP6 HONEST THREE-STAGE TRAINING FUNNEL SUMMARY ===')
     print(json.dumps(funnel, indent=2))
     OUT_JSON.write_text(json.dumps({'funnel': funnel, 'records': records}, indent=2) + '\n')
     print(f'Wrote {OUT_JSON}')
-    if len(verified_b) != 8:
+    if len(verified_b) != 8 or len(verified_c) != 12:
         sys.exit(1)
 
 

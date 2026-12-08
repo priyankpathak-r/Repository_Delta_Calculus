@@ -22,6 +22,17 @@
     "stage_B_real_prefix_parents_rejected": 8,
     "stage_B_tamper_mutants_rejected": 8,
     "still_out_of_stratum_app_logic_commits": 4,
+    "stage_C_pre_freeze_training_operators_added": [
+      "N2_LoopString (symbolic string normalization, bounded collection dedup, validator length)",
+      "N2_HttpRoute (pagination bounds redirect, context-path-safe Location URI)"
+    ],
+    "stage_C_pre_freeze_training_verified": 12,
+    "stage_C_training_app_logic_coverage_pct": 100.0,
+    "stage_C_real_commits_accepted": 12,
+    "stage_C_real_prefix_parents_rejected": 12,
+    "stage_C_tamper_mutants_rejected": 12,
+    "stage_C_still_out_of_stratum_training_commits": 0,
+    "stage_C_mean_measured_contract_loc": 8.6,
     "mean_measured_contract_loc": 8.0,
     "mean_estimated_authoring_min": 2.25,
     "authoring_time_source": "author_configured_estimate_not_stopwatch_timed"
@@ -36,8 +47,32 @@
     {
       "repo": "spring-petclinic",
       "sha": "500158f",
-      "category": "app_logic_out_of_stratum",
-      "subject": "added redirection to page when user types out-of-bounds page (Spring MVC redirect)"
+      "category": "app_logic_verified_stageC",
+      "subject": "added redirection to page when user types out-of-bounds page (Spring MVC redirect)",
+      "operator": "N2_HttpRoute_Redirect",
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 268.83,
+      "authoring_loc": 10,
+      "est_authoring_min": 2.5,
+      "pre_fix_evidence": {
+        "processFindForm": {
+          "page": "0",
+          "total_pages": "0",
+          "observed_redirect": "False",
+          "expected_redirect": "True"
+        },
+        "showVetList": {
+          "page": "0",
+          "total_pages": "0",
+          "observed_redirect": "False",
+          "expected_redirect": "True"
+        }
+      }
     },
     {
       "repo": "spring-petclinic",
@@ -51,7 +86,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 9.22,
+      "verify_ms": 5.39,
       "authoring_loc": 6,
       "est_authoring_min": 2.0,
       "pre_fix_evidence": {
@@ -71,7 +106,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 7.53,
+      "verify_ms": 4.67,
       "authoring_loc": 6,
       "est_authoring_min": 1.5,
       "pre_fix_evidence": {
@@ -91,7 +126,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 2.17,
+      "verify_ms": 1.42,
       "authoring_loc": 5,
       "est_authoring_min": 1.5,
       "pre_fix_evidence": [
@@ -110,7 +145,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 3.65,
+      "verify_ms": 2.09,
       "authoring_loc": 8,
       "est_authoring_min": 2.0,
       "pre_fix_evidence": [
@@ -121,20 +156,80 @@
     {
       "repo": "spring-petclinic",
       "sha": "676db04",
-      "category": "app_logic_out_of_stratum",
-      "subject": "Fix persisted pet association (for-each loop dedup) and pet name length"
+      "category": "app_logic_verified_stageC",
+      "subject": "Fix persisted pet association (for-each loop dedup) and pet name length",
+      "operator": "N2_LoopString_ColLen",
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 261.41,
+      "authoring_loc": 12,
+      "est_authoring_min": 3.0,
+      "pre_fix_evidence": {
+        "add": {
+          "elem_is_null": "False",
+          "elem_is_new": "True",
+          "coll_contains_ref": "True",
+          "coll_has_same_non_new_id": "False",
+          "crashed_npe": "False",
+          "observed_added": "True",
+          "expected_added": "False"
+        },
+        "val": {
+          "has_text": "True",
+          "str_len": "31",
+          "observed_reject": "False",
+          "expected_reject": "True"
+        }
+      }
     },
     {
       "repo": "spring-petclinic",
       "sha": "bb37aad",
-      "category": "app_logic_out_of_stratum",
-      "subject": "fix: normalize whitespace in owner search (String.strip in MVC controller)"
+      "category": "app_logic_verified_stageC",
+      "subject": "fix: normalize whitespace in owner search (String.strip in MVC controller)",
+      "operator": "N2_LoopString_Norm",
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 138.63,
+      "authoring_loc": 7,
+      "est_authoring_min": 2.0,
+      "pre_fix_evidence": {
+        "lastName_init_null": "False",
+        "lastName_init_stripped": "False"
+      }
     },
     {
       "repo": "spring-petclinic-rest",
       "sha": "3131f6d",
-      "category": "app_logic_out_of_stratum",
-      "subject": "Include servlet context path in created resource locations (HTTP URI routing)"
+      "category": "app_logic_verified_stageC",
+      "subject": "Include servlet context path in created resource locations (HTTP URI routing)",
+      "operator": "N2_HttpRoute_Loc",
+      "real_commit_accepted": true,
+      "pre_fix_parent_rejected": true,
+      "tamper_mutant_rejected": true,
+      "indep_real_edit_acc_pass": true,
+      "indep_tamper_caught": true,
+      "all_checks_passed": true,
+      "verify_ms": 776.18,
+      "authoring_loc": 10,
+      "est_authoring_min": 2.5,
+      "pre_fix_evidence": [
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java::addOwner uses context-less Location URI (missing ServletUriComponentsBuilder context path)",
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java::addPetToOwner uses context-less Location URI (missing ServletUriComponentsBuilder context path)",
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java::addVisitToOwner uses context-less Location URI (missing ServletUriComponentsBuilder context path)",
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/PetTypeRestControllerV1.java::addPetType uses context-less Location URI (missing ServletUriComponentsBuilder context path)",
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/SpecialtyRestControllerV1.java::addSpecialty uses context-less Location URI (missing ServletUriComponentsBuilder context path)",
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VetRestControllerV1.java::addVet uses context-less Location URI (missing ServletUriComponentsBuilder context path)",
+        "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/VisitRestControllerV1.java::addVisit uses context-less Location URI (missing ServletUriComponentsBuilder context path)"
+      ]
     },
     {
       "repo": "spring-petclinic-rest",
@@ -148,7 +243,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 5.69,
+      "verify_ms": 3.42,
       "authoring_loc": 14,
       "est_authoring_min": 3.5,
       "pre_fix_evidence": [
@@ -176,7 +271,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 3.98,
+      "verify_ms": 2.25,
       "authoring_loc": 7,
       "est_authoring_min": 2.5,
       "pre_fix_evidence": [
@@ -195,7 +290,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 4.14,
+      "verify_ms": 2.67,
       "authoring_loc": 9,
       "est_authoring_min": 2.5,
       "pre_fix_evidence": [
@@ -215,7 +310,7 @@
       "indep_real_edit_acc_pass": true,
       "indep_tamper_caught": true,
       "all_checks_passed": true,
-      "verify_ms": 3.9,
+      "verify_ms": 2.56,
       "authoring_loc": 9,
       "est_authoring_min": 2.5,
       "pre_fix_evidence": [

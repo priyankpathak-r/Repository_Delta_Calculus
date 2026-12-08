@@ -17,3 +17,7 @@ import Realization
 #print axioms RDC.Realization.DeltaAlgebra.seq_frame_propagation
 #print axioms RDC.Realization.DeltaAlgebra.disjoint_deltas_commute
 #print axioms RDC.Realization.DeltaAlgebra.read_write_overlap_breaks_commutativity
+#print axioms RDC.Realization.DeltaStoreRoundTrip.decode_encode_semantic_roundtrip
+#print axioms RDC.Realization.DeltaStoreRoundTrip.composed_ticket2_roundtrip_sound
+#print axioms RDC.Realization.DeltaStoreRoundTrip.enum_delta_frame_sound
+#print axioms RDC.Realization.DeltaStoreRoundTrip.omission_policies_semantically_distinct

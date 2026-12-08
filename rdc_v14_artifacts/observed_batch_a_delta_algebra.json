@@ -14,35 +14,35 @@
         "expected_accept": true,
         "actual": "accept",
         "matched": true,
-        "ms": 6.98
+        "ms": 5.0
       },
       {
         "case": "D2_valid_helper_optional_idiom",
         "expected_accept": true,
         "actual": "accept",
         "matched": true,
-        "ms": 7.37
+        "ms": 5.14
       },
       {
         "case": "D2_mutant_over_demands_already_urgent",
         "expected_accept": false,
         "actual": "reject",
         "matched": true,
-        "ms": 6.27
+        "ms": 4.52
       },
       {
         "case": "D2_mutant_allows_unreasoned_escalation",
         "expected_accept": false,
         "actual": "reject",
         "matched": true,
-        "ms": 4.61
+        "ms": 3.28
       },
       {
         "case": "D2_mutant_regresses_D1_reset",
         "expected_accept": false,
         "actual": "reject",
         "matched": true,
-        "ms": 6.83
+        "ms": 5.03
       }
     ]
   },
@@ -56,7 +56,7 @@
       "footprint_overlap_fields": [],
       "z3_proof": "UNSAT(apply(Delta_A ; Delta_B) != apply(Delta_B ; Delta_A))",
       "witness": null,
-      "elapsed_ms": 2.19,
+      "elapsed_ms": 1.63,
       "independent_jvm_confirmation": true
     },
     {
@@ -81,7 +81,7 @@
         "order_AB_urgencyReason": "MISSING",
         "order_BA_urgencyReason": "MISSING"
       },
-      "elapsed_ms": 4.13,
+      "elapsed_ms": 2.78,
       "independent_jvm_confirmation": true
     },
     {
@@ -102,7 +102,7 @@
         "order_AB_discountPct": "30",
         "order_BA_discountPct": "31"
       },
-      "elapsed_ms": 4.42,
+      "elapsed_ms": 5.72,
       "independent_jvm_confirmation": true
     }
   ]

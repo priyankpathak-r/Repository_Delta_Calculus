@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="370" viewBox="0 0 920 370">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <style>
+      .t { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 10.5px; fill: #334155; }
+      .subB { font-size: 10.5px; font-weight: 700; fill: #1e293b; }
+      .tiny { font-size: 9.5px; fill: #475569; }
+      .pill { font-size: 9.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="370" fill="#ffffff"/>
+  <text x="460" y="24" text-anchor="middle" class="t title">Repository Delta Calculus (RDC v3.1) — Joint Verification, DeltaStore &amp; rdc-mcp Control Architecture</text>
+
+  <!-- 1. Input Ticket / Coding Agent -->
+  <rect x="18" y="54" width="148" height="106" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="92" y="75" text-anchor="middle" class="t subB">Ticket / Agent Host</text>
+  <text x="92" y="94" text-anchor="middle" class="t tiny">Claude / Codex / IDE</text>
+  <text x="92" y="110" text-anchor="middle" class="t tiny">via rdc-mcp stdio</text>
+  <text x="92" y="126" text-anchor="middle" class="t tiny">(6 JSON-RPC 2.0 tools,</text>
+  <text x="92" y="141" text-anchor="middle" class="t tiny">zero SDK dependencies)</text>
+
+  <!-- 2. Partial-Delta & DeltaStore -->
+  <rect x="198" y="44" width="196" height="128" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="296" y="64" text-anchor="middle" class="t subB" fill="#1e3a8a">Typed-Hole Dispatch &amp; DeltaStore</text>
+  <rect x="210" y="74" width="172" height="38" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="296" y="90" text-anchor="middle" class="t tiny" font-weight="700">3-Tier Execution Router</text>
+  <text x="296" y="104" text-anchor="middle" class="t tiny">Path 1 (0 tok) | Path 2 | Path 3</text>
+  <rect x="210" y="120" width="172" height="42" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="296" y="136" text-anchor="middle" class="t tiny" font-weight="700">Revision-Bound DeltaStore</text>
+  <text x="296" y="150" text-anchor="middle" class="t tiny">SHA-256 deps + Lossless Round-Trip</text>
+
+  <!-- 3. Joint Static Verification Gate -->
+  <rect x="428" y="44" width="276" height="176" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.8"/>
+  <text x="566" y="64" text-anchor="middle" class="t subB" fill="#78350f">Frozen Joint Static Gate (host_executed = false)</text>
+
+  <rect x="442" y="74" width="248" height="36" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="566" y="89" text-anchor="middle" class="t tiny" font-weight="700">1. Edit Accountability (V_raw + V_group)</text>
+  <text x="566" y="103" text-anchor="middle" class="t tiny">Raw-byte diff + CST complement-span guard (Java &amp; TS)</text>
+
+  <rect x="442" y="117" width="248" height="40" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="566" y="132" text-anchor="middle" class="t tiny" font-weight="700">2. Multi-Language AST -> Canonical FF-IR v2</text>
+  <text x="566" y="147" text-anchor="middle" class="t tiny">OpenJDK 17 Compiler API + TS 5.5 API + N2 Operators</text>
+
+  <rect x="442" y="164" width="248" height="44" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="566" y="179" text-anchor="middle" class="t tiny" font-weight="700">3. Semantic &amp; Frame Proof (V_sem via Z3 5.5.0)</text>
+  <text x="566" y="193" text-anchor="middle" class="t tiny">UNSAT(Cand != Spec) + Open-Row ForAll(rho)</text>
+  <text x="566" y="204" text-anchor="middle" class="t tiny">Law 1–3 Composition &amp; Silent-Conflict Detection</text>
+
+  <!-- 4. Accept & Land -->
+  <rect x="742" y="48" width="160" height="74" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+  <text x="822" y="70" text-anchor="middle" class="t subB" fill="#14532d">ACCEPT &amp; LAND</text>
+  <text x="822" y="88" text-anchor="middle" class="t tiny">0% False Accepts</text>
+  <text x="822" y="103" text-anchor="middle" class="t tiny">Persist to DeltaStore</text>
+  <text x="822" y="115" text-anchor="middle" class="t tiny">for T2/T3 ref reuse</text>
+
+  <!-- 5. Reject / Repair / Quarantine -->
+  <rect x="742" y="146" width="160" height="74" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="822" y="167" text-anchor="middle" class="t subB" fill="#7f1d1d">REJECT (Fail-Closed)</text>
+  <text x="822" y="184" text-anchor="middle" class="t tiny">Stray edit -> Quarantine (0 tok)</text>
+  <text x="822" y="199" text-anchor="middle" class="t tiny">Logic bug -> Z3 CEX + Span</text>
+  <text x="822" y="212" text-anchor="middle" class="t tiny">to CEGIS Repair Loop</text>
+
+  <!-- Arrows -->
+  <line x1="166" y1="107" x2="196" y2="107" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="394" y1="107" x2="426" y2="107" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="704" y1="86" x2="740" y2="86" stroke="#15803d" stroke-width="1.7" marker-end="url(#arrGreen)"/>
+  <line x1="704" y1="183" x2="740" y2="183" stroke="#b91c1c" stroke-width="1.7" marker-end="url(#arrRed)"/>
+
+  <!-- Feedback Loop: Reject -> Agent -->
+  <path d="M 822 220 L 822 262 L 92 262 L 92 162" fill="none" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrRed)"/>
+  <rect x="292" y="250" width="320" height="22" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+  <text x="452" y="264" text-anchor="middle" class="t tiny" fill="#991b1b" font-weight="700">Specific CEGIS Witness (violated_clause + z3_counterexample)</text>
+
+  <!-- Persist Loop: Accept -> DeltaStore -->
+  <path d="M 822 48 L 822 33 L 296 33 L 296 42" fill="none" stroke="#15803d" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrGreen)"/>
+
+  <!-- Lean 4 Formal Core Foundation Bar -->
+  <rect x="18" y="294" width="884" height="58" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="460" y="314" text-anchor="middle" class="t subB">Mechanized Formal Foundation — Lean 4.33.1 (21 Audited Theorems · 0 sorry · Standard Axioms Only)</text>
+  <text x="460" y="332" text-anchor="middle" class="t tiny">Core.lean (Diff/Edit Accountability)  ·  FieldFlow.lean (Open-Row Framing)  ·  Joint.lean (Joint Soundness)  ·  TwoDeltaCaseStudy.lean  ·  DeltaAlgebra.lean (Laws 1–3)  ·  DeltaStoreRoundTrip.lean</text>
+  <text x="460" y="346" text-anchor="middle" class="t tiny" fill="#64748b">Trusted Boundary: OpenJDK 17 / TS 5.5 parsers, FF-IR lowering (500-program fuzzer: 0 disagreements vs JVM), and Z3 5.5.0 solver kernel.</text>
+</svg>

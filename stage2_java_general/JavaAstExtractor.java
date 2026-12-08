@@ -212,6 +212,15 @@ public class JavaAstExtractor {
             out.append("{\"node\":\"throw\",\"line\":").append(lineOf(lm, s)).append(",\"expr\":");
             emitExpr(tt.getExpression(), cu, pos, lm, out);
             out.append("}");
+        } else if (st instanceof EnhancedForLoopTree ef) {
+            out.append("{\"node\":\"enhanced_for\",\"line\":").append(lineOf(lm, s))
+               .append(",\"var\":").append(js(ef.getVariable().getName().toString()))
+               .append(",\"var_type\":").append(js(ef.getVariable().getType().toString()))
+               .append(",\"iterable\":");
+            emitExpr(ef.getExpression(), cu, pos, lm, out);
+            out.append(",\"body\":");
+            emitStmt(ef.getStatement(), cu, pos, lm, out);
+            out.append("}");
         } else {
             out.append("{\"node\":\"other_stmt\",\"kind\":").append(js(st.getKind().name()))
                .append(",\"line\":").append(lineOf(lm, s))

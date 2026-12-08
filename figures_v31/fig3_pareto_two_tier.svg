@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="368" viewBox="0 0 920 368">
+  <defs>
+    <marker id="pa_sonnet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#1d4ed8"/></marker>
+    <marker id="pa_haiku"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0f766e"/></marker>
+    <marker id="pa_sol"    viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#7c3aed"/></marker>
+    <marker id="pa_luna"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#c2410c"/></marker>
+    <style>
+      .t { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .phdr { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+      .ax { font-size: 10px; font-weight: 600; fill: #334155; }
+      .tick { font-size: 9.5px; fill: #475569; }
+      .ann { font-size: 9.2px; font-weight: 500; }
+      .annB { font-size: 9.4px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="920" height="368" fill="#ffffff"/>
+  <text x="460" y="20" text-anchor="middle" class="t title">Two-Tier Empirical Pareto Frontier on Unseen Held-Out Repos (BankingPortal-API · alovoa · express-typescript)</text>
+  <text x="251.5" y="42" text-anchor="middle" class="t phdr">(a) Clean-Host Claude Tier (Sonnet 5.5 &amp; Haiku 5.5)</text>
+<rect x="64.0" y="56.0" width="375.0" height="235.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="64.0" y1="276.3" x2="439.0" y2="276.3" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="57.0" y="279.8" text-anchor="end" class="t tick">30%</text>
+<line x1="64.0" y1="217.6" x2="439.0" y2="217.6" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="57.0" y="221.1" text-anchor="end" class="t tick">50%</text>
+<line x1="64.0" y1="158.8" x2="439.0" y2="158.8" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="57.0" y="162.3" text-anchor="end" class="t tick">70%</text>
+<line x1="64.0" y1="114.8" x2="439.0" y2="114.8" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="57.0" y="118.2" text-anchor="end" class="t tick">85%</text>
+<line x1="64.0" y1="94.2" x2="439.0" y2="94.2" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="57.0" y="97.7" text-anchor="end" class="t tick">92%</text>
+<line x1="64.0" y1="70.7" x2="439.0" y2="70.7" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="57.0" y="74.2" text-anchor="end" class="t tick">100%</text>
+<line x1="64.0" y1="56.0" x2="64.0" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="64.0" y="306.0" text-anchor="middle" class="t tick">0</text>
+<line x1="151.9" y1="56.0" x2="151.9" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="151.9" y="306.0" text-anchor="middle" class="t tick">1.5k</text>
+<line x1="239.8" y1="56.0" x2="239.8" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="239.8" y="306.0" text-anchor="middle" class="t tick">3k</text>
+<line x1="327.7" y1="56.0" x2="327.7" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="327.7" y="306.0" text-anchor="middle" class="t tick">4.5k</text>
+<line x1="415.6" y1="56.0" x2="415.6" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="415.6" y="306.0" text-anchor="middle" class="t tick">6k</text>
+<line x1="64.0" y1="291.0" x2="439.0" y2="291.0" stroke="#334155" stroke-width="1.3"/>
+<line x1="64.0" y1="56.0" x2="64.0" y2="291.0" stroke="#334155" stroke-width="1.3"/>
+<text x="251.5" y="324.0" text-anchor="middle" class="t ax">Tokens per Landed Correct Change (lower is better ←)</text>
+<text x="26.0" y="173.5" text-anchor="middle" transform="rotate(-90 26.0 173.5)" class="t ax">Gate-Landed Correctness % (↑)</text>
+<rect x="59.0" y="269.0" width="10" height="10" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+<text x="74.0" y="278.0" class="t ann" fill="#475569">Deterministic Codemod (0 tok, 30.8%)</text>
+<line x1="312.1" y1="115.9" x2="157.0" y2="94.6" stroke="#1d4ed8" stroke-width="2.0" stroke-dasharray="4,2" marker-end="url(#pa_sonnet)"/>
+<circle cx="312.1" cy="115.9" r="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.3"/>
+<circle cx="147.5" cy="93.3" r="6.8" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="387.5" y1="115.9" x2="181.4" y2="94.3" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="4,2" marker-end="url(#pa_haiku)"/>
+<circle cx="387.5" cy="115.9" r="6" fill="#ffffff" stroke="#0f766e" stroke-width="2.3"/>
+<circle cx="171.9" cy="93.3" r="6.8" fill="#0f766e" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="147.5" y1="86.3" x2="147.5" y2="75.1" stroke="#1d4ed8" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="74.0" y="68.3" text-anchor="start" class="t annB" fill="#1d4ed8">Sonnet + RDC (1,426 tok, 92.3%, 0% FA, -66.3%)</text>
+<line x1="312.1" y1="122.9" x2="308.1" y2="149.4" stroke="#1d4ed8" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="308.1" y="161.8" text-anchor="middle" class="t ann" fill="#1d4ed8">Sonnet Native (4,235 tok, 15.4% FA)</text>
+<line x1="171.9" y1="100.3" x2="151.9" y2="192.6" stroke="#0f766e" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="74.0" y="205.8" text-anchor="start" class="t annB" fill="#0f766e">Haiku + RDC (1,842 tok, 92.3%, 0% FA, -66.6%)</text>
+<line x1="387.5" y1="122.9" x2="387.5" y2="177.0" stroke="#0f766e" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="431.0" y="189.7" text-anchor="end" class="t ann" fill="#0f766e">Haiku Native (5,521 tok, 15.4% FA)</text>
+  <text x="707.5" y="42" text-anchor="middle" class="t phdr">(b) Agentic-Host Codex Tier (GPT-6.2 Sol &amp; GPT-6 Luna)</text>
+<rect x="520.0" y="56.0" width="375.0" height="235.0" fill="#fafafa" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="520.0" y1="276.3" x2="895.0" y2="276.3" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="513.0" y="279.8" text-anchor="end" class="t tick">30%</text>
+<line x1="520.0" y1="217.6" x2="895.0" y2="217.6" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="513.0" y="221.1" text-anchor="end" class="t tick">50%</text>
+<line x1="520.0" y1="158.8" x2="895.0" y2="158.8" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="513.0" y="162.3" text-anchor="end" class="t tick">70%</text>
+<line x1="520.0" y1="114.8" x2="895.0" y2="114.8" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="513.0" y="118.2" text-anchor="end" class="t tick">85%</text>
+<line x1="520.0" y1="94.2" x2="895.0" y2="94.2" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="513.0" y="97.7" text-anchor="end" class="t tick">92%</text>
+<line x1="520.0" y1="70.7" x2="895.0" y2="70.7" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="513.0" y="74.2" text-anchor="end" class="t tick">100%</text>
+<line x1="520.0" y1="56.0" x2="520.0" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="520.0" y="306.0" text-anchor="middle" class="t tick">0</text>
+<line x1="612.1" y1="56.0" x2="612.1" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="612.1" y="306.0" text-anchor="middle" class="t tick">7k</text>
+<line x1="704.2" y1="56.0" x2="704.2" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="704.2" y="306.0" text-anchor="middle" class="t tick">14k</text>
+<line x1="796.3" y1="56.0" x2="796.3" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="796.3" y="306.0" text-anchor="middle" class="t tick">21k</text>
+<line x1="888.4" y1="56.0" x2="888.4" y2="291.0" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="888.4" y="306.0" text-anchor="middle" class="t tick">28k</text>
+<line x1="520.0" y1="291.0" x2="895.0" y2="291.0" stroke="#334155" stroke-width="1.3"/>
+<line x1="520.0" y1="56.0" x2="520.0" y2="291.0" stroke="#334155" stroke-width="1.3"/>
+<text x="707.5" y="324.0" text-anchor="middle" class="t ax">Tokens per Landed Correct Change (lower is better ←)</text>
+<text x="482.0" y="173.5" text-anchor="middle" transform="rotate(-90 482.0 173.5)" class="t ax">Gate-Landed Correctness % (↑)</text>
+<rect x="515.0" y="269.0" width="10" height="10" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+<text x="530.0" y="278.0" class="t ann" fill="#475569">Deterministic Codemod (0 tok, 30.8%)</text>
+<line x1="864.0" y1="115.9" x2="722.0" y2="73.4" stroke="#7c3aed" stroke-width="2.0" stroke-dasharray="4,2" marker-end="url(#pa_sol)"/>
+<circle cx="864.0" cy="115.9" r="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2.3"/>
+<circle cx="712.9" cy="70.7" r="6.8" fill="#7c3aed" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="827.9" y1="93.3" x2="701.9" y2="72.3" stroke="#c2410c" stroke-width="2.0" stroke-dasharray="4,2" marker-end="url(#pa_luna)"/>
+<circle cx="827.9" cy="93.3" r="6" fill="#ffffff" stroke="#c2410c" stroke-width="2.3"/>
+<circle cx="692.6" cy="70.7" r="6.8" fill="#c2410c" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="718.9" y1="66.7" x2="726.9" y2="70.1" stroke="#7c3aed" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="728.9" y="66.6" text-anchor="start" class="t annB" fill="#7c3aed">Sol + RDC (14,660 tok, 100%, 0% FA)</text>
+<line x1="864.0" y1="122.9" x2="858.0" y2="172.9" stroke="#7c3aed" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="887.0" y="185.2" text-anchor="end" class="t ann" fill="#7c3aed">Sol Native (26,141 tok, 15.4% FA)</text>
+<line x1="686.6" y1="73.7" x2="656.6" y2="121.2" stroke="#c2410c" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="528.0" y="133.8" text-anchor="start" class="t annB" fill="#c2410c">Luna + RDC (13,114 tok, 100%, 0% FA, -44.0%)</text>
+<line x1="824.9" y1="100.3" x2="815.9" y2="141.8" stroke="#c2410c" stroke-width="0.95" stroke-opacity="0.65"/>
+<text x="815.9" y="154.4" text-anchor="end" class="t ann" fill="#c2410c">Luna Native (23,404 tok, 7.7% FA)</text>
+  <!-- Legend bar -->
+  <rect x="20" y="334" width="880" height="24" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="52" cy="346" r="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="64" y="350" class="t tick">Hollow circle = Native RepoMap Agent (G0)</text>
+  <circle cx="318" cy="346" r="5.5" fill="#334155" stroke="#0f172a" stroke-width="1"/>
+  <text x="330" y="350" class="t tick" font-weight="700">Filled circle = RDC v3.1 Full (Frozen Gate, 0% FA)</text>
+  <rect x="640" y="341" width="9" height="9" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+  <text x="656" y="350" class="t tick">Square = Deterministic Codemod (0 tok, 30.8%)</text>
+</svg>

@@ -95,6 +95,22 @@
       "savings_per_task_vs_G0.5_usd": 91.69,
       "n_break_even_vs_G0": 23,
       "n_break_even_vs_G0.5": 50
+    },
+    "wp6_stopwatch": {
+      "fixed_plus_maint_usd": {
+        "G0": 0.0,
+        "G0.5": 1440.0,
+        "G1": 6000.0
+      },
+      "per_task_total_usd": {
+        "G0": 309.88,
+        "G0.5": 136.04,
+        "G1": 42.87
+      },
+      "savings_per_task_vs_G0_usd": 267.01,
+      "savings_per_task_vs_G0.5_usd": 93.17,
+      "n_break_even_vs_G0": 23,
+      "n_break_even_vs_G0.5": 49
     }
   }
 }
